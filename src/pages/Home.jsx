@@ -3,6 +3,7 @@ import Hero from '../components/Hero';
 import Services from '../components/Services';
 import Software from '../components/Software';
 import TeklaMetraj from '../components/TeklaMetraj';
+import ModelSolver from '../components/ModelSolver';
 import About from '../components/About';
 import Gallery from '../components/Gallery';
 import News from '../components/News';
@@ -25,6 +26,8 @@ const Home = () => {
         </div>
         {/* TeklaMetraj bölümü kendi id'sini taşır (section id="teklametraj") */}
         <TeklaMetraj />
+        {/* ModelSolver bölümü kendi id'sini taşır (section id="modelsolver") */}
+        <ModelSolver />
         <Gallery />
         <div id="contact">
           <Contact />
