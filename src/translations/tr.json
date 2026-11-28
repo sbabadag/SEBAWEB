@@ -195,6 +195,33 @@
     "successUpdate": "Haber başarıyla güncellendi!",
     "successDelete": "Haber başarıyla silindi!",
     "deleteConfirm": "Bu haberi silmek istediğinizden emin misiniz?"
+  },
+  "modelsolver": {
+    "eyebrow": "SEBA Yazılım · Beta",
+    "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
+    "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
+    "name": "ModelSolver",
+    "version": "Beta 0.1",
+    "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
+    "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
+    "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
+    "f3": "Mesnetler, düğüm / eleman yükleri, öz ağırlık; alanlardan çubuklara otomatik yük aktarımı",
+    "f4": "Kar ve rüzgar yükü üreteçleri, TBDY 2018 eşdeğer deprem yükü ve yük kombinasyonları",
+    "f5": "Direkt rijitlik yöntemiyle doğrusal elastik statik analiz; N / V / M diyagramları, deforme şekil ve reaksiyonlar",
+    "f6": "Çelik kontrolü: burkulma ve yanal burulmalı burkulma için eleman tipi ve ara tutulma tanımları",
+    "f7": "Otomatik kesit seçimi: seçili çubuklar için profil ailesinde kontrolü sağlayan en hafif kesiti bulur; kompozit kirişlerde inşaat aşaması ve sehim de dahil",
+    "f8": "Metraj (takeoff) tablosu ve CSV çıktısı; model düz metin dosyası olarak okunur ve yazılır",
+    "howTitle": "Kurulum (3 adım)",
+    "how1": "Kurulum dosyasını indirip çalıştırın. Windows \"bilgisayarınızı korudu\" derse \"Ek bilgi → Yine de çalıştır\"ı seçin (beta sürüm henüz dijital imzalı değil)",
+    "how2": "Kurulum, programı ve örnek modelleri yönetici izni istemeden kurar; Başlat menüsüne ve isterseniz masaüstüne kısayol ekler",
+    "how3": "ModelSolver'ı açıp Örnek modeller klasöründen bir modelle başlayın ya da yeni bir model çizin",
+    "downloadLabel": "Beta · 30 gün ücretsiz deneme",
+    "sizeValue": "69 MB",
+    "reqValue": "Windows 10 / 11 (64-bit), OpenGL destekli ekran kartı. Ek kurulum gerekmez.",
+    "download": "İndir",
+    "manual": "Deneme süresi ilk açılıştan itibaren 30 gündür. Süreyi uzatmak ya da satın almak için info@selahattinbabadag.com · +90 532 407 8125.",
+    "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
+    "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir."
   }
 }
 

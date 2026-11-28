@@ -195,6 +195,33 @@
     "successUpdate": "News updated successfully!",
     "successDelete": "News deleted successfully!",
     "deleteConfirm": "Are you sure you want to delete this news?"
+  },
+  "modelsolver": {
+    "eyebrow": "SEBA Software · Beta",
+    "title": "ModelSolver — 3D Structural Modeler and Solver",
+    "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
+    "name": "ModelSolver",
+    "version": "Beta 0.1",
+    "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
+    "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
+    "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
+    "f3": "Supports, nodal / member loads, self weight; automatic load transfer from areas to members",
+    "f4": "Snow and wind load generators, TBDY 2018 equivalent seismic load and load combinations",
+    "f5": "Linear elastic static analysis with the direct stiffness method; N / V / M diagrams, deformed shape and reactions",
+    "f6": "Steel checks: member types and intermediate restraints for flexural and lateral-torsional buckling",
+    "f7": "Automatic section sizing: finds the lightest section in a profile family that passes the checks; includes construction stage and deflection for composite beams",
+    "f8": "Material takeoff table and CSV export; models are read and written as plain text files",
+    "howTitle": "Installation (3 steps)",
+    "how1": "Download and run the installer. If Windows says it \"protected your PC\", choose \"More info → Run anyway\" (the beta is not digitally signed yet)",
+    "how2": "The installer sets up the program and sample models without admin rights and adds a Start menu (and optional desktop) shortcut",
+    "how3": "Open ModelSolver and start from a model in the Sample models folder or draw a new one",
+    "downloadLabel": "Beta · 30-day free trial",
+    "sizeValue": "69 MB",
+    "reqValue": "Windows 10 / 11 (64-bit), OpenGL capable graphics. No extra installs needed.",
+    "download": "Download",
+    "manual": "The trial lasts 30 days from first launch. To extend it or purchase: info@selahattinbabadag.com · +90 532 407 8125.",
+    "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
+    "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user."
   }
 }
 
