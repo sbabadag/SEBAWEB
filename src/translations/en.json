@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.1",
+    "version": "Beta 0.2",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
