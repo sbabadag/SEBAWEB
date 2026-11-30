@@ -8,7 +8,7 @@ import { useLanguage } from '../contexts/LanguageContext';
  * reposunun GitHub Release'ine yüklenir. Yeni sürümde etiketi (tag) güncelleyin.
  */
 const DOWNLOAD_URL =
-  'https://github.com/sbabadag/sebawebstorage/releases/download/modelsolver-v0.2.0-beta/ModelSolver-Setup-win-x64.exe';
+  'https://github.com/sbabadag/sebawebstorage/releases/download/modelsolver-v0.3.0-beta/ModelSolver-Setup-win-x64.exe';
 
 const ModelSolver = () => {
   const { t } = useLanguage();
