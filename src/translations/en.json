@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.3",
+    "version": "Beta 0.4",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
@@ -216,12 +216,82 @@
     "how2": "The installer sets up the program and sample models without admin rights and adds a Start menu (and optional desktop) shortcut",
     "how3": "Open ModelSolver and start from a model in the Sample models folder or draw a new one",
     "downloadLabel": "Beta · 30-day free trial",
-    "sizeValue": "69 MB",
+    "sizeValue": "70 MB",
     "reqValue": "Windows 10 / 11 (64-bit), OpenGL capable graphics. No extra installs needed.",
     "download": "Download",
     "manual": "The trial lasts 30 days from first launch. To extend it or purchase: info@selahattinbabadag.com · +90 532 407 8125.",
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
-    "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user."
+    "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
+    "notes": {
+      "title": "What's new in Beta 0.4",
+      "date": "December 2, 2026",
+      "all": "Full release notes (Turkish)",
+      "groups": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "b": "Haunched end-plate and apex splice",
+              "t": "4E / 4ES / 8ES layouts; bolt, plate, weld, column and stiffener checks to AISC 360, AISC 358 and TBDY Annex 9B with a detailed calculation report"
+            },
+            {
+              "b": "Connection optimization",
+              "t": "lightest layout, bolt diameter and plate thickness for the last analysis forces; Check and a live 4-view drawing"
+            },
+            {
+              "b": "Crane loads (CRANE)",
+              "t": "TS EN 1991-3 or ASCE 7 wheel loads, most unfavourable crane position per member; crane catalogue from capacity"
+            },
+            {
+              "b": "Moving train (TRAIN)",
+              "t": "a user-defined wheel train moved along a path"
+            },
+            {
+              "b": "AUTOSIZE downsizing pass",
+              "t": "each member is tried one section smaller with a real re-analysis; lighter results"
+            }
+          ]
+        },
+        {
+          "title": "Improvements",
+          "items": [
+            {
+              "b": "Analysis speed",
+              "t": "about 2x faster on models with lapped purlins (32 s → 15 s)"
+            },
+            {
+              "b": "Memory",
+              "t": "much lower for crane analyses (11.2 GB → 2.5 GB); a 60 m portal with crane now solves in 2 minutes"
+            },
+            {
+              "b": "Seismic",
+              "t": "ineffective modes dropped from TBDY modal combination, faster vertical seismic"
+            },
+            {
+              "b": "Live updates",
+              "t": "panels, tables and open dialogs refresh when the model changes"
+            }
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            {
+              "b": "DAM",
+              "t": "false \"structure unstable\" error with tension-only purlin and girt bracing fixed"
+            },
+            {
+              "b": "Connections",
+              "t": "column-end assignment, TBDY 9B probable moment and haunch length (Lh) fixed"
+            },
+            {
+              "b": "Views and tables",
+              "t": "no stale diagram after the flat model view; correct lapped Z purlin name in the deflection table"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 
