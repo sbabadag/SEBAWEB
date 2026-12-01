@@ -8,13 +8,17 @@ import { useLanguage } from '../contexts/LanguageContext';
  * reposunun GitHub Release'ine yüklenir. Yeni sürümde etiketi (tag) güncelleyin.
  */
 const DOWNLOAD_URL =
-  'https://github.com/sbabadag/sebawebstorage/releases/download/modelsolver-v0.3.0-beta/ModelSolver-Setup-win-x64.exe';
+  'https://github.com/sbabadag/sebawebstorage/releases/download/modelsolver-v0.4.0-beta/ModelSolver-Setup-win-x64.exe';
+const NOTES_URL =
+  'https://github.com/sbabadag/sebawebstorage/releases/tag/modelsolver-v0.4.0-beta';
 
 const ModelSolver = () => {
   const { t } = useLanguage();
 
   const features = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8'];
   const steps = ['how1', 'how2', 'how3'];
+  const notes = t('modelsolver.notes');
+  const noteGroups = Array.isArray(notes?.groups) ? notes.groups : [];
 
   return (
     <section
@@ -84,6 +88,42 @@ const ModelSolver = () => {
                 </li>
               ))}
             </ul>
+
+            {/* Sürüm notları */}
+            {noteGroups.length > 0 && (
+              <div className="border-t-2 border-white/20 pt-8 mb-10">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+                  <p className="font-poppins font-semibold text-white text-sm md:text-base uppercase tracking-wider">
+                    {notes.title}
+                  </p>
+                  <span className="font-poppins text-gray-400 text-xs md:text-sm">{notes.date}</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {noteGroups.map((g) => (
+                    <div key={g.title} className="bg-white/5 border border-white/25 rounded-xl p-4">
+                      <p className="font-poppins font-semibold text-white text-xs uppercase tracking-[0.2em] mb-3">
+                        {g.title}
+                      </p>
+                      <ul className="space-y-2">
+                        {g.items.map((it) => (
+                          <li key={it.b} className="font-poppins text-gray-300 text-xs md:text-sm leading-snug">
+                            <span className="font-semibold text-white">{it.b}:</span> {it.t}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <a
+                  href={NOTES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-5 font-poppins font-semibold text-white text-sm underline underline-offset-4 decoration-white/40 hover:decoration-white"
+                >
+                  {notes.all} →
+                </a>
+              </div>
+            )}
 
             {/* Kurulum adımları */}
             <div className="border-t-2 border-white/20 pt-8">

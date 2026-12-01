@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.3",
+    "version": "Beta 0.4",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -216,12 +216,82 @@
     "how2": "Kurulum, programı ve örnek modelleri yönetici izni istemeden kurar; Başlat menüsüne ve isterseniz masaüstüne kısayol ekler",
     "how3": "ModelSolver'ı açıp Örnek modeller klasöründen bir modelle başlayın ya da yeni bir model çizin",
     "downloadLabel": "Beta · 30 gün ücretsiz deneme",
-    "sizeValue": "69 MB",
+    "sizeValue": "70 MB",
     "reqValue": "Windows 10 / 11 (64-bit), OpenGL destekli ekran kartı. Ek kurulum gerekmez.",
     "download": "İndir",
     "manual": "Deneme süresi ilk açılıştan itibaren 30 gündür. Süreyi uzatmak ya da satın almak için info@selahattinbabadag.com · +90 532 407 8125.",
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
-    "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir."
+    "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
+    "notes": {
+      "title": "Beta 0.4'te neler var",
+      "date": "2 Aralık 2026",
+      "all": "Tüm sürüm notları",
+      "groups": [
+        {
+          "title": "Yenilikler",
+          "items": [
+            {
+              "b": "Guseli alın levhası ve mahya eki",
+              "t": "4E / 4ES / 8ES düzenleri; AISC 360, AISC 358 ve TBDY Ek 9B'ye göre bulon, levha, kaynak, kolon ve takviye kontrolleri, ayrıntılı hesap raporu"
+            },
+            {
+              "b": "Birleşim optimizasyonu",
+              "t": "son analizin kuvvetleriyle en hafif düzen, bulon çapı ve levha kalınlığı; Kontrol et ve 4 yönlü canlı görünüm"
+            },
+            {
+              "b": "Kren yükü (CRANE)",
+              "t": "TS EN 1991-3 ya da ASCE 7 teker yükleri, her eleman için en elverişsiz kren konumu; tonajdan kren kataloğu"
+            },
+            {
+              "b": "Hareketli katar (TRAIN)",
+              "t": "elle tanımlanan teker dizisini bir yol boyunca gezdirme"
+            },
+            {
+              "b": "AUTOSIZE küçültme turu",
+              "t": "her eleman bir alt kesitle gerçek yeniden analizle denenir; daha hafif sonuçlar"
+            }
+          ]
+        },
+        {
+          "title": "İyileştirmeler",
+          "items": [
+            {
+              "b": "Analiz hızı",
+              "t": "bindirmeli aşıklı modellerde yaklaşık 2 kat hızlı (32 sn → 15 sn)"
+            },
+            {
+              "b": "Bellek",
+              "t": "krenli analizlerde büyük düşüş (11.2 GB → 2.5 GB); 60 m portal + kren artık 2 dakikada çözülüyor"
+            },
+            {
+              "b": "Deprem",
+              "t": "TBDY mod birleştirmesinde etkisiz modlar çıkarıldı, düşey deprem hızlandı"
+            },
+            {
+              "b": "Ekran güncelleme",
+              "t": "paneller, tablolar ve açık pencereler model değişince kendiliğinden güncellenir"
+            }
+          ]
+        },
+        {
+          "title": "Hata düzeltmeleri",
+          "items": [
+            {
+              "b": "DAM",
+              "t": "gergili aşık ve kuşaklarda sahte \"Yapı kararsız\" hatası giderildi"
+            },
+            {
+              "b": "Birleşim",
+              "t": "kolon ucu ataması, TBDY 9B kapasite momenti ve guse boyu (Lh) düzeltildi"
+            },
+            {
+              "b": "Görünüm ve tablolar",
+              "t": "Düz model sonrası eski diyagram kalmıyor; sehim tablosunda Z aşık kesit adı doğru"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
 
