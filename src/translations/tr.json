@@ -243,6 +243,14 @@
               "t": "çubuk uçları ve alan köşeleri tek tek taşınabilir"
             },
             {
+              "b": "Ada göre bul",
+              "t": "Ctrl+F penceresinde eleman adıyla arama (K30.2, joker, E3-E8 aralığı); bulunanlara yaklaşılır"
+            },
+            {
+              "b": "Silmede düğüm temizliği",
+              "t": "eleman ya da alan silinince boşta kalan düğümler de silinir"
+            },
+            {
               "b": "Tutulma grafiği",
               "t": "bağlanan eleman, mesnet ve çapraz kesişim noktaları görünür; istenen nokta \"tutulu değil\" işaretlenebilir"
             },
@@ -283,6 +291,10 @@
             {
               "b": "TBDY Bölüm 9",
               "t": "guseli parçalar, kutu kesitler, çaprazlar ve konsollarda hatalı \"YETERSİZ\" sonuçlar düzeltildi"
+            },
+            {
+              "b": "Plan düzleminde çizim",
+              "t": "kiriş ve alanın bazen oluşmaması düzeltildi; snap çizilen kotta kalır, üst üste eleman çizilmez"
             },
             {
               "b": "Böl",

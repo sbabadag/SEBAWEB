@@ -243,6 +243,14 @@
               "t": "member ends and area corners can be moved one at a time"
             },
             {
+              "b": "Find by name",
+              "t": "search members by name in the Ctrl+F dialog (K30.2, wildcards, E3-E8 range) and zoom to them"
+            },
+            {
+              "b": "Node cleanup on delete",
+              "t": "nodes left unused after deleting a member or area are removed too"
+            },
+            {
               "b": "Restraint diagram",
               "t": "connected members, supports and brace crossings are shown; any point can be marked \"not restrained\""
             },
@@ -283,6 +291,10 @@
             {
               "b": "TBDY Chapter 9",
               "t": "false \"INADEQUATE\" results fixed for haunched parts, hollow sections, braces and cantilevers"
+            },
+            {
+              "b": "Drawing in plan",
+              "t": "members and areas sometimes not being created is fixed; snaps stay on the drawing level and duplicate members are blocked"
             },
             {
               "b": "Split",
