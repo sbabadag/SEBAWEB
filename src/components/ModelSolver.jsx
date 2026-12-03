@@ -8,9 +8,9 @@ import { useLanguage } from '../contexts/LanguageContext';
  * reposunun GitHub Release'ine yüklenir. Yeni sürümde etiketi (tag) güncelleyin.
  */
 const DOWNLOAD_URL =
-  'https://github.com/sbabadag/sebawebstorage/releases/download/modelsolver-v0.4.0-beta/ModelSolver-Setup-win-x64.exe';
+  'https://github.com/sbabadag/sebawebstorage/releases/download/modelsolver-v0.5.0-beta/ModelSolver-Setup-win-x64.exe';
 const NOTES_URL =
-  'https://github.com/sbabadag/sebawebstorage/releases/tag/modelsolver-v0.4.0-beta';
+  'https://github.com/sbabadag/sebawebstorage/releases/tag/modelsolver-v0.5.0-beta';
 
 const ModelSolver = () => {
   const { t } = useLanguage();
@@ -98,7 +98,7 @@ const ModelSolver = () => {
                   </p>
                   <span className="font-poppins text-gray-400 text-xs md:text-sm">{notes.date}</span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   {noteGroups.map((g) => (
                     <div key={g.title} className="bg-white/5 border border-white/25 rounded-xl p-4">
                       <p className="font-poppins font-semibold text-white text-xs uppercase tracking-[0.2em] mb-3">
