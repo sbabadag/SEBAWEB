@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.4",
+    "version": "Beta 0.5",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -223,32 +223,44 @@
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.4'te neler var",
-      "date": "2 Aralık 2026",
+      "title": "Beta 0.5'te neler var",
+      "date": "3 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Guseli alın levhası ve mahya eki",
-              "t": "4E / 4ES / 8ES düzenleri; AISC 360, AISC 358 ve TBDY Ek 9B'ye göre bulon, levha, kaynak, kolon ve takviye kontrolleri, ayrıntılı hesap raporu"
+              "b": "Genel hesap raporu (Word)",
+              "t": "kapak, içindekiler, görünüşler, yükler, kombinasyonlar, deplasman haritası ve kontrollerle çözümden doldurulan .docx rapor"
             },
             {
-              "b": "Birleşim optimizasyonu",
-              "t": "son analizin kuvvetleriyle en hafif düzen, bulon çapı ve levha kalınlığı; Kontrol et ve 4 yönlü canlı görünüm"
+              "b": "Uzat",
+              "t": "çubuğu ekseni boyunca ya da alan kenarını verilen Δ kadar uzatır / kısaltır (Ctrl+Shift+E)"
             },
             {
-              "b": "Kren yükü (CRANE)",
-              "t": "TS EN 1991-3 ya da ASCE 7 teker yükleri, her eleman için en elverişsiz kren konumu; tonajdan kren kataloğu"
+              "b": "Tutamakla taşıma",
+              "t": "çubuk uçları ve alan köşeleri tek tek taşınabilir"
             },
             {
-              "b": "Hareketli katar (TRAIN)",
-              "t": "elle tanımlanan teker dizisini bir yol boyunca gezdirme"
+              "b": "Ada göre bul",
+              "t": "Ctrl+F penceresinde eleman adıyla arama (K30.2, joker, E3-E8 aralığı); bulunanlara yaklaşılır"
             },
             {
-              "b": "AUTOSIZE küçültme turu",
-              "t": "her eleman bir alt kesitle gerçek yeniden analizle denenir; daha hafif sonuçlar"
+              "b": "Silmede düğüm temizliği",
+              "t": "eleman ya da alan silinince boşta kalan düğümler de silinir"
+            },
+            {
+              "b": "Tutulma grafiği",
+              "t": "bağlanan eleman, mesnet ve çapraz kesişim noktaları görünür; istenen nokta \"tutulu değil\" işaretlenebilir"
+            },
+            {
+              "b": "Portal sihirbazı",
+              "t": "virgüllü ondalık (4*7,5); çatı aşıkları ve cephe kuşakları ayrı ayrı seçilebilir"
+            },
+            {
+              "b": "Son açılanlar ve yeni profiller",
+              "t": "Dosya menüsünde son 10 dosya; CFRHS200x100x3 ve x2.5 kutu profiller"
             }
           ]
         },
@@ -256,20 +268,20 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Analiz hızı",
-              "t": "bindirmeli aşıklı modellerde yaklaşık 2 kat hızlı (32 sn → 15 sn)"
+              "b": "Yanal burulmalı burkulma",
+              "t": "aşık ve kuşak noktaları yalnız üst başlığı tutulu sayar; daha gerçekçi ve güvenli tarafta"
             },
             {
-              "b": "Bellek",
-              "t": "krenli analizlerde büyük düşüş (11.2 GB → 2.5 GB); 60 m portal + kren artık 2 dakikada çözülüyor"
+              "b": "Oran renkleri",
+              "t": "1.0'ın altı en fazla turuncu, 1.0 ve üstü yalnız kırmızı"
             },
             {
-              "b": "Deprem",
-              "t": "TBDY mod birleştirmesinde etkisiz modlar çıkarıldı, düşey deprem hızlandı"
+              "b": "Yeni bilgisayarda açma",
+              "t": "kütüphane yolu bulunamazsa programın kendi profil kütüphanesi kullanılır"
             },
             {
-              "b": "Ekran güncelleme",
-              "t": "paneller, tablolar ve açık pencereler model değişince kendiliğinden güncellenir"
+              "b": "Ekran",
+              "t": "daha ince çizgiler ve mesnet sembolleri, daha sade görünüm"
             }
           ]
         },
@@ -277,16 +289,20 @@
           "title": "Hata düzeltmeleri",
           "items": [
             {
-              "b": "DAM",
-              "t": "gergili aşık ve kuşaklarda sahte \"Yapı kararsız\" hatası giderildi"
+              "b": "TBDY Bölüm 9",
+              "t": "guseli parçalar, kutu kesitler, çaprazlar ve konsollarda hatalı \"YETERSİZ\" sonuçlar düzeltildi"
             },
             {
-              "b": "Birleşim",
-              "t": "kolon ucu ataması, TBDY 9B kapasite momenti ve guse boyu (Lh) düzeltildi"
+              "b": "Plan düzleminde çizim",
+              "t": "kiriş ve alanın bazen oluşmaması düzeltildi; snap çizilen kotta kalır, üst üste eleman çizilmez"
             },
             {
-              "b": "Görünüm ve tablolar",
-              "t": "Düz model sonrası eski diyagram kalmıyor; sehim tablosunda Z aşık kesit adı doğru"
+              "b": "Böl",
+              "t": "uzatma ya da uç taşıma sonrası yeni boy kullanılıyor"
+            },
+            {
+              "b": "Genel rapor",
+              "t": "rapor sonrası ekranın arka planı eski haline dönüyor"
             }
           ]
         }
