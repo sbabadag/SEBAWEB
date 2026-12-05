@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.5",
+    "version": "Beta 0.6",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
@@ -223,44 +223,40 @@
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
-      "title": "What's new in Beta 0.5",
-      "date": "December 3, 2026",
+      "title": "What's new in Beta 0.6",
+      "date": "December 5, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
           "title": "New",
           "items": [
             {
-              "b": "General calculation report (Word)",
-              "t": "a .docx report filled from the solution, with cover, contents, views, loads, combinations, displacement map and checks"
+              "b": "Import from Tekla (SDNF / IFC)",
+              "t": "Tekla steel models become analytical models; members are connected, profiles mapped to the library, grids and levels generated automatically"
             },
             {
-              "b": "Extend",
-              "t": "lengthens / shortens a member along its axis or an area edge by a given Δ (Ctrl+Shift+E)"
+              "b": "Send to Tekla and Robot",
+              "t": "the model is built in the open Tekla model (Open API) or the open Robot session; to Robot with sections, panels, loads, combinations and member types"
             },
             {
-              "b": "Move by handles",
-              "t": "member ends and area corners can be moved one at a time"
+              "b": "CAD commands",
+              "t": "Trim (T), Extend to boundary (E), Join (J), Mirror (Shift+M) and UCS (U)"
             },
             {
-              "b": "Find by name",
-              "t": "search members by name in the Ctrl+F dialog (K30.2, wildcards, E3-E8 range) and zoom to them"
+              "b": "Repair model",
+              "t": "merges close nodes, connects nodes near members, trims overlapping members end to end; live preview"
             },
             {
-              "b": "Node cleanup on delete",
-              "t": "nodes left unused after deleting a member or area are removed too"
+              "b": "View filter",
+              "t": "show / hide by criteria, isolate selection, hide selection (Ctrl+Shift+F)"
             },
             {
-              "b": "Restraint diagram",
-              "t": "connected members, supports and brace crossings are shown; any point can be marked \"not restrained\""
+              "b": "Single member diagrams",
+              "t": "loads, N, V, T, M and displacement of the selected member stacked; combination envelope (Ctrl+Shift+L)"
             },
             {
-              "b": "Portal wizard",
-              "t": "comma decimals (4*7,5); roof purlins and wall girts can be switched on or off separately"
-            },
-            {
-              "b": "Recent files and new sections",
-              "t": "last 10 files in the File menu; CFRHS200x100x3 and x2.5 hollow sections"
+              "b": "SS / S1 from location (AFAD)",
+              "t": "from the Turkish seismic hazard map by latitude/longitude, district centre or address search"
             }
           ]
         },
@@ -268,41 +264,20 @@
           "title": "Improvements",
           "items": [
             {
-              "b": "Lateral-torsional buckling",
-              "t": "purlin and girt points now restrain only the top flange; more realistic and on the safe side"
+              "b": "Area load direction in local axes",
+              "t": "dir=1 / dir=2 or an in-between direction; old files are converted on open"
             },
             {
-              "b": "Ratio colours",
-              "t": "at most orange below 1.0, red only at 1.0 and above"
+              "b": "Mechanism diagnosis",
+              "t": "coincident unconnected nodes are reported and Repair model is suggested"
             },
             {
-              "b": "Opening on another PC",
-              "t": "the program's own section library is used when the model's library path is missing"
+              "b": "Icon toolbar",
+              "t": "text buttons replaced by icons; name and shortcut in the tooltip"
             },
             {
-              "b": "Display",
-              "t": "thinner lines and support symbols, a cleaner view"
-            }
-          ]
-        },
-        {
-          "title": "Fixes",
-          "items": [
-            {
-              "b": "TBDY Chapter 9",
-              "t": "false \"INADEQUATE\" results fixed for haunched parts, hollow sections, braces and cantilevers"
-            },
-            {
-              "b": "Drawing in plan",
-              "t": "members and areas sometimes not being created is fixed; snaps stay on the drawing level and duplicate members are blocked"
-            },
-            {
-              "b": "Split",
-              "t": "uses the new length after extending or moving an end"
-            },
-            {
-              "b": "General report",
-              "t": "the screen background is restored after the report"
+              "b": "Selection and display",
+              "t": "clear yellow selection highlight, text rescales when the display scale changes"
             }
           ]
         }

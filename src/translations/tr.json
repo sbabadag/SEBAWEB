@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.5",
+    "version": "Beta 0.6",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -223,44 +223,40 @@
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.5'te neler var",
-      "date": "3 Aralık 2026",
+      "title": "Beta 0.6'da neler var",
+      "date": "5 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Genel hesap raporu (Word)",
-              "t": "kapak, içindekiler, görünüşler, yükler, kombinasyonlar, deplasman haritası ve kontrollerle çözümden doldurulan .docx rapor"
+              "b": "Tekla'dan model alma (SDNF / IFC)",
+              "t": "Tekla çelik modeli analitik modele dönüşür; elemanlar bağlanır, profiller kütüphaneye eşlenir, akslar ve katlar kendiliğinden üretilir"
             },
             {
-              "b": "Uzat",
-              "t": "çubuğu ekseni boyunca ya da alan kenarını verilen Δ kadar uzatır / kısaltır (Ctrl+Shift+E)"
+              "b": "Tekla ve Robot'a gönderme",
+              "t": "model açık Tekla modeline (Open API) ya da açık Robot oturumuna kurulur; Robot'a kesitler, paneller, yükler, kombinasyonlar ve eleman tipleriyle"
             },
             {
-              "b": "Tutamakla taşıma",
-              "t": "çubuk uçları ve alan köşeleri tek tek taşınabilir"
+              "b": "CAD komutları",
+              "t": "Kırp (T), Sınıra uzat (E), Birleştir (J), Aynala (Shift+M) ve UCS (U)"
             },
             {
-              "b": "Ada göre bul",
-              "t": "Ctrl+F penceresinde eleman adıyla arama (K30.2, joker, E3-E8 aralığı); bulunanlara yaklaşılır"
+              "b": "Model tamir et",
+              "t": "yakın düğümleri birleştirir, elemana yakın düğümü bağlar, binen elemanları uç uca getirir; canlı önizleme"
             },
             {
-              "b": "Silmede düğüm temizliği",
-              "t": "eleman ya da alan silinince boşta kalan düğümler de silinir"
+              "b": "Görünüm filtresi",
+              "t": "ölçütlerle göster / gizle, yalnız seçimi göster, seçimi gizle (Ctrl+Shift+F)"
             },
             {
-              "b": "Tutulma grafiği",
-              "t": "bağlanan eleman, mesnet ve çapraz kesişim noktaları görünür; istenen nokta \"tutulu değil\" işaretlenebilir"
+              "b": "Tek eleman diyagramları",
+              "t": "seçili çubuğun yükleri, N, V, T, M ve deplasmanı alt alta; kombinasyon zarfı (Ctrl+Shift+L)"
             },
             {
-              "b": "Portal sihirbazı",
-              "t": "virgüllü ondalık (4*7,5); çatı aşıkları ve cephe kuşakları ayrı ayrı seçilebilir"
-            },
-            {
-              "b": "Son açılanlar ve yeni profiller",
-              "t": "Dosya menüsünde son 10 dosya; CFRHS200x100x3 ve x2.5 kutu profiller"
+              "b": "AFAD konumdan SS / S1",
+              "t": "enlem/boylam, ilçe merkezi ya da adres aramasıyla deprem tehlike haritasından"
             }
           ]
         },
@@ -268,41 +264,20 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Yanal burulmalı burkulma",
-              "t": "aşık ve kuşak noktaları yalnız üst başlığı tutulu sayar; daha gerçekçi ve güvenli tarafta"
+              "b": "Alan aktarım yönü yerel eksende",
+              "t": "dir=1 / dir=2 ya da ara yön; eski dosyalar açılışta çevrilir"
             },
             {
-              "b": "Oran renkleri",
-              "t": "1.0'ın altı en fazla turuncu, 1.0 ve üstü yalnız kırmızı"
+              "b": "Mekanizma teşhisi",
+              "t": "aynı yerde duran bağlantısız düğümler bildirilir, Model tamir et önerilir"
             },
             {
-              "b": "Yeni bilgisayarda açma",
-              "t": "kütüphane yolu bulunamazsa programın kendi profil kütüphanesi kullanılır"
+              "b": "İkonlu araç çubuğu",
+              "t": "yazılı düğmeler ikona çevrildi; ad ve kısayol araç ipucunda"
             },
             {
-              "b": "Ekran",
-              "t": "daha ince çizgiler ve mesnet sembolleri, daha sade görünüm"
-            }
-          ]
-        },
-        {
-          "title": "Hata düzeltmeleri",
-          "items": [
-            {
-              "b": "TBDY Bölüm 9",
-              "t": "guseli parçalar, kutu kesitler, çaprazlar ve konsollarda hatalı \"YETERSİZ\" sonuçlar düzeltildi"
-            },
-            {
-              "b": "Plan düzleminde çizim",
-              "t": "kiriş ve alanın bazen oluşmaması düzeltildi; snap çizilen kotta kalır, üst üste eleman çizilmez"
-            },
-            {
-              "b": "Böl",
-              "t": "uzatma ya da uç taşıma sonrası yeni boy kullanılıyor"
-            },
-            {
-              "b": "Genel rapor",
-              "t": "rapor sonrası ekranın arka planı eski haline dönüyor"
+              "b": "Seçim ve ekran",
+              "t": "belirgin sarı seçim vurgusu, ekran ölçeği değişince yazılar yeniden ölçeklenir"
             }
           ]
         }
