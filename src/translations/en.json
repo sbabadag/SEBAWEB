@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.6",
+    "version": "Beta 0.7",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
@@ -223,40 +223,40 @@
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
-      "title": "What's new in Beta 0.6",
-      "date": "December 5, 2026",
+      "title": "What's new in Beta 0.7",
+      "date": "December 7, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
           "title": "New",
           "items": [
             {
-              "b": "Import from Tekla (SDNF / IFC)",
-              "t": "Tekla steel models become analytical models; members are connected, profiles mapped to the library, grids and levels generated automatically"
+              "b": "Automatic updates",
+              "t": "the program checks for a new version at start-up; the installer is verified with SHA-256 and installed in one click"
             },
             {
-              "b": "Send to Tekla and Robot",
-              "t": "the model is built in the open Tekla model (Open API) or the open Robot session; to Robot with sections, panels, loads, combinations and member types"
+              "b": "Rigid diaphragm",
+              "t": "rigid diaphragms on areas; TBDY storey forces at the centre of mass, partial diaphragm support"
             },
             {
-              "b": "CAD commands",
-              "t": "Trim (T), Extend to boundary (E), Join (J), Mirror (Shift+M) and UCS (U)"
+              "b": "TBDY Chapter 9 in ratios",
+              "t": "b/t, Lb, KL/i, strong column and panel zone rules now drive steel ratios and automatic sizing; doubler plates"
             },
             {
-              "b": "Repair model",
-              "t": "merges close nodes, connects nodes near members, trims overlapping members end to end; live preview"
+              "b": "Match properties",
+              "t": "copies a member's properties to the members you click (Ctrl+Shift+V)"
             },
             {
-              "b": "View filter",
-              "t": "show / hide by criteria, isolate selection, hide selection (Ctrl+Shift+F)"
+              "b": "Dimension lines",
+              "t": "persistent aligned, horizontal and vertical dimensions, also in the report"
             },
             {
-              "b": "Single member diagrams",
-              "t": "loads, N, V, T, M and displacement of the selected member stacked; combination envelope (Ctrl+Shift+L)"
+              "b": "Built-up I sections",
+              "t": "welded I sections from plate sizes, user library"
             },
             {
-              "b": "SS / S1 from location (AFAD)",
-              "t": "from the Turkish seismic hazard map by latitude/longitude, district centre or address search"
+              "b": "General report",
+              "t": "wind, snow, seismic system, combination and storey drift calculations with code formulas"
             }
           ]
         },
@@ -264,20 +264,16 @@
           "title": "Improvements",
           "items": [
             {
-              "b": "Area load direction in local axes",
-              "t": "dir=1 / dir=2 or an in-between direction; old files are converted on open"
+              "b": "Divide and Join",
+              "t": "divide at member intersections and selected points; each chain joined separately"
             },
             {
-              "b": "Mechanism diagnosis",
-              "t": "coincident unconnected nodes are reported and Repair model is suggested"
+              "b": "Check tab",
+              "t": "read-only selection info and the detailed report in their own tab"
             },
             {
-              "b": "Icon toolbar",
-              "t": "text buttons replaced by icons; name and shortcut in the tooltip"
-            },
-            {
-              "b": "Selection and display",
-              "t": "clear yellow selection highlight, text rescales when the display scale changes"
+              "b": "Loads tab",
+              "t": "follows the selection; double-click a load in the list to edit it"
             }
           ]
         }
