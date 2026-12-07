@@ -201,7 +201,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.6",
+    "version": "Beta 0.7",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -223,40 +223,40 @@
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.6'da neler var",
-      "date": "5 Aralık 2026",
+      "title": "Beta 0.7'de neler var",
+      "date": "7 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Tekla'dan model alma (SDNF / IFC)",
-              "t": "Tekla çelik modeli analitik modele dönüşür; elemanlar bağlanır, profiller kütüphaneye eşlenir, akslar ve katlar kendiliğinden üretilir"
+              "b": "Otomatik güncelleme",
+              "t": "program açılışta yeni sürümü denetler; kurulum SHA-256 ile doğrulanıp tek tıkla kurulur"
             },
             {
-              "b": "Tekla ve Robot'a gönderme",
-              "t": "model açık Tekla modeline (Open API) ya da açık Robot oturumuna kurulur; Robot'a kesitler, paneller, yükler, kombinasyonlar ve eleman tipleriyle"
+              "b": "Rijit diyafram",
+              "t": "alanlara rijit diyafram; TBDY kat kuvveti kütle merkezine, kısmi diyafram desteği"
             },
             {
-              "b": "CAD komutları",
-              "t": "Kırp (T), Sınıra uzat (E), Birleştir (J), Aynala (Shift+M) ve UCS (U)"
+              "b": "TBDY Bölüm 9 oranlarda",
+              "t": "b/t, Lb, KL/i, güçlü kolon ve kayma bölgesi koşulları çelik oranına ve otomatik kesit seçimine yansır; takviye levhası (doubler)"
             },
             {
-              "b": "Model tamir et",
-              "t": "yakın düğümleri birleştirir, elemana yakın düğümü bağlar, binen elemanları uç uca getirir; canlı önizleme"
+              "b": "Özellik eşle",
+              "t": "bir elemanın özelliklerini tıklanan elemanlara aktarır (Ctrl+Shift+V)"
             },
             {
-              "b": "Görünüm filtresi",
-              "t": "ölçütlerle göster / gizle, yalnız seçimi göster, seçimi gizle (Ctrl+Shift+F)"
+              "b": "Ölçü çizgileri",
+              "t": "hizalı, yatay ve düşey kalıcı ölçüler; raporda da görünür"
             },
             {
-              "b": "Tek eleman diyagramları",
-              "t": "seçili çubuğun yükleri, N, V, T, M ve deplasmanı alt alta; kombinasyon zarfı (Ctrl+Shift+L)"
+              "b": "Yapma I kesit",
+              "t": "levha ölçülerinden kaynaklı I kesit, kullanıcı kütüphanesi"
             },
             {
-              "b": "AFAD konumdan SS / S1",
-              "t": "enlem/boylam, ilçe merkezi ya da adres aramasıyla deprem tehlike haritasından"
+              "b": "Genel rapor",
+              "t": "rüzgar, kar, deprem sistemi, kombinasyon ve kat ötelemesi hesapları formülleriyle"
             }
           ]
         },
@@ -264,20 +264,16 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Alan aktarım yönü yerel eksende",
-              "t": "dir=1 / dir=2 ya da ara yön; eski dosyalar açılışta çevrilir"
+              "b": "Böl ve Birleştir",
+              "t": "eleman kesişimlerinden ve seçili noktalardan bölme; her zincir ayrı birleştirilir"
             },
             {
-              "b": "Mekanizma teşhisi",
-              "t": "aynı yerde duran bağlantısız düğümler bildirilir, Model tamir et önerilir"
+              "b": "Kontrol sekmesi",
+              "t": "salt okunur seçim bilgileri ve ayrıntılı rapor ayrı sekmede"
             },
             {
-              "b": "İkonlu araç çubuğu",
-              "t": "yazılı düğmeler ikona çevrildi; ad ve kısayol araç ipucunda"
-            },
-            {
-              "b": "Seçim ve ekran",
-              "t": "belirgin sarı seçim vurgusu, ekran ölçeği değişince yazılar yeniden ölçeklenir"
+              "b": "Yükler sekmesi",
+              "t": "seçimi izler; listede çift tıklayınca yük düzenlenir"
             }
           ]
         }
