@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Solver | Çelik yapılar için 3B analiz ve tasarım</title>
+<meta name="description" content="Model Solver: 3B çubuk yapıların analizi, TBDY 2018 ve ÇYTHYE 2018'e göre çelik kontrolü, otomatik kesit seçimi, birleşim hesapları ve Word rapor. Portal yapı sihirbazı, Tekla / IFC / Robot aktarımı.">
+<meta property="og:title" content="Model Solver: çelik yapılar için 3B analiz ve tasarım">
+<meta property="og:description" content="Modelle, çöz, kontrol et, raporla. TBDY 2018, ÇYTHYE 2018, TS EN 1991, AISI S100. 30 gün ücretsiz beta.">
+<meta property="og:image" content="img/hero.jpg">
+<style>
+:root{
+  --bg:#0f141b; --bg2:#151c25; --card:#1a2330; --line:#263243;
+  --text:#e6ebf1; --muted:#9aa8b8; --accent:#f5a524; --accent2:#3fb6e8;
+  --radius:14px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* üst menü */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(15,20,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:30px;height:30px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.primary{background:var(--accent);color:#1b1300}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.nav .btn{padding:8px 16px}
+
+/* giriş */
+.hero{padding:72px 0 40px;background:radial-gradient(1000px 420px at 75% 0%,rgba(63,182,232,.13),transparent 70%),radial-gradient(700px 360px at 10% 10%,rgba(245,165,36,.09),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(245,165,36,.5);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.3px}
+h1{font-size:46px;line-height:1.12;margin:16px 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ver{margin-top:14px;font-size:14px;color:var(--muted)}
+.shot{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;background:#0b0f14;cursor:zoom-in}
+.codes{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
+.codes span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg2)}
+
+/* bölümler */
+section{padding:72px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+h2{font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.3px}
+h3{font-size:20px;margin:0 0 8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:56px 0}
+.feature.rev .txt{order:2}
+.feature ul{padding-left:0;list-style:none;margin:14px 0 0}
+.feature li{position:relative;padding-left:26px;margin:9px 0;color:#cfd7e1}
+.feature li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.feature li b{color:var(--text)}
+.feature p{color:var(--muted);margin:0}
+.feature>*,.hero .grid>*,.pair>*{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .shot{box-shadow:0 14px 40px rgba(0,0,0,.4);aspect-ratio:4/3;object-fit:cover;object-position:center top;width:100%}
+
+/* kart ızgarası */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.ico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(245,165,36,.12);color:var(--accent)}
+.ico svg{width:19px;height:19px}
+
+/* tüm özellikler */
+.all{columns:3;column-gap:28px}
+.all .grp{break-inside:avoid;margin:0 0 26px}
+.all h3{font-size:16px;color:var(--accent);margin-bottom:8px}
+.all ul{margin:0;padding-left:18px;color:#cfd7e1;font-size:15px}
+.all li{margin:4px 0}
+kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--text)}
+code{font:14px ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* adımlar */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1300;font-weight:700;margin-bottom:12px}
+.step h3{font-size:16px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+
+/* metin dosyası */
+pre.ms{background:#0b0f14;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;color:#cfd7e1;margin:0}
+pre.ms .c{color:#6b7c90} pre.ms .k{color:var(--accent2);font-weight:600}
+
+/* indir */
+.download{text-align:center}
+.download .box{max-width:720px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:44px 32px}
+.download .btn.primary{font-size:17px;padding:14px 28px}
+.reqs{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+.notes{text-align:left;margin-top:26px;font-size:14px;color:var(--muted);max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:14px;display:none}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* büyütme */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
+
+@media (max-width:980px){
+  .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
+  .feature.rev .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .all{columns:2}
+  .steps{grid-template-columns:1fr 1fr}
+  nav.links{display:none}
+  h1{font-size:36px}
+}
+@media (max-width:620px){
+  .cards,.steps,.pair{grid-template-columns:1fr}
+  .all{columns:1}
+  section{padding:52px 0}
+  h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f5a524"/><path d="M7 25V12l9-6 9 6v13" fill="none" stroke="#1b1300" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 12l18 13M25 12L7 25" stroke="#1b1300" stroke-width="1.6"/></svg>
+      Model Solver
+    </a>
+    <nav class="links">
+      <a href="#analiz">Analiz</a>
+      <a href="#celik">Çelik tasarım</a>
+      <a href="#modelleme">Modelleme</a>
+      <a href="#rapor">Rapor</a>
+      <a href="#aktarim">Aktarım</a>
+      <a href="#ozellikler">Tüm özellikler</a>
+    </nav>
+    <a class="btn primary" href="#indir">İndir</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="badge">BETA · 30 gün ücretsiz</span>
+        <h1>Çelik yapıları <em>modelle, çöz, kontrol et</em> ve raporla.</h1>
+        <p class="lead">Model Solver, 3B çubuk yapıların statik ve deprem analizini yapan, çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol edip en hafif kesiti kendisi seçen, birleşimleri hesaplayan ve Word raporunu hazırlayan bir masaüstü programıdır. Sanayi yapıları, hangarlar ve portal çerçeveler için tasarlandı.</p>
+        <div class="cta">
+          <a class="btn primary" href="#indir" data-download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+            Windows için indir
+          </a>
+          <a class="btn ghost" href="#ozellikler">Tüm özellikler</a>
+        </div>
+        <div class="ver" data-version>Windows 10 / 11, 64 bit</div>
+      </div>
+      <img class="shot" src="img/hero.jpg" alt="Model Solver modelleyicisi: hangar modeli, yük kombinasyonları ve çelik oranları" data-cap="Hangar modeli, kombinasyonlar ve çelik oranları">
+    </div>
+    <div class="codes">
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>AISC 358 · TBDY Ek 9B</span><span>TS EN 1991-1-3 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>TS 498</span>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">Neden Model Solver</div>
+    <h2>Sanayi yapısını baştan sona tek programda bitirin</h2>
+    <p class="sub">Geometriyi bir sihirbazla kurun, kar, rüzgar, deprem ve kren yüklerini üretin, kombinasyonları otomatik oluşturun. Program analiz eder, her elemanı yönetmeliğe göre kontrol eder, kesitleri küçültür ve hesap raporunu yazar.</p>
+    <div class="cards">
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>Dakikalar içinde model</h3><p>Portal yapı sihirbazı aksları, guseli çerçeveleri, aşık, kuşak, çapraz, yükleri ve kombinasyonları tek seferde kurar.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Yönetmeliğe uygun analiz</h3><p>Doğrudan Analiz Yöntemi (DAM), P-Delta, TBDY eşdeğer deprem ve mod birleştirme, rijit diyafram.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM10 8v12M14 8v12M5 20h14"/></svg></span>En hafif kesit</h3><p>Otomatik kesit seçimi, grup bazında tasarım, sehim ve öteleme sınırları, önerilen kesitler listesi.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Birleşim hesapları</h3><p>Guseli alın levhalı kolon kiriş ve mahya birleşimleri, optimizasyon ve dört yönlü çizim.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg></span>Hazır hesap raporu</h3><p>Görüntülü Word genel raporu, eleman bazında ayrıntılı rapor, metraj ve çelik tonajı.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span>Diğer programlarla çalışır</h3><p>Tekla Structures (IFC, SDNF, Open API) ve Autodesk Robot ile model alışverişi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="analiz">
+  <div class="wrap">
+    <div class="kicker">Analiz</div>
+    <h2>Statik, ikinci mertebe ve deprem analizi</h2>
+    <p class="sub">Direkt rijitlik yöntemiyle çalışan 3B çerçeve ve kafes çözücüsü. Yükler, kombinasyonlar ve analiz ayarları açık, okunabilir bir metin dosyasında tutulur.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Yükler kendiliğinden üretilir</h3>
+        <p>Konumu ve yapının ölçülerini verin, program yük durumlarını hesaplasın.</p>
+        <ul>
+          <li><b>Kar ve rüzgar</b> TS EN 1991-1-3 / 1-4 ve TS 498'e göre, ilçe bazında kar bölgesi, panel bazında c<sub>pe</sub>, a-d iç basınç durumları, çatı sürtünmesi</li>
+          <li><b>Deprem</b> TBDY 2018 eşdeğer deprem yükü ve mod birleştirme; S<sub>S</sub> ve S<sub>1</sub> AFAD verisinden koordinat ya da adresle bulunur</li>
+          <li><b>Kren ve hareketli yükler</b> EN 1991-3 katsayıları, tonajdan katalog değerleri, her eleman için kritik konum taraması</li>
+          <li><b>Sıcaklık</b> düzgün ΔT ve kesitte sıcaklık farkı, mesnet çökmesi, trapez ve tekil yükler</li>
+          <li><b>AUTOCOMBO</b> yük tiplerinden yönetmelik kombinasyonları, zarf sonuçları</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/ruzgar.jpg" alt="Kar ve rüzgar yüklü hangar modeli" data-cap="Kar ve rüzgar üreteçleri, alan yükleri">
+        <img class="shot" src="img/deprem.jpg" alt="Deprem parametreleri penceresi, konumdan SS ve S1" data-cap="Deprem penceresi: konumdan ya da adresten SS / S1">
+        <img class="shot" src="img/kren.jpg" alt="Kren rayları ve tekerlek yükleri" data-cap="Kren yolu, tekerlek yükleri">
+        <img class="shot" src="img/yuk_aktarimi.jpg" alt="Alan yüklerinin çubuklara aktarımı" data-cap="Alan yüklerinin aşık ve makaslara aktarımı">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Doğru analiz yöntemleri</h3>
+        <ul>
+          <li><b>Doğrudan Analiz Yöntemi (DAM)</b> azaltılmış rijitlik ve geometrik kusurlarla</li>
+          <li><b>P-Delta</b> ikinci mertebe etkileri, yinelemeli çözüm</li>
+          <li><b>Modal analiz</b> özdeğerler, kütle katılımı, TBDY ölçeklemesi</li>
+          <li><b>Rijit diyafram</b> alanlara atanır, kütle merkezi ve kısmi diyafram</li>
+          <li><b>Uç serbestlikleri, yaylar, eğik mesnetler</b>, yük taşımayan mekanizmalar otomatik tutulur</li>
+          <li>Paralel hesap: büyük modellerde kombinasyonlar ve kontroller tüm çekirdeklerde çalışır</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/diyagram.jpg" alt="Tek eleman kesit tesiri diyagramları ve zarf" data-cap="Tek eleman diyagramları: N, V, M, deplasman ve zarf">
+        <img class="shot" src="img/deplasman.jpg" alt="mm cinsinden deplasman haritası" data-cap="Deplasman haritası (mm)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="celik" class="alt">
+  <div class="wrap">
+    <div class="kicker">Çelik tasarım</div>
+    <h2>Her eleman, her kombinasyon, yönetmeliğe göre</h2>
+    <p class="sub">Oranlar yalnız kombinasyonlardan hesaplanır, en büyük oran ve belirleyici madde her çubuğun üzerinde yazar. 1,0'ı aşan eleman kırmızıyla hemen görünür.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Kapsamlı çelik kontrolü</h3>
+        <ul>
+          <li><b>ÇYTHYE 2018 / AISC 360</b> eksenel, eğilme, kesme, birleşik etki, yanal burulmalı burkulma (C<sub>b</sub> otomatik)</li>
+          <li><b>TBDY 2018 Bölüm 9</b> süneklik koşulları, Tablo 9.3 b/t sınırları, güçlü kolon, panel bölgesi, kat ötelemesi</li>
+          <li><b>Kesit tipleri</b> I, H, U, kutu, boru, L, T, kaynaklı yapma ve tek simetrili I; kesit sınıfları raporda</li>
+          <li><b>Soğuk şekillendirilmiş C / Z aşıklar</b> AISI S100-16, bindirmeli sürekli Z aşık, otomatik bindirme boyu, gergiler</li>
+          <li><b>Kompozit kirişler</b> inşaat aşaması ve kompozit aşama, kayma bağlayıcıları, sehim</li>
+          <li><b>Guseli elemanlar</b> istasyon bazında kontrol, profile oranlı guse yüksekliği</li>
+          <li><b>Sehim ve öteleme</b> sınırları, burkulma boyları ve tutulma noktaları modelden</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/oran.jpg" alt="Çerçevede çelik kontrol oranları" data-cap="Çerçevede çelik oranları ve TBDY Bölüm 9 koşulları">
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>En hafif kesiti program seçer</h3>
+        <ul>
+          <li><b>Otomatik kesit seçimi (AUTOSIZE)</b> profil ailesinde kontrolü ve sehimi sağlayan en hafif kesit, küçültme turu</li>
+          <li><b>Grup bazında tasarım</b> aynı gruptaki elemanlar tek kesit, grup başına profil ailesi</li>
+          <li><b>Önerilen kesitler</b> seçili çubuk için yeterli kesitler hafiften ağıra; tıklayınca atanır</li>
+          <li>Avrupa profil kütüphanesi (IPE, HEA, HEB, UNP, kutu, boru, L) ve Almetsan C / Z kataloğu</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/onerilen.jpg" alt="Kontrol sekmesinde önerilen kesitler" data-cap="Kontrol sekmesi: önerilen kesitler">
+        <img class="shot" src="img/kompozit.jpg" alt="Kompozit kiriş penceresi" data-cap="Kompozit kiriş tanımı">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Birleşim hesapları</h3>
+        <p>Analiz sonuçlarından birleşim kuvvetleri alınır, birleşim parametrik olarak boyutlandırılır ve kontrol edilir.</p>
+        <ul>
+          <li><b>Guseli alın levhalı kolon kiriş birleşimi</b> ve <b>mahya birleşimi</b></li>
+          <li>AISC 358 ve TBDY Ek 9B moment aktaran birleşim kuralları</li>
+          <li><b>Optimize et</b>: bulon, levha ve berkitme boyutlarını en ekonomik hale getirir</li>
+          <li>Dört yönlü birleşim çizimi, kapsam dışı geometride uyarı</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/birlesim.jpg" alt="Birleşim penceresi ve dört yönlü görünüş" data-cap="Birleşim hesabı, optimizasyon ve dört yönlü görünüş">
+    </div>
+  </div>
+</section>
+
+<section id="modelleme">
+  <div class="wrap">
+    <div class="kicker">Modelleme</div>
+    <h2>CAD gibi çizen, sihirbazla kuran modelleyici</h2>
+    <p class="sub">GPU hızlandırmalı 3B görünüm, gerçek kesitli profil gösterimi, akslar, plan ve aks kesitleri. Çizim komutları AutoCAD alışkanlıklarıyla çalışır.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Portal yapı sihirbazı</h3>
+        <p>Açıklık, çerçeve aralıkları, saçak ve mahya yüksekliği, konum ve zemin bilgisini girin. Sihirbaz şunları kurar:</p>
+        <ul>
+          <li>Akslar, guseli çerçeveler, rüzgar kolonları</li>
+          <li>Çatı aşıkları, cephe kuşakları, çaprazlar ve strutlar (isteğe bağlı)</li>
+          <li>Kar, rüzgar ve deprem yükleri, kombinasyonlar, eleman grupları</li>
+          <li>Tahmini kesitlerle başlar, otomatik kesit seçimi tek tıkla</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/portal.jpg" alt="Portal yapı sihirbazı geometri sayfası" data-cap="Portal yapı sihirbazı">
+        <img class="shot" src="img/portal_model.jpg" alt="Sihirbazın kurduğu portal model" data-cap="Sihirbazın kurduğu model">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Hızlı ve akıllı çizim</h3>
+        <ul>
+          <li>Grid, düğüm, orta nokta, kesişim, aks ve dik <b>snap</b>; UCS, iki nokta taşı / kopyala</li>
+          <li><b>Kırp, sınıra uzat, uzat, birleştir, aynala, böl / nokta koy</b>, tutamaçla uç taşıma</li>
+          <li><b>Makrolar</b>: aşık üret, çapraz yerleştir (X, tek, K, V, Λ), tek tıkla kolon</li>
+          <li><b>Eleman tipleri</b> burkulma ve yanal burulma ayarları, standart tipler (kolon, makas, aşık, strut, çapraz)</li>
+          <li><b>Gruplar, filtreyle seçim, görünüm filtresi</b>, özellik eşleme, model tamiri</li>
+          <li>Kalıcı ölçü çizgileri, uç serbestliği sembolleri, renklendirme (tip, kesit, malzeme, grup)</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/capraz.jpg" alt="Çapraz makrosuyla yerleştirilen cephe ve çatı çaprazları" data-cap="Çapraz yerleştir makrosu">
+        <img class="shot" src="img/gruplar.jpg" alt="Eleman grupları penceresi" data-cap="Eleman grupları">
+        <img class="shot" src="img/olcu.jpg" alt="3B ölçü çizgileri" data-cap="Kalıcı ölçü çizgileri">
+        <img class="shot" src="img/animasyon.gif" alt="Deplasman animasyonu" data-cap="Deplasman animasyonu">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rapor" class="alt">
+  <div class="wrap">
+    <div class="kicker">Rapor ve metraj</div>
+    <h2>Teslime hazır hesap raporu</h2>
+    <p class="sub">Model, yükler, analiz ve çelik kontrolü şablona uygun bir Word belgesinde toplanır. Hesap adımları yönetmelik formülleriyle yazılır.</p>
+    <div class="feature">
+      <div class="txt">
+        <ul>
+          <li><b>Genel rapor (Word)</b> çelik hesap raporu şablonunda, model görüntüleri ve deplasman haritalarıyla</li>
+          <li><b>Eleman ayrıntılı raporu</b> kesit tesirleri, burkulma boyları, tutulma şeması ve her madde için hesap</li>
+          <li><b>Metraj</b> kesit bazında adet, boy ve ağırlık, guse ek ağırlığı dahil; CSV dışa aktarma</li>
+          <li>Tablolar: deplasmanlar, reaksiyonlar, uç kuvvetleri, istasyon sonuçları (CSV, VTK)</li>
+        </ul>
+        <div style="margin-top:22px"><img class="shot" src="img/metraj.jpg" alt="Metraj penceresi" data-cap="Metraj ve çelik tonajı"></div>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/rapor.jpg" alt="Genel rapor sayfaları" data-cap="Word genel raporu">
+        <img class="shot" src="img/eleman_rapor.jpg" alt="Eleman ayrıntılı raporu" data-cap="Eleman ayrıntılı raporu">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aktarim">
+  <div class="wrap">
+    <div class="kicker">Aktarım</div>
+    <h2>Tekla ve Robot ile birlikte çalışır</h2>
+    <p class="sub">Detaylandırma modelini içeri alın, analiz modelini dışarı gönderin.</p>
+    <div class="feature">
+      <div class="txt">
+        <ul>
+          <li><b>İçe aktar</b>: Tekla Structures IFC ve SDNF dosyaları, profil adları kütüphaneye çevrilir</li>
+          <li><b>Tekla'ya gönder</b>: açık Tekla modeline Open API ile çubuklar</li>
+          <li><b>Robot'a aktar</b>: açık Autodesk Robot oturumuna çubuklar, mesnetler, alanlar ve yükler</li>
+          <li><b>Açık metin formatı</b> (<code>.ms</code>): her şey okunabilir, sürüm kontrolüne uygun, komut satırından da çözülür</li>
+        </ul>
+        <pre class="ms" style="margin-top:22px"><span class="c"># portal.ms (kısaltılmış)</span>
+<span class="k">TITLE</span>    Depo 20x60
+<span class="k">ANALYSIS</span> method=DAM
+<span class="k">FRAME</span>    K1 1 2 S275 HEA300
+<span class="k">SNOW</span>     KAR sk=0.75 roof=duopitch areas=CATI
+<span class="k">WIND</span>     W   vb0=28 roof=duopitch areas=CATI,CEPHE
+<span class="k">TBDY</span>     EX dir=X province=Konya R=4 D=2
+<span class="k">AUTOSIZE</span> group=groups
+<span class="k">STEELDESIGN</span> code=CYY2018</pre>
+      </div>
+      <img class="shot" src="img/ifc.jpg" alt="Tekla IFC modelinin aktarımı" data-cap="Tekla Structures IFC aktarımı">
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">İş akışı</div>
+    <h2>Beş adımda proje</h2>
+    <div class="steps">
+      <div class="step"><h3>Modelle</h3><p>Sihirbazla kurun, çizin ya da Tekla'dan alın.</p></div>
+      <div class="step"><h3>Yükle</h3><p>Kar, rüzgar, deprem, kren üreteçleri ve otomatik kombinasyonlar.</p></div>
+      <div class="step"><h3>Çöz</h3><p>DAM, P-Delta ve modal analiz, saniyeler içinde.</p></div>
+      <div class="step"><h3>Boyutlandır</h3><p>Çelik kontrolü, otomatik kesit seçimi ve birleşimler.</p></div>
+      <div class="step"><h3>Raporla</h3><p>Word hesap raporu, eleman raporları ve metraj.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <div class="kicker">Tüm özellikler</div>
+    <h2>Özellik listesi</h2>
+    <p class="sub">Programın şu anki beta sürümündeki özellikler.</p>
+    <div class="all">
+      <div class="grp"><h3>Çözücü</h3><ul>
+        <li>3B çerçeve ve kafes elemanları, uç serbestlikleri, mafsallar</li>
+        <li>Mesnetler, yaylar, eğik mesnetler, mesnet çökmesi</li>
+        <li>Doğrudan Analiz Yöntemi (DAM), P-Delta</li>
+        <li>Modal analiz, TBDY mod birleştirme</li>
+        <li>Rijit diyafram (kot başına, kısmi)</li>
+        <li>Yük taşımayan mekanizmaların otomatik tutulması</li>
+        <li>Bölünmeden bağlanan sürekli çubuklar (split=0)</li>
+        <li>Paralel analiz ve kontrol</li>
+      </ul></div>
+      <div class="grp"><h3>Yükler</h3><ul>
+        <li>Düğüm, düzgün yayılı, tekil, trapez, moment yükleri</li>
+        <li>Alan yükleri, tek / iki doğrultuda aktarım, aşıklara dik yön</li>
+        <li>Kar (TS EN 1991-1-3, TS 498 ilçe tablosu)</li>
+        <li>Rüzgar (TS EN 1991-1-4), panel bazında c<sub>pe</sub>, sürtünme</li>
+        <li>TBDY 2018 eşdeğer deprem, AFAD S<sub>S</sub>/S<sub>1</sub> konumdan</li>
+        <li>Kren ve hareketli katar yükleri (EN 1991-3)</li>
+        <li>Sıcaklık yükleri</li>
+        <li>Yük tipleri ve AUTOCOMBO kombinasyonları</li>
+      </ul></div>
+      <div class="grp"><h3>Çelik kontrolü</h3><ul>
+        <li>ÇYTHYE 2018 / AISC 360 eleman kontrolü</li>
+        <li>TBDY 2018 Bölüm 9 süneklik koşulları</li>
+        <li>Kesit sınıfları, kaynaklı ve tek simetrili kesitler</li>
+        <li>I, H, U, kutu, boru, L, T kesitler</li>
+        <li>Soğuk şekillendirilmiş C / Z (AISI S100-16), bindirmeli Z aşık</li>
+        <li>Kompozit kirişler, iki aşamalı kontrol</li>
+        <li>Guseli elemanlarda istasyon bazında kontrol</li>
+        <li>Sehim ve kat ötelemesi sınırları</li>
+        <li>Burkulma / yanal burulma tutulmaları modelden</li>
+      </ul></div>
+      <div class="grp"><h3>Tasarım araçları</h3><ul>
+        <li>Otomatik kesit seçimi (AUTOSIZE), küçültme turu</li>
+        <li>Grup bazında tasarım ve profil aileleri</li>
+        <li>Önerilen kesitler listesi</li>
+        <li>Guseli alın levhalı ve mahya birleşimleri, optimizasyon</li>
+        <li>Avrupa profil kütüphanesi, Almetsan C / Z kataloğu</li>
+      </ul></div>
+      <div class="grp"><h3>Modelleyici</h3><ul>
+        <li>3B, plan ve aks görünüşleri, gerçek kesitli görünüm</li>
+        <li>Snap, UCS, akslar, derinlik kutusu</li>
+        <li>Kırp <kbd>T</kbd>, sınıra uzat <kbd>E</kbd>, birleştir <kbd>J</kbd>, aynala <kbd>Shift+M</kbd></li>
+        <li>Böl / nokta koy, uzat, iki nokta taşı / kopyala</li>
+        <li>Portal sihirbazı <kbd>Ctrl+Shift+N</kbd></li>
+        <li>Aşık, çapraz ve kolon makroları</li>
+        <li>Eleman tipleri, gruplar, özellik eşle</li>
+        <li>Filtreyle seçim, görünüm filtresi, gizle / göster</li>
+        <li>Model tamiri, silinen elemanlara referans temizliği</li>
+        <li>Ölçü çizgileri, son açılan dosyalar, koyu / açık tema</li>
+      </ul></div>
+      <div class="grp"><h3>Sonuçlar</h3><ul>
+        <li>N, V, M diyagramları, deforme şekil, reaksiyonlar</li>
+        <li>Deplasman haritası (mm), fare ucunda deplasman</li>
+        <li>Deplasman animasyonu</li>
+        <li>Tek eleman diyagram penceresi ve zarf</li>
+        <li>Çubuk üstünde oran etiketleri, renk skalası</li>
+        <li>Alan yükü aktarımı görünümü</li>
+      </ul></div>
+      <div class="grp"><h3>Rapor ve aktarım</h3><ul>
+        <li>Word genel hesap raporu, görüntülü</li>
+        <li>Eleman ayrıntılı raporu, tutulma şeması</li>
+        <li>Metraj ve çelik tonajı, CSV</li>
+        <li>Tekla IFC / SDNF içe aktarma</li>
+        <li>Tekla'ya ve Robot'a dışa aktarma</li>
+        <li>CSV ve VTK (ParaView) çıktıları</li>
+      </ul></div>
+      <div class="grp"><h3>Program</h3><ul>
+        <li>Açık metin model formatı (.ms, .msp, .msm, .msd, .msr)</li>
+        <li>Komut satırı çözücüsü</li>
+        <li>Açılışta güncelleme denetimi, SHA-256 doğrulama</li>
+        <li>30 gün deneme lisansı</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="indir" class="alt download">
+  <div class="wrap">
+    <div class="box">
+      <div class="kicker">Beta</div>
+      <h2>Model Solver'ı deneyin</h2>
+      <p class="sub" style="margin:0 auto 26px">Beta sürümü 30 gün boyunca tüm özellikleriyle ücretsizdir. Kurulumdan sonra program yeni sürümleri kendisi denetler.</p>
+      <a class="btn primary" href="https://selahattinbabadag.com/#modelsolver" data-download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        <span data-dl-label>Kurulum dosyasını indir</span>
+      </a>
+      <div class="reqs">
+        <span>Windows 10 / 11, 64 bit</span>
+        <span>OpenGL 3.3 destekli ekran kartı</span>
+        <span>30 gün deneme</span>
+      </div>
+      <div class="notes" data-notes></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Model Solver · Selahattin Babadağ</span>
+    <span><a href="https://selahattinbabadag.com/">selahattinbabadag.com</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""><p></p></div>
+
+<script>
+// Büyütme
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('p');
+  document.querySelectorAll('img.shot').forEach(function(el){
+    el.addEventListener('click',function(){ im.src=el.src; im.alt=el.alt; cap.textContent=el.dataset.cap||el.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+  document.querySelector('[data-year]').textContent=new Date().getFullYear();
+})();
+
+// Son sürüm: programın güncelleme denetiminin okuduğu latest.json (aynı klasörde).
+(function(){
+  fetch('latest.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    if(!j || !j.url) return;
+    document.querySelectorAll('[data-download]').forEach(function(a){ a.href=j.url; });
+    var mb = j.boyut ? ' · ' + (j.boyut/1048576).toFixed(0) + ' MB' : '';
+    var lbl=document.querySelector('[data-dl-label]');
+    if(lbl && j.surum) lbl.textContent='Beta ' + j.surum + ' indir';
+    var v=document.querySelector('[data-version]');
+    if(v && j.surum) v.textContent='Beta ' + j.surum + (j.tarih ? ' · ' + j.tarih : '') + mb + ' · Windows 10 / 11, 64 bit';
+    if(j.notlar){
+      var n=document.querySelector('[data-notes]');
+      n.textContent='';
+      var h=document.createElement('strong'); h.textContent='Bu sürümde yenilikler'; n.appendChild(h);
+      var ul=document.createElement('ul');
+      String(j.notlar).split(/\r?\n/).forEach(function(s){
+        s=s.replace(/^\s*[-*]\s+/,'').replace(/[*_`#]/g,'').trim();
+        if(s){ var li=document.createElement('li'); li.textContent=s; ul.appendChild(li); }
+      });
+      n.appendChild(ul); n.style.display='block';
+    }
+  }).catch(function(){ /* latest.json yoksa bağlantı ana sitedeki indirme bölümüne gider */ });
+})();
+</script>
+</body>
+</html>
