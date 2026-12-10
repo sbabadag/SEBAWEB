@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Solver | 3D analysis and design of steel structures</title>
+<meta name="description" content="Model Solver: analysis of 3D frame structures, steel checks to TBDY 2018 and ÇYTHYE 2018 (AISC 360), automatic section sizing, connection design and Word reports. Portal frame wizard, Tekla / IFC / Robot exchange.">
+<meta property="og:title" content="Model Solver: 3D analysis and design of steel structures">
+<meta property="og:description" content="Model, solve, check, report. TBDY 2018, ÇYTHYE 2018, TS EN 1991, AISI S100. 30-day free beta.">
+<meta property="og:image" content="../img/hero.jpg">
+<link rel="alternate" hreflang="tr" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<script>
+// Klasör adresi eğik çizgisiz açılırsa (…/en) göreli yollar (../img) bozulmasın.
+(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.html?$/i.test(p))location.replace(p+'/'+location.search+location.hash);})();
+</script>
+<style>
+:root{
+  --bg:#0f141b; --bg2:#151c25; --card:#1a2330; --line:#263243;
+  --text:#e6ebf1; --muted:#9aa8b8; --accent:#f5a524; --accent2:#3fb6e8;
+  --radius:14px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* üst menü */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(15,20,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:30px;height:30px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.primary{background:var(--accent);color:#1b1300}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.nav .btn{padding:8px 16px}
+.lang{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.lang:hover{color:var(--text);text-decoration:none}
+
+/* giriş */
+.hero{padding:72px 0 40px;background:radial-gradient(1000px 420px at 75% 0%,rgba(63,182,232,.13),transparent 70%),radial-gradient(700px 360px at 10% 10%,rgba(245,165,36,.09),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(245,165,36,.5);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.3px}
+h1{font-size:46px;line-height:1.12;margin:16px 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ver{margin-top:14px;font-size:14px;color:var(--muted)}
+.shot{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;background:#0b0f14;cursor:zoom-in}
+.codes{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
+.codes span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg2)}
+
+/* bölümler */
+section{padding:72px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+h2{font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.3px}
+h3{font-size:20px;margin:0 0 8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:56px 0}
+.feature.rev .txt{order:2}
+.feature ul{padding-left:0;list-style:none;margin:14px 0 0}
+.feature li{position:relative;padding-left:26px;margin:9px 0;color:#cfd7e1}
+.feature li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.feature li b{color:var(--text)}
+.feature p{color:var(--muted);margin:0}
+.feature>*,.hero .grid>*,.pair>*{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .shot{box-shadow:0 14px 40px rgba(0,0,0,.4);aspect-ratio:4/3;object-fit:cover;object-position:center top;width:100%}
+
+/* kart ızgarası */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.ico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(245,165,36,.12);color:var(--accent)}
+.ico svg{width:19px;height:19px}
+
+/* tüm özellikler */
+.all{columns:3;column-gap:28px}
+.all .grp{break-inside:avoid;margin:0 0 26px}
+.all h3{font-size:16px;color:var(--accent);margin-bottom:8px}
+.all ul{margin:0;padding-left:18px;color:#cfd7e1;font-size:15px}
+.all li{margin:4px 0}
+kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--text)}
+code{font:14px ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* adımlar */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1300;font-weight:700;margin-bottom:12px}
+.step h3{font-size:16px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+
+/* metin dosyası */
+pre.ms{background:#0b0f14;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;color:#cfd7e1;margin:0}
+pre.ms .c{color:#6b7c90} pre.ms .k{color:var(--accent2);font-weight:600}
+
+/* indir */
+.download{text-align:center}
+.download .box{max-width:720px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:44px 32px}
+.download .btn.primary{font-size:17px;padding:14px 28px}
+.reqs{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+.notes{text-align:left;margin-top:26px;font-size:14px;color:var(--muted);max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:14px;display:none}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* büyütme */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
+
+@media (max-width:980px){
+  .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
+  .feature.rev .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .all{columns:2}
+  .steps{grid-template-columns:1fr 1fr}
+  nav.links{display:none}
+  h1{font-size:36px}
+}
+@media (max-width:620px){
+  .cards,.steps,.pair{grid-template-columns:1fr}
+  .all{columns:1}
+  section{padding:52px 0}
+  h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f5a524"/><path d="M7 25V12l9-6 9 6v13" fill="none" stroke="#1b1300" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 12l18 13M25 12L7 25" stroke="#1b1300" stroke-width="1.6"/></svg>
+      Model Solver
+    </a>
+    <nav class="links">
+      <a href="#analiz">Analysis</a>
+      <a href="#celik">Steel design</a>
+      <a href="#modelleme">Modeling</a>
+      <a href="#rapor">Reports</a>
+      <a href="#aktarim">Exchange</a>
+      <a href="#ozellikler">All features</a>
+    </nav>
+    <a class="lang" href="../" hreflang="tr" lang="tr" data-lang="tr" title="Türkçe">TR</a>
+    <a class="btn primary" href="#indir">Download</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="badge">BETA · 30 days free</span>
+        <h1><em>Model, analyze, check</em> and report steel structures.</h1>
+        <p class="lead">Model Solver is a desktop program for static and seismic analysis of 3D frame structures. It checks steel members to the Turkish codes TBDY 2018 and ÇYTHYE 2018 (AISC 360 based), picks the lightest section by itself, designs connections and writes the Word calculation report. Built for industrial buildings, hangars and portal frames.</p>
+        <div class="cta">
+          <a class="btn primary" href="#indir" data-download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn ghost" href="#ozellikler">All features</a>
+        </div>
+        <div class="ver" data-version>Windows 10 / 11, 64 bit</div>
+      </div>
+      <img class="shot" src="../img/hero.jpg" alt="Model Solver modeler: hangar model, load combinations and steel ratios" data-cap="Hangar model, combinations and steel ratios">
+    </div>
+    <div class="codes">
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>AISC 358 · TBDY Annex 9B</span><span>TS EN 1991-1-3 Snow</span><span>TS EN 1991-1-4 Wind</span><span>EN 1991-3 Cranes</span><span>AISI S100-16</span><span>TS 498</span>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">Why Model Solver</div>
+    <h2>Finish an industrial building in one program, start to end</h2>
+    <p class="sub">Set up the geometry with a wizard, generate snow, wind, seismic and crane loads, and let the combinations build themselves. The program analyzes, checks every member to the code, reduces the sections and writes the calculation report.</p>
+    <div class="cards">
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>A model in minutes</h3><p>The portal frame wizard sets up grids, haunched frames, purlins, girts, bracing, loads and combinations in one go.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Code-compliant analysis</h3><p>Direct Analysis Method (DAM), P-Delta, TBDY equivalent lateral force and modal combination, rigid diaphragms.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM10 8v12M14 8v12M5 20h14"/></svg></span>The lightest section</h3><p>Automatic section sizing, design by group, deflection and drift limits, a list of suggested sections.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Connection design</h3><p>Haunched end-plate beam-to-column and apex connections, optimization and four-way drawings.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg></span>Ready-made report</h3><p>Illustrated Word general report, detailed per-member reports, quantity takeoff and steel tonnage.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span>Works with other programs</h3><p>Model exchange with Tekla Structures (IFC, SDNF, Open API) and Autodesk Robot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="analiz">
+  <div class="wrap">
+    <div class="kicker">Analysis</div>
+    <h2>Static, second-order and seismic analysis</h2>
+    <p class="sub">A 3D frame and truss solver based on the direct stiffness method. Loads, combinations and analysis settings are kept in a plain, readable text file.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Loads are generated for you</h3>
+        <p>Give the location and the building dimensions, and the program works out the load cases.</p>
+        <ul>
+          <li><b>Snow and wind</b> to TS EN 1991-1-3 / 1-4 and TS 498, snow zone by district, c<sub>pe</sub> per panel, internal pressure cases a-d, roof friction</li>
+          <li><b>Seismic</b> TBDY 2018 equivalent lateral force and modal combination; S<sub>S</sub> and S<sub>1</sub> from AFAD hazard data by coordinates or address</li>
+          <li><b>Cranes and moving loads</b> EN 1991-3 factors, catalog values from capacity, critical position search for every member</li>
+          <li><b>Temperature</b> uniform ΔT and gradient across the section, support settlement, trapezoidal and point loads</li>
+          <li><b>AUTOCOMBO</b> code combinations from load types, envelope results</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/ruzgar.jpg" alt="Hangar model with snow and wind loads" data-cap="Snow and wind generators, area loads">
+        <img class="shot" src="../img/deprem.jpg" alt="Seismic parameters window, SS and S1 from location" data-cap="Seismic window: SS / S1 from location or address">
+        <img class="shot" src="../img/kren.jpg" alt="Crane rails and wheel loads" data-cap="Crane runway, wheel loads">
+        <img class="shot" src="../img/yuk_aktarimi.jpg" alt="Distribution of area loads to members" data-cap="Area loads distributed to purlins and rafters">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>The right analysis methods</h3>
+        <ul>
+          <li><b>Direct Analysis Method (DAM)</b> with reduced stiffness and geometric imperfections</li>
+          <li><b>P-Delta</b> second-order effects, iterative solution</li>
+          <li><b>Modal analysis</b> eigenvalues, mass participation, TBDY scaling</li>
+          <li><b>Rigid diaphragms</b> assigned to areas, center of mass and partial diaphragms</li>
+          <li><b>End releases, springs, inclined supports</b>; load-free mechanisms are restrained automatically</li>
+          <li>Parallel computing: on large models combinations and checks run on all cores</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/diyagram.jpg" alt="Single member force diagrams and envelope" data-cap="Single member diagrams: N, V, M, displacement and envelope">
+        <img class="shot" src="../img/deplasman.jpg" alt="Displacement map in mm" data-cap="Displacement map (mm)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="celik" class="alt">
+  <div class="wrap">
+    <div class="kicker">Steel design</div>
+    <h2>Every member, every combination, to the code</h2>
+    <p class="sub">Ratios come only from design combinations; the largest ratio and the governing clause are written on every member. Any member over 1.0 shows up in red right away.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Thorough steel checks</h3>
+        <ul>
+          <li><b>ÇYTHYE 2018 / AISC 360</b> axial, flexure, shear, combined forces, lateral-torsional buckling (automatic C<sub>b</sub>)</li>
+          <li><b>TBDY 2018 Chapter 9</b> ductility requirements, Table 9.3 b/t limits, strong column, panel zone, story drift</li>
+          <li><b>Section types</b> I, H, channel, box, pipe, angle, tee, built-up welded and singly symmetric I; section classes in the report</li>
+          <li><b>Cold-formed C / Z purlins</b> AISI S100-16, lapped continuous Z purlins, automatic lap length, sag rods</li>
+          <li><b>Composite beams</b> construction and composite stages, shear connectors, deflection</li>
+          <li><b>Haunched members</b> checked station by station, haunch depth as a ratio of the profile</li>
+          <li><b>Deflection and drift</b> limits; buckling lengths and bracing points taken from the model</li>
+        </ul>
+      </div>
+      <img class="shot" src="../img/oran.jpg" alt="Steel check ratios on a frame" data-cap="Steel ratios on a frame and TBDY Chapter 9 requirements">
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>The program picks the lightest section</h3>
+        <ul>
+          <li><b>Automatic section sizing (AUTOSIZE)</b> the lightest section in the profile family that passes the checks and deflection limits, with a reduction pass</li>
+          <li><b>Design by group</b> one section per group, a profile family per group</li>
+          <li><b>Suggested sections</b> adequate sections for the selected member from lightest to heaviest; click to assign</li>
+          <li>European section library (IPE, HEA, HEB, UPN, box, pipe, angle) and the Almetsan C / Z catalog</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/onerilen.jpg" alt="Suggested sections on the Check tab" data-cap="Check tab: suggested sections">
+        <img class="shot" src="../img/kompozit.jpg" alt="Composite beam window" data-cap="Composite beam definition">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Connection design</h3>
+        <p>Connection forces are taken from the analysis results, and the connection is sized parametrically and checked.</p>
+        <ul>
+          <li><b>Haunched end-plate beam-to-column connection</b> and <b>apex connection</b></li>
+          <li>AISC 358 and TBDY Annex 9B rules for moment connections</li>
+          <li><b>Optimize</b>: makes bolt, plate and stiffener sizes as economical as possible</li>
+          <li>Four-way connection drawing, warnings for geometry outside the scope</li>
+        </ul>
+      </div>
+      <img class="shot" src="../img/birlesim.jpg" alt="Connection window and four-way views" data-cap="Connection design, optimization and four-way views">
+    </div>
+  </div>
+</section>
+
+<section id="modelleme">
+  <div class="wrap">
+    <div class="kicker">Modeling</div>
+    <h2>A modeler that draws like CAD and builds with wizards</h2>
+    <p class="sub">GPU-accelerated 3D view, profiles shown with their real cross sections, grids, plan and grid-line sections. Drawing commands follow AutoCAD habits.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Portal frame wizard</h3>
+        <p>Enter the span, frame spacings, eave and ridge heights, location and soil data. The wizard builds:</p>
+        <ul>
+          <li>Grids, haunched frames, gable wind columns</li>
+          <li>Roof purlins, wall girts, bracing and struts (optional)</li>
+          <li>Snow, wind and seismic loads, combinations, member groups</li>
+          <li>It starts with estimated sections; automatic sizing is one click away</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/portal.jpg" alt="Portal frame wizard geometry page" data-cap="Portal frame wizard">
+        <img class="shot" src="../img/portal_model.jpg" alt="Portal model built by the wizard" data-cap="The model built by the wizard">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Fast, smart drawing</h3>
+        <ul>
+          <li>Grid, node, midpoint, intersection, grid-line and perpendicular <b>snaps</b>; UCS, two-point move / copy</li>
+          <li><b>Trim, extend to boundary, stretch, join, mirror, divide / place points</b>, grip editing of member ends</li>
+          <li><b>Macros</b>: generate purlins, place bracing (X, single, K, V, Λ), one-click column</li>
+          <li><b>Member types</b> with buckling and lateral-torsional buckling settings, standard types (column, rafter, purlin, strut, brace)</li>
+          <li><b>Groups, select by filter, view filter</b>, match properties, model repair</li>
+          <li>Persistent dimension lines, end release symbols, coloring (type, section, material, group)</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/capraz.jpg" alt="Wall and roof bracing placed by the bracing macro" data-cap="Place bracing macro">
+        <img class="shot" src="../img/gruplar.jpg" alt="Member groups window" data-cap="Member groups">
+        <img class="shot" src="../img/olcu.jpg" alt="3D dimension lines" data-cap="Persistent dimension lines">
+        <img class="shot" src="../img/animasyon.gif" alt="Displacement animation" data-cap="Displacement animation">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rapor" class="alt">
+  <div class="wrap">
+    <div class="kicker">Reports and takeoff</div>
+    <h2>A calculation report ready to submit</h2>
+    <p class="sub">Model, loads, analysis and steel checks are collected into a Word document that follows your template. Calculation steps are written out with the code formulas.</p>
+    <div class="feature">
+      <div class="txt">
+        <ul>
+          <li><b>General report (Word)</b> in the steel calculation report template, with model images and displacement maps</li>
+          <li><b>Detailed member report</b> internal forces, buckling lengths, bracing diagram and the calculation for every clause</li>
+          <li><b>Quantity takeoff</b> count, length and weight per section, including haunch weight; CSV export</li>
+          <li>Tables: displacements, reactions, end forces, station results (CSV, VTK)</li>
+        </ul>
+        <div style="margin-top:22px"><img class="shot" src="../img/metraj.jpg" alt="Quantity takeoff window" data-cap="Quantity takeoff and steel tonnage"></div>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/rapor.jpg" alt="General report pages" data-cap="Word general report">
+        <img class="shot" src="../img/eleman_rapor.jpg" alt="Detailed member report" data-cap="Detailed member report">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aktarim">
+  <div class="wrap">
+    <div class="kicker">Exchange</div>
+    <h2>Works together with Tekla and Robot</h2>
+    <p class="sub">Bring in the detailing model, send out the analysis model.</p>
+    <div class="feature">
+      <div class="txt">
+        <ul>
+          <li><b>Import</b>: Tekla Structures IFC and SDNF files, profile names mapped to the library</li>
+          <li><b>Send to Tekla</b>: members into the open Tekla model through the Open API</li>
+          <li><b>Export to Robot</b>: members, supports, areas and loads into a running Autodesk Robot session</li>
+          <li><b>Open text format</b> (<code>.ms</code>): everything is readable, fits version control, and can also be solved from the command line</li>
+        </ul>
+        <pre class="ms" style="margin-top:22px"><span class="c"># portal.ms (shortened)</span>
+<span class="k">TITLE</span>    Depo 20x60
+<span class="k">ANALYSIS</span> method=DAM
+<span class="k">FRAME</span>    K1 1 2 S275 HEA300
+<span class="k">SNOW</span>     KAR sk=0.75 roof=duopitch areas=CATI
+<span class="k">WIND</span>     W   vb0=28 roof=duopitch areas=CATI,CEPHE
+<span class="k">TBDY</span>     EX dir=X province=Konya R=4 D=2
+<span class="k">AUTOSIZE</span> group=groups
+<span class="k">STEELDESIGN</span> code=CYY2018</pre>
+      </div>
+      <img class="shot" src="../img/ifc.jpg" alt="Importing a Tekla IFC model" data-cap="Tekla Structures IFC import">
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">Workflow</div>
+    <h2>A project in five steps</h2>
+    <div class="steps">
+      <div class="step"><h3>Model</h3><p>Build it with the wizard, draw it, or bring it in from Tekla.</p></div>
+      <div class="step"><h3>Load</h3><p>Snow, wind, seismic and crane generators, automatic combinations.</p></div>
+      <div class="step"><h3>Solve</h3><p>DAM, P-Delta and modal analysis in seconds.</p></div>
+      <div class="step"><h3>Size</h3><p>Steel checks, automatic section sizing and connections.</p></div>
+      <div class="step"><h3>Report</h3><p>Word calculation report, member reports and takeoff.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <div class="kicker">All features</div>
+    <h2>Feature list</h2>
+    <p class="sub">Features in the current beta of the program.</p>
+    <div class="all">
+      <div class="grp"><h3>Solver</h3><ul>
+        <li>3D frame and truss elements, end releases, hinges</li>
+        <li>Supports, springs, inclined supports, support settlement</li>
+        <li>Direct Analysis Method (DAM), P-Delta</li>
+        <li>Modal analysis, TBDY modal combination</li>
+        <li>Rigid diaphragms (per level, partial)</li>
+        <li>Automatic restraint of load-free mechanisms</li>
+        <li>Continuous members connected without splitting (split=0)</li>
+        <li>Parallel analysis and checks</li>
+      </ul></div>
+      <div class="grp"><h3>Loads</h3><ul>
+        <li>Nodal, uniform, point, trapezoidal and moment loads</li>
+        <li>Area loads, one- or two-way distribution, direction perpendicular to purlins</li>
+        <li>Snow (TS EN 1991-1-3, TS 498 district table)</li>
+        <li>Wind (TS EN 1991-1-4), c<sub>pe</sub> per panel, friction</li>
+        <li>TBDY 2018 equivalent seismic load, AFAD S<sub>S</sub>/S<sub>1</sub> from location</li>
+        <li>Crane and moving train loads (EN 1991-3)</li>
+        <li>Temperature loads</li>
+        <li>Load types and AUTOCOMBO combinations</li>
+      </ul></div>
+      <div class="grp"><h3>Steel checks</h3><ul>
+        <li>ÇYTHYE 2018 / AISC 360 member checks</li>
+        <li>TBDY 2018 Chapter 9 ductility requirements</li>
+        <li>Section classes, welded and singly symmetric sections</li>
+        <li>I, H, channel, box, pipe, angle and tee sections</li>
+        <li>Cold-formed C / Z (AISI S100-16), lapped Z purlins</li>
+        <li>Composite beams, two-stage checks</li>
+        <li>Station-by-station checks of haunched members</li>
+        <li>Deflection and story drift limits</li>
+        <li>Buckling / lateral-torsional bracing taken from the model</li>
+      </ul></div>
+      <div class="grp"><h3>Design tools</h3><ul>
+        <li>Automatic section sizing (AUTOSIZE), reduction pass</li>
+        <li>Design by group and profile families</li>
+        <li>Suggested sections list</li>
+        <li>Haunched end-plate and apex connections, optimization</li>
+        <li>European section library, Almetsan C / Z catalog</li>
+      </ul></div>
+      <div class="grp"><h3>Modeler</h3><ul>
+        <li>3D, plan and grid-line views, real section display</li>
+        <li>Snaps, UCS, grids, depth box</li>
+        <li>Trim <kbd>T</kbd>, extend to boundary <kbd>E</kbd>, join <kbd>J</kbd>, mirror <kbd>Shift+M</kbd></li>
+        <li>Divide / place points, stretch, two-point move / copy</li>
+        <li>Portal wizard <kbd>Ctrl+Shift+N</kbd></li>
+        <li>Purlin, bracing and column macros</li>
+        <li>Member types, groups, match properties</li>
+        <li>Select by filter, view filter, hide / show</li>
+        <li>Model repair, cleanup of references to deleted members</li>
+        <li>Dimension lines, recent files, dark / light theme</li>
+        <li>Turkish and English interface</li>
+      </ul></div>
+      <div class="grp"><h3>Results</h3><ul>
+        <li>N, V, M diagrams, deformed shape, reactions</li>
+        <li>Displacement map (mm), displacement at the cursor</li>
+        <li>Displacement animation</li>
+        <li>Single member diagram window and envelope</li>
+        <li>Ratio labels on members, color scale</li>
+        <li>Area load distribution view</li>
+      </ul></div>
+      <div class="grp"><h3>Reports and exchange</h3><ul>
+        <li>Illustrated Word general calculation report</li>
+        <li>Detailed member report, bracing diagram</li>
+        <li>Quantity takeoff and steel tonnage, CSV</li>
+        <li>Tekla IFC / SDNF import</li>
+        <li>Export to Tekla and Robot</li>
+        <li>CSV and VTK (ParaView) output</li>
+      </ul></div>
+      <div class="grp"><h3>Program</h3><ul>
+        <li>Open text model format (.ms, .msp, .msm, .msd, .msr)</li>
+        <li>Command-line solver</li>
+        <li>Update check at startup, SHA-256 verification</li>
+        <li>30-day trial license</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="indir" class="alt download">
+  <div class="wrap">
+    <div class="box">
+      <div class="kicker">Beta</div>
+      <h2>Try Model Solver</h2>
+      <p class="sub" style="margin:0 auto 26px">The beta is free with all features for 30 days. After installation the program checks for new versions by itself. The interface can be switched to English under View > Dil / Language.</p>
+      <a class="btn primary" href="https://selahattinbabadag.com/#modelsolver" data-download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        <span data-dl-label>Download the installer</span>
+      </a>
+      <div class="reqs">
+        <span>Windows 10 / 11, 64 bit</span>
+        <span>Graphics card with OpenGL 3.3</span>
+        <span>30-day trial</span>
+      </div>
+      <div class="notes" data-notes></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Model Solver · Selahattin Babadağ</span>
+    <span><a href="https://selahattinbabadag.com/">selahattinbabadag.com</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""><p></p></div>
+
+<script>
+// Lightbox
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('p');
+  document.querySelectorAll('img.shot').forEach(function(el){
+    el.addEventListener('click',function(){ im.src=el.src; im.alt=el.alt; cap.textContent=el.dataset.cap||el.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+  document.querySelector('[data-year]').textContent=new Date().getFullYear();
+  document.querySelectorAll('[data-lang]').forEach(function(a){
+    a.addEventListener('click',function(){ try{ localStorage.setItem('ms-lang',a.dataset.lang); }catch(e){} });
+  });
+})();
+
+// Latest version: the latest.json read by the program's update check (one folder up).
+(function(){
+  fetch('../latest.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    if(!j || !j.url) return;
+    document.querySelectorAll('[data-download]').forEach(function(a){ a.href=j.url; });
+    var mb = j.boyut ? ' · ' + (j.boyut/1048576).toFixed(0) + ' MB' : '';
+    var lbl=document.querySelector('[data-dl-label]');
+    if(lbl && j.surum) lbl.textContent='Download Beta ' + j.surum;
+    var v=document.querySelector('[data-version]');
+    if(v && j.surum) v.textContent='Beta ' + j.surum + (j.tarih ? ' · ' + j.tarih : '') + mb + ' · Windows 10 / 11, 64 bit';
+    var notes = j.notes_en || j.notlar_en;   // release notes are shown only when an English text exists
+    if(notes){
+      var n=document.querySelector('[data-notes]');
+      n.textContent='';
+      var h=document.createElement('strong'); h.textContent="What's new in this version"; n.appendChild(h);
+      var ul=document.createElement('ul');
+      String(notes).split(/\r?\n/).forEach(function(s){
+        s=s.replace(/^\s*[-*]\s+/,'').replace(/[*_`#]/g,'').trim();
+        if(s){ var li=document.createElement('li'); li.textContent=s; ul.appendChild(li); }
+      });
+      n.appendChild(ul); n.style.display='block';
+    }
+  }).catch(function(){ /* without latest.json the button goes to the download section of the main site */ });
+})();
+</script>
+</body>
+</html>
