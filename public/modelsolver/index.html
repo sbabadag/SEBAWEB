@@ -8,6 +8,14 @@
 <meta property="og:title" content="Model Solver: çelik yapılar için 3B analiz ve tasarım">
 <meta property="og:description" content="Modelle, çöz, kontrol et, raporla. TBDY 2018, ÇYTHYE 2018, TS EN 1991, AISI S100. 30 gün ücretsiz beta.">
 <meta property="og:image" content="img/hero.jpg">
+<link rel="alternate" hreflang="tr" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<script>
+// Türkçe olmayan tarayıcılar ilk ziyarette İngilizce sayfaya gider; dil düğmesiyle yapılan seçim hatırlanır.
+(function(){try{var p=location.pathname;if(!/\/$/.test(p))p=/\.html?$/i.test(p)?p.replace(/[^\/]*$/,''):p+'/';
+window.msBase=p;var s=localStorage.getItem('ms-lang');var l=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
+if(s==='en'||(!s&&l&&!/(^|,)tr/.test(l))){location.replace(p+'en/'+location.hash);}}catch(e){}})();
+</script>
 <style>
 :root{
   --bg:#0f141b; --bg2:#151c25; --card:#1a2330; --line:#263243;
@@ -36,6 +44,8 @@ nav.links a:hover{color:var(--text);text-decoration:none}
 .btn.primary{background:var(--accent);color:#1b1300}
 .btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
 .nav .btn{padding:8px 16px}
+.lang{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.lang:hover{color:var(--text);text-decoration:none}
 
 /* giriş */
 .hero{padding:72px 0 40px;background:radial-gradient(1000px 420px at 75% 0%,rgba(63,182,232,.13),transparent 70%),radial-gradient(700px 360px at 10% 10%,rgba(245,165,36,.09),transparent 70%)}
@@ -145,6 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#aktarim">Aktarım</a>
       <a href="#ozellikler">Tüm özellikler</a>
     </nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
     <a class="btn primary" href="#indir">İndir</a>
   </div>
 </header>
@@ -454,6 +465,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Filtreyle seçim, görünüm filtresi, gizle / göster</li>
         <li>Model tamiri, silinen elemanlara referans temizliği</li>
         <li>Ölçü çizgileri, son açılan dosyalar, koyu / açık tema</li>
+        <li>Türkçe ve İngilizce arayüz</li>
       </ul></div>
       <div class="grp"><h3>Sonuçlar</h3><ul>
         <li>N, V, M diyagramları, deforme şekil, reaksiyonlar</li>
@@ -520,6 +532,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   lb.addEventListener('click',function(){ lb.classList.remove('on'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
   document.querySelector('[data-year]').textContent=new Date().getFullYear();
+  document.querySelectorAll('[data-lang]').forEach(function(a){
+    if(window.msBase) a.href=window.msBase+'en/';
+    a.addEventListener('click',function(){ try{ localStorage.setItem('ms-lang',a.dataset.lang); }catch(e){} });
+  });
 })();
 
 // Son sürüm: programın güncelleme denetiminin okuduğu latest.json (aynı klasörde).
