@@ -136,7 +136,7 @@
       "title": "Admin Control Panel",
       "subtitle": "Manage your projects and references",
       "logout": "Logout",
-      "addProject": "Add New Project",
+      "addProject": "Add Project",
       "editProject": "Edit Project",
       "existingProjects": "Existing Projects",
       "noProjects": "No projects yet. Add your first project!",
@@ -158,7 +158,6 @@
         "delete": "Delete",
         "deleteConfirm": "Are you sure you want to delete this message?"
       },
-      "addProject": "Add Project",
       "updateProject": "Update Project",
       "cancel": "Cancel",
       "edit": "Edit",
@@ -201,7 +200,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.7",
+    "version": "Beta 0.8",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
@@ -223,40 +222,36 @@
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
-      "title": "What's new in Beta 0.7",
-      "date": "December 7, 2026",
+      "title": "What's new in Beta 0.8",
+      "date": "December 12, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
           "title": "New",
           "items": [
             {
-              "b": "Automatic updates",
-              "t": "the program checks for a new version at start-up; the installer is verified with SHA-256 and installed in one click"
+              "b": "Foundation design",
+              "t": "isolated, strip and raft foundations, pedestals, tie beams and walls; TS 500 and TBDY 2018 checks"
             },
             {
-              "b": "Rigid diaphragm",
-              "t": "rigid diaphragms on areas; TBDY storey forces at the centre of mass, partial diaphragm support"
+              "b": "Foundation drawings (DXF)",
+              "t": "formwork and reinforcement plans, foundation details and rebar schedule"
             },
             {
-              "b": "TBDY Chapter 9 in ratios",
-              "t": "b/t, Lb, KL/i, strong column and panel zone rules now drive steel ratios and automatic sizing; doubler plates"
+              "b": "Seismic system search",
+              "t": "automatic sizing also tries TBDY structural systems and picks the lightest one that meets the rules"
             },
             {
-              "b": "Match properties",
-              "t": "copies a member's properties to the members you click (Ctrl+Shift+V)"
+              "b": "Suggested sections",
+              "t": "adequate sections for the selected bar, lightest first; click to assign"
             },
             {
-              "b": "Dimension lines",
-              "t": "persistent aligned, horizontal and vertical dimensions, also in the report"
+              "b": "English interface",
+              "t": "View → Dil / Language (reports are still in Turkish)"
             },
             {
-              "b": "Built-up I sections",
-              "t": "welded I sections from plate sizes, user library"
-            },
-            {
-              "b": "General report",
-              "t": "wind, snow, seismic system, combination and storey drift calculations with code formulas"
+              "b": "Fly brace",
+              "t": "bottom flange restraint with one checkbox in the member type"
             }
           ]
         },
@@ -264,16 +259,16 @@
           "title": "Improvements",
           "items": [
             {
-              "b": "Divide and Join",
-              "t": "divide at member intersections and selected points; each chain joined separately"
+              "b": "Buckling restraints",
+              "t": "for the weak axis only continuous, adequate members tied to a braced system count; please re-check older models"
             },
             {
-              "b": "Check tab",
-              "t": "read-only selection info and the detailed report in their own tab"
+              "b": "Speed",
+              "t": "faster crane, second-order and modal solutions"
             },
             {
-              "b": "Loads tab",
-              "t": "follows the selection; double-click a load in the list to edit it"
+              "b": "Area loads",
+              "t": "roof braces no longer take purlin load; transfer to ribs fixed"
             }
           ]
         }
@@ -281,4 +276,3 @@
     }
   }
 }
-
