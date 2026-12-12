@@ -136,7 +136,7 @@
       "title": "Yönetici Kontrol Paneli",
       "subtitle": "Projelerinizi ve referanslarınızı yönetin",
       "logout": "Çıkış Yap",
-      "addProject": "Yeni Proje Ekle",
+      "addProject": "Proje Ekle",
       "editProject": "Projeyi Düzenle",
       "existingProjects": "Mevcut Projeler",
       "noProjects": "Henüz proje yok. İlk projenizi ekleyin!",
@@ -158,7 +158,6 @@
         "delete": "Sil",
         "deleteConfirm": "Bu mesajı silmek istediğinize emin misiniz?"
       },
-      "addProject": "Proje Ekle",
       "updateProject": "Projeyi Güncelle",
       "cancel": "İptal",
       "edit": "Düzenle",
@@ -201,7 +200,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.7",
+    "version": "Beta 0.8",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -223,40 +222,36 @@
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.7'de neler var",
-      "date": "7 Aralık 2026",
+      "title": "Beta 0.8'de neler var",
+      "date": "12 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Otomatik güncelleme",
-              "t": "program açılışta yeni sürümü denetler; kurulum SHA-256 ile doğrulanıp tek tıkla kurulur"
+              "b": "Temel tasarımı",
+              "t": "tekil, sürekli ve radye temel, kaide, bağ kirişi ve perde; TS 500 ve TBDY 2018 kontrolleri"
             },
             {
-              "b": "Rijit diyafram",
-              "t": "alanlara rijit diyafram; TBDY kat kuvveti kütle merkezine, kısmi diyafram desteği"
+              "b": "Temel çizimleri (DXF)",
+              "t": "kalıp ve donatı planı, temel detayları ve donatı metrajı"
             },
             {
-              "b": "TBDY Bölüm 9 oranlarda",
-              "t": "b/t, Lb, KL/i, güçlü kolon ve kayma bölgesi koşulları çelik oranına ve otomatik kesit seçimine yansır; takviye levhası (doubler)"
+              "b": "Taşıyıcı sistem denemesi",
+              "t": "otomatik kesit seçimi TBDY taşıyıcı sistemlerini de dener, koşulları sağlayan en hafif çözümü seçer"
             },
             {
-              "b": "Özellik eşle",
-              "t": "bir elemanın özelliklerini tıklanan elemanlara aktarır (Ctrl+Shift+V)"
+              "b": "Önerilen kesitler",
+              "t": "seçili çubuk için yeterli kesitler hafiften ağıra; tıklayınca atanır"
             },
             {
-              "b": "Ölçü çizgileri",
-              "t": "hizalı, yatay ve düşey kalıcı ölçüler; raporda da görünür"
+              "b": "İngilizce arayüz",
+              "t": "Görünüm → Dil / Language"
             },
             {
-              "b": "Yapma I kesit",
-              "t": "levha ölçülerinden kaynaklı I kesit, kullanıcı kütüphanesi"
-            },
-            {
-              "b": "Genel rapor",
-              "t": "rüzgar, kar, deprem sistemi, kombinasyon ve kat ötelemesi hesapları formülleriyle"
+              "b": "Fly brace",
+              "t": "alt başlık tutulması eleman tipinde tek kutuyla"
             }
           ]
         },
@@ -264,16 +259,16 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Böl ve Birleştir",
-              "t": "eleman kesişimlerinden ve seçili noktalardan bölme; her zincir ayrı birleştirilir"
+              "b": "Burkulma tutulmaları",
+              "t": "zayıf eksende yalnız sürekli, çaprazlı sisteme bağlı ve yeterli elemanlar tutulma sayılır; eski modelleri yeniden kontrol edin"
             },
             {
-              "b": "Kontrol sekmesi",
-              "t": "salt okunur seçim bilgileri ve ayrıntılı rapor ayrı sekmede"
+              "b": "Hız",
+              "t": "krenli, ikinci mertebe ve modal çözümler hızlandı"
             },
             {
-              "b": "Yükler sekmesi",
-              "t": "seçimi izler; listede çift tıklayınca yük düzenlenir"
+              "b": "Alan yükleri",
+              "t": "çatı çaprazı aşık yükünü almaz; nervürlere aktarım düzeltildi"
             }
           ]
         }
@@ -281,4 +276,3 @@
     }
   }
 }
-
