@@ -200,7 +200,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.8",
+    "version": "Beta 0.9",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -222,36 +222,32 @@
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.8'de neler var",
-      "date": "12 Aralık 2026",
+      "title": "Beta 0.9'da neler var",
+      "date": "15 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Temel tasarımı",
-              "t": "tekil, sürekli ve radye temel, kaide, bağ kirişi ve perde; TS 500 ve TBDY 2018 kontrolleri"
+              "b": "Betonarme tasarım",
+              "t": "kiriş, kolon, perde ve döşeme; TS 500 ve TBDY 2018 Bölüm 7 kontrolleri"
             },
             {
-              "b": "Temel çizimleri (DXF)",
-              "t": "kalıp ve donatı planı, temel detayları ve donatı metrajı"
+              "b": "Betonarme paftaları (DXF)",
+              "t": "kalıp planları, kolon aplikasyonu, kiriş, kolon ve perde açılımları; düzenlenebilir AutoCAD ölçüleriyle"
             },
             {
-              "b": "Taşıyıcı sistem denemesi",
-              "t": "otomatik kesit seçimi TBDY taşıyıcı sistemlerini de dener, koşulları sağlayan en hafif çözümü seçer"
+              "b": "Perde ve döşeme araçları",
+              "t": "perde (W) ve döşeme (D) çizilir, kabuk elemanla çözülür"
             },
             {
-              "b": "Önerilen kesitler",
-              "t": "seçili çubuk için yeterli kesitler hafiften ağıra; tıklayınca atanır"
+              "b": "Halat elemanı",
+              "t": "sarkma ve ön germeyle doğrusal olmayan çözüm, EN 1993-1-11 kontrolü"
             },
             {
-              "b": "İngilizce arayüz",
-              "t": "Görünüm → Dil / Language"
-            },
-            {
-              "b": "Fly brace",
-              "t": "alt başlık tutulması eleman tipinde tek kutuyla"
+              "b": "Aksa hizalama",
+              "t": "planda Ctrl + tık ile kolon, perde ve kiriş kenarından aksa hizalanır"
             }
           ]
         },
@@ -259,16 +255,16 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Burkulma tutulmaları",
-              "t": "zayıf eksende yalnız sürekli, çaprazlı sisteme bağlı ve yeterli elemanlar tutulma sayılır; eski modelleri yeniden kontrol edin"
+              "b": "Otomatik kesit seçimi",
+              "t": "konsol sehmi kolonun dönmesinden geliyorsa kolon da büyütülür; aşılan sehim sınırları not olarak yazılır"
             },
             {
-              "b": "Hız",
-              "t": "krenli, ikinci mertebe ve modal çözümler hızlandı"
+              "b": "Kat ve aks gezintisi",
+              "t": "planda katlar, kesitte akslar arasında PgUp / PgDn"
             },
             {
-              "b": "Alan yükleri",
-              "t": "çatı çaprazı aşık yükünü almaz; nervürlere aktarım düzeltildi"
+              "b": "Deplasman haritası",
+              "t": "döşeme ve perdeler renkli yüzey olarak"
             }
           ]
         }

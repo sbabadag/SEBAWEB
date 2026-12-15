@@ -200,7 +200,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.8",
+    "version": "Beta 0.9",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
@@ -222,36 +222,32 @@
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
-      "title": "What's new in Beta 0.8",
-      "date": "December 12, 2026",
+      "title": "What's new in Beta 0.9",
+      "date": "December 15, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
           "title": "New",
           "items": [
             {
-              "b": "Foundation design",
-              "t": "isolated, strip and raft foundations, pedestals, tie beams and walls; TS 500 and TBDY 2018 checks"
+              "b": "Reinforced concrete design",
+              "t": "beams, columns, shear walls and slabs; TS 500 and TBDY 2018 Chapter 7 checks"
             },
             {
-              "b": "Foundation drawings (DXF)",
-              "t": "formwork and reinforcement plans, foundation details and rebar schedule"
+              "b": "Concrete drawings (DXF)",
+              "t": "formwork plans, column layout, beam, column and wall details with editable AutoCAD dimensions"
             },
             {
-              "b": "Seismic system search",
-              "t": "automatic sizing also tries TBDY structural systems and picks the lightest one that meets the rules"
+              "b": "Wall and slab tools",
+              "t": "draw shear walls (W) and slabs (D), solved with shell elements"
             },
             {
-              "b": "Suggested sections",
-              "t": "adequate sections for the selected bar, lightest first; click to assign"
+              "b": "Cable element",
+              "t": "nonlinear solution with sag and prestress, EN 1993-1-11 check"
             },
             {
-              "b": "English interface",
-              "t": "View → Dil / Language (reports are still in Turkish)"
-            },
-            {
-              "b": "Fly brace",
-              "t": "bottom flange restraint with one checkbox in the member type"
+              "b": "Align to grid line",
+              "t": "Ctrl + click in plan aligns the clicked edge of a column, wall or beam"
             }
           ]
         },
@@ -259,16 +255,16 @@
           "title": "Improvements",
           "items": [
             {
-              "b": "Buckling restraints",
-              "t": "for the weak axis only continuous, adequate members tied to a braced system count; please re-check older models"
+              "b": "Automatic sizing",
+              "t": "when cantilever deflection comes from column rotation the column is enlarged too; exceeded deflection limits are reported as notes"
             },
             {
-              "b": "Speed",
-              "t": "faster crane, second-order and modal solutions"
+              "b": "Storey and grid navigation",
+              "t": "PgUp / PgDn through storeys in plan and grid lines in section"
             },
             {
-              "b": "Area loads",
-              "t": "roof braces no longer take purlin load; transfer to ribs fixed"
+              "b": "Displacement map",
+              "t": "slabs and walls shown as colored surfaces"
             }
           ]
         }
