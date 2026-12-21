@@ -200,7 +200,7 @@
     "title": "ModelSolver — 3D Structural Modeler and Solver",
     "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
     "name": "ModelSolver",
-    "version": "Beta 0.9",
+    "version": "Beta 0.10",
     "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
     "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
     "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
@@ -222,32 +222,36 @@
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
-      "title": "What's new in Beta 0.9",
-      "date": "December 15, 2026",
+      "title": "What's new in Beta 0.10",
+      "date": "December 21, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
           "title": "New",
           "items": [
             {
-              "b": "Reinforced concrete design",
-              "t": "beams, columns, shear walls and slabs; TS 500 and TBDY 2018 Chapter 7 checks"
+              "b": "Truss tool",
+              "t": "turns a selected bar or two rafters into a truss with a live preview; Pratt, Howe, Warren, X and Fink"
             },
             {
-              "b": "Concrete drawings (DXF)",
-              "t": "formwork plans, column layout, beam, column and wall details with editable AutoCAD dimensions"
+              "b": "New foundation types",
+              "t": "sloped, stepped, piled, strap and wall footings, ribbed raft; foundation tool (G)"
             },
             {
-              "b": "Wall and slab tools",
-              "t": "draw shear walls (W) and slabs (D), solved with shell elements"
+              "b": "STA4CAD import",
+              "t": "reinforced concrete models from .st4 files with their loads"
             },
             {
-              "b": "Cable element",
-              "t": "nonlinear solution with sag and prestress, EN 1993-1-11 check"
+              "b": "Structural system advice",
+              "t": "suitable system with R and D values after every analysis"
             },
             {
-              "b": "Align to grid line",
-              "t": "Ctrl + click in plan aligns the clicked edge of a column, wall or beam"
+              "b": "Open canopy wind",
+              "t": "TS EN 1991-1-4 section 7.3 for car parks and canopies"
+            },
+            {
+              "b": "Autosave",
+              "t": "unsaved models are backed up and can be recovered after a crash"
             }
           ]
         },
@@ -255,16 +259,16 @@
           "title": "Improvements",
           "items": [
             {
-              "b": "Automatic sizing",
-              "t": "when cantilever deflection comes from column rotation the column is enlarged too; exceeded deflection limits are reported as notes"
+              "b": "Foundation and brace checks",
+              "t": "are stricter; please re-solve and check older models"
             },
             {
-              "b": "Storey and grid navigation",
-              "t": "PgUp / PgDn through storeys in plan and grid lines in section"
+              "b": "Drawing",
+              "t": "command line with coordinate entry, Alt + click edge alignment, L / T / U slabs"
             },
             {
-              "b": "Displacement map",
-              "t": "slabs and walls shown as colored surfaces"
+              "b": "Speed",
+              "t": "faster automatic sizing for models with trusses and lapped purlins"
             }
           ]
         }

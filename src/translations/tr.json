@@ -200,7 +200,7 @@
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
     "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.9",
+    "version": "Beta 0.10",
     "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
     "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
     "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
@@ -222,32 +222,36 @@
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.9'da neler var",
-      "date": "15 Aralık 2026",
+      "title": "Beta 0.10'da neler var",
+      "date": "21 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Betonarme tasarım",
-              "t": "kiriş, kolon, perde ve döşeme; TS 500 ve TBDY 2018 Bölüm 7 kontrolleri"
+              "b": "Kafes makas",
+              "t": "seçili çubuk ya da iki mertek önizlemeyle kafes makasa dönüşür; Pratt, Howe, Warren, X ve Fink"
             },
             {
-              "b": "Betonarme paftaları (DXF)",
-              "t": "kalıp planları, kolon aplikasyonu, kiriş, kolon ve perde açılımları; düzenlenebilir AutoCAD ölçüleriyle"
+              "b": "Yeni temel türleri",
+              "t": "şevli, basamaklı, kazıklı, askılı ve perde altı temel, kirişli radye; temel aracı (G)"
             },
             {
-              "b": "Perde ve döşeme araçları",
-              "t": "perde (W) ve döşeme (D) çizilir, kabuk elemanla çözülür"
+              "b": "STA4CAD'den aktarma",
+              "t": "betonarme model .st4 dosyasından yükleriyle alınır"
             },
             {
-              "b": "Halat elemanı",
-              "t": "sarkma ve ön germeyle doğrusal olmayan çözüm, EN 1993-1-11 kontrolü"
+              "b": "Taşıyıcı sistem tavsiyesi",
+              "t": "her analizde yapıya uyan sistem, R ve D değerleri"
             },
             {
-              "b": "Aksa hizalama",
-              "t": "planda Ctrl + tık ile kolon, perde ve kiriş kenarından aksa hizalanır"
+              "b": "Açık sundurma rüzgarı",
+              "t": "otopark ve sundurmalar için TS EN 1991-1-4 madde 7.3"
+            },
+            {
+              "b": "Otomatik kayıt",
+              "t": "kaydedilmemiş model yedeklenir, çökme sonrası kurtarılır"
             }
           ]
         },
@@ -255,16 +259,16 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Otomatik kesit seçimi",
-              "t": "konsol sehmi kolonun dönmesinden geliyorsa kolon da büyütülür; aşılan sehim sınırları not olarak yazılır"
+              "b": "Temel ve çapraz kontrolleri",
+              "t": "sıkılaştı; eski modelleri yeniden çözüp kontrol edin"
             },
             {
-              "b": "Kat ve aks gezintisi",
-              "t": "planda katlar, kesitte akslar arasında PgUp / PgDn"
+              "b": "Çizim",
+              "t": "altta komut satırı ve koordinat girişi, Alt + tık ile kenara hizalama, L / T / U döşemeler"
             },
             {
-              "b": "Deplasman haritası",
-              "t": "döşeme ve perdeler renkli yüzey olarak"
+              "b": "Hız",
+              "t": "kafes makaslı ve bindirmeli aşıklı modellerde otomatik kesit seçimi hızlandı"
             }
           ]
         }
