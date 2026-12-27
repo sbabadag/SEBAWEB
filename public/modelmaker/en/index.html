@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Maker | 3D steel modelling and shop drawings</title>
+<meta name="description" content="Model steel structures in 3D with their connections; get part, assembly and GA drawings as PDF and DXF. 30-day free beta.">
+<meta property="og:title" content="Model Maker | 3D steel modelling and shop drawings">
+<meta property="og:description" content="Model steel structures in 3D with their connections; get part, assembly and GA drawings as PDF and DXF. 30-day free beta.">
+<meta property="og:image" content="https://selahattinbabadag.com/modelmaker/img/hero.jpg">
+<link rel="canonical" href="https://selahattinbabadag.com/modelmaker/en/">
+<link rel="alternate" hreflang="tr" href="https://selahattinbabadag.com/modelmaker/">
+<link rel="alternate" hreflang="en" href="https://selahattinbabadag.com/modelmaker/en/">
+<script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.html?$/i.test(p))location.replace(p+'/'+location.search+location.hash);})();</script>
+<style>
+:root{
+  --bg:#0f141b; --bg2:#151c25; --card:#1a2330; --line:#263243;
+  --text:#e6ebf1; --muted:#9aa8b8; --accent:#2cc5a5; --accent2:#5ab4f0;
+  --radius:14px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* üst menü */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(15,20,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:30px;height:30px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.primary{background:var(--accent);color:#04211b}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.nav .btn{padding:8px 16px}
+.lang{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.lang:hover{color:var(--text);text-decoration:none}
+
+/* giriş */
+.hero{padding:72px 0 40px;background:radial-gradient(1000px 420px at 75% 0%,rgba(63,182,232,.13),transparent 70%),radial-gradient(700px 360px at 10% 10%,rgba(44,197,165,.09),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(44,197,165,.5);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.3px}
+h1{font-size:46px;line-height:1.12;margin:16px 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ver{margin-top:14px;font-size:14px;color:var(--muted)}
+.shot{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;background:#0b0f14;cursor:zoom-in}
+.codes{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
+.codes span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg2)}
+
+/* bölümler */
+section{padding:72px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+h2{font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.3px}
+h3{font-size:20px;margin:0 0 8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:56px 0}
+.feature.rev .txt{order:2}
+.feature ul{padding-left:0;list-style:none;margin:14px 0 0}
+.feature li{position:relative;padding-left:26px;margin:9px 0;color:#cfd7e1}
+.feature li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.feature li b{color:var(--text)}
+.feature p{color:var(--muted);margin:0}
+.feature>*,.hero .grid>*,.pair>*{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .shot{box-shadow:0 14px 40px rgba(0,0,0,.4);aspect-ratio:4/3;object-fit:cover;object-position:center top;width:100%}
+
+/* kart ızgarası */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.ico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(44,197,165,.12);color:var(--accent)}
+.ico svg{width:19px;height:19px}
+
+/* tüm özellikler */
+.all{columns:3;column-gap:28px}
+.all .grp{break-inside:avoid;margin:0 0 26px}
+.all h3{font-size:16px;color:var(--accent);margin-bottom:8px}
+.all ul{margin:0;padding-left:18px;color:#cfd7e1;font-size:15px}
+.all li{margin:4px 0}
+kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--text)}
+code{font:14px ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* adımlar */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#04211b;font-weight:700;margin-bottom:12px}
+.step h3{font-size:16px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+
+/* metin dosyası */
+pre.ms{background:#0b0f14;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;color:#cfd7e1;margin:0}
+pre.ms .c{color:#6b7c90} pre.ms .k{color:var(--accent2);font-weight:600}
+
+/* indir */
+.download{text-align:center}
+.download .box{max-width:720px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:44px 32px}
+.download .btn.primary{font-size:17px;padding:14px 28px}
+.reqs{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+.notes{text-align:left;margin-top:26px;font-size:14px;color:var(--muted);max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:14px;display:none}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* büyütme */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
+
+@media (max-width:980px){
+  .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
+  .feature.rev .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .all{columns:2}
+  .steps{grid-template-columns:1fr 1fr}
+  nav.links{display:none}
+  h1{font-size:36px}
+}
+@media (max-width:620px){
+  .cards,.steps,.pair{grid-template-columns:1fr}
+  .all{columns:1}
+  section{padding:52px 0}
+  h2{font-size:28px}
+}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trio figure{margin:0}.trio .shot{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.trio figcaption{color:var(--muted);font-size:14px;margin-top:8px}.trio figcaption b{color:var(--text)}
+.wide{margin:0 0 36px}.wide .shot{width:100%}
+.note{max-width:720px;margin:22px auto 0;text-align:left;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg2)}
+.note b{color:var(--text)}
+section[id]{scroll-margin-top:62px}
+@media (max-width:980px){.trio{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.trio{grid-template-columns:1fr}header.nav .wrap{gap:12px}.lang{margin-left:auto}.hero{padding-top:44px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2cc5a5"/><path d="M8 7h16M8 25h16M16 7v18" stroke="#04211b" stroke-width="3.6" stroke-linecap="round"/></svg>Model Maker</a>
+<nav class="links"><a href="#modelleme">Modelling</a><a href="#birlesimler">Connections</a><a href="#cizimler">Drawings</a><a href="#aktarim">Exchange</a><a href="#ozellikler">All features</a></nav>
+<a class="lang" href="../" data-lang="tr" lang="tr">TR</a>
+<a class="btn primary" href="#indir">Download</a></div></header>
+<div class="hero"><div class="wrap"><div class="grid"><div>
+<span class="badge">BETA · 30 days free</span>
+<h1><em>Model and connect</em> steel structures in 3D, then produce the shop drawings.</h1>
+<p class="lead">Model Maker is a desktop program that builds steel structures in 3D down to the bolts and welds, places connections with ready-made components, and generates part, assembly and general arrangement drawings from the model.</p>
+<div class="cta"><a class="btn primary" href="#indir" data-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Download for Windows</a><a class="btn ghost" href="#ozellikler">All features</a></div>
+<div class="ver" data-version>Windows 10 / 11, 64 bit</div></div>
+<img class="shot" src="../img/hero.jpg" alt="Model Maker: sample steel hall model" data-cap="Model Maker: sample steel hall model" loading="eager"></div></div></div>
+<section id="modelleme" class=alt><div class="wrap"><div class="kicker">Modelling</div><h2>A 3D model with real sections</h2><p class="sub">Columns, beams, plates and concrete members are drawn with their true geometry. Every image on this page comes from the program itself, using sample models.</p><div class="feature"><div class="txt"><h3>Fast, precise drawing</h3><ul><li><b>Column, beam, orthogonal beam, plate</b>, plus bolts and welds</li><li><b>Snapping</b>: end, middle, centre, intersection, perpendicular, tangent, parallel; ortho, polar tracking and typed coordinates</li><li><b>Structural grid</b>, work plane and construction lines</li><li>Move, copy, mirror, linear and polar array, trim, extend, split, combine</li></ul></div><img class="shot" src="../img/model.jpg" alt="Sample steel hall: 5 frames, 18 m span" data-cap="Sample steel hall: 5 frames, 18 m span" loading="lazy"></div><div class="feature rev"><div class="txt"><h3>Profile catalogue and properties panel</h3><p>Change profile, material, class, numbering and position of the selected member in one panel.</p><ul><li>European rolled sections and cold-formed C and Z sections</li><li>Search, section preview and section dimensions</li><li>When a profile changes, its connections are rebuilt for the new section</li></ul></div><div class="pair"><img class="shot" src="../img/profil.jpg" alt="Profile picker" data-cap="Profile picker" loading="lazy"><img class="shot" src="../img/secim.jpg" alt="Selected rafters and the properties panel" data-cap="Selected rafters and the properties panel" loading="lazy"></div></div><div class="feature"><div class="txt"><h3>Views</h3><ul><li>Views from two or three points, plan, grid lines or a part face</li><li>Several view windows side by side; you can model in each of them</li><li>Solid, transparent, hidden line and wireframe styles</li><li>Selection and view filters, hiding by object type</li></ul></div><div class="pair"><img class="shot" src="../img/gorunusler.jpg" alt="Frame section and top view side by side" data-cap="Frame section and top view side by side" loading="lazy"><img class="shot" src="../img/saydam.jpg" alt="Transparent view" data-cap="Transparent view" loading="lazy"></div></div><div class="trio"><figure><img class="shot" src="../img/olcu.jpg" alt="Measuring" data-cap="Measuring" loading="lazy"><figcaption><b>Measuring</b><br>Distance, horizontal, vertical, angle, arc and bolt spacing.</figcaption></figure><figure><img class="shot" src="../img/beton.jpg" alt="Concrete members" data-cap="Concrete members" loading="lazy"><figcaption><b>Concrete members</b><br>Columns, beams, slabs, pad and strip footings.</figcaption></figure><figure><img class="shot" src="../img/kesim.jpg" alt="Cuts" data-cap="Cuts" loading="lazy"><figcaption><b>Cuts</b><br>Cut by plane, line, polygon or part, and fit member ends.</figcaption></figure></div></div></section>
+<section id="birlesimler"><div class="wrap"><div class="kicker">Connections</div><h2>Pick a connection, pick the parts</h2><p class="sub">Plates, bolts, welds and cuts are placed together. The connection is rebuilt when you change a setting or move a member.</p><div class="wide"><img class="shot" src="../img/pencere.jpg" alt="Rafter bracing: settings with live 3D preview" data-cap="Rafter bracing: settings with live 3D preview" loading="lazy"></div><div class="trio"><figure><img class="shot" src="../img/haunch.jpg" alt="Haunched eaves connection" data-cap="Haunched eaves connection" loading="lazy"><figcaption><b>Haunched eaves connection</b><br>End plate, haunch and column stiffeners.</figcaption></figure><figure><img class="shot" src="../img/apex.jpg" alt="Apex connection" data-cap="Apex connection" loading="lazy"><figcaption><b>Apex connection</b><br>Haunched end plate connection of the rafters.</figcaption></figure><figure><img class="shot" src="../img/taban.jpg" alt="Column base plate" data-cap="Column base plate" loading="lazy"><figcaption><b>Column base plate</b><br>Anchor, stiffener and shear key options.</figcaption></figure><figure><img class="shot" src="../img/gusset.jpg" alt="Tube bracing gusset" data-cap="Tube bracing gusset" loading="lazy"><figcaption><b>Tube bracing gusset</b><br>Gusset plate for box and tube bracing.</figcaption></figure><figure><img class="shot" src="../img/capraz.jpg" alt="Rafter X bracing" data-cap="Rafter X bracing" loading="lazy"><figcaption><b>Rafter X bracing</b><br>Pick two rafters; bracing is placed with its end connections.</figcaption></figure><figure><img class="shot" src="../img/asik.jpg" alt="Purlin overlap" data-cap="Purlin overlap" loading="lazy"><figcaption><b>Purlin overlap</b><br>Overlap of C and Z purlins and the rafter cleat.</figcaption></figure><figure><img class="shot" src="../img/ruzgar_kolonu.jpg" alt="Wind column connection" data-cap="Wind column connection" loading="lazy"><figcaption><b>Wind column connection</b><br>Connects the column head to the beam.</figcaption></figure><figure><img class="shot" src="../img/korkuluk.jpg" alt="Railings" data-cap="Railings" loading="lazy"><figcaption><b>Railings</b><br>Posts, handrail, bar or panel infill and end returns.</figcaption></figure><figure><img class="shot" src="../img/berkitme.jpg" alt="Web stiffeners" data-cap="Web stiffeners" loading="lazy"><figcaption><b>Web stiffeners</b><br>Stiffener plates at the number and spacing you choose.</figcaption></figure></div><div class="feature"><div class="txt"><h3>Add your own component</h3><p>You can also write your own connections.</p><ul><li>Components are separate DLL or package files, added from inside the program</li><li>Settings are saved by name and reused in other projects</li><li>Geometry checks such as edge distances are listed in the window</li></ul></div><img class="shot" src="../img/pencere2.jpg" alt="End plate component: preview, dimensions and checks" data-cap="End plate component: preview, dimensions and checks" loading="lazy"></div></div></section>
+<section id="cizimler" class=alt><div class="wrap"><div class="kicker">Shop drawings</div><h2>Drawings come from the model</h2><p class="sub">Members are numbered and identical parts share one number. When the model changes, the list shows which drawings are out of date and updates them in one click.</p><div class="feature"><div class="txt"><h3>Part, assembly and general arrangement (GA)</h3><ul><li><b>Single part</b> drawing: holes, dimensions, material table</li><li><b>Assembly</b> drawing: sections, 3D view, part marks and list</li><li><b>GA</b> drawing: 3D, plan and side views on one sheet</li><li>Sheets from A4 to A1 or roll paper, <b>PDF and DXF</b> output</li></ul></div><div class="pair"><img class="shot" src="../img/ga.jpg" alt="GA sheet of the sample hall" data-cap="GA sheet of the sample hall" loading="lazy"><img class="shot" src="../img/montaj.jpg" alt="Column assembly drawing" data-cap="Column assembly drawing" loading="lazy"><img class="shot" src="../img/parca.jpg" alt="Column single part drawing" data-cap="Column single part drawing" loading="lazy"><img class="shot" src="../img/ga_koyu.jpg" alt="Drawing editor with dark background" data-cap="Drawing editor with dark background" loading="lazy"></div></div><div class="feature rev"><div class="txt"><h3>Drawing list and editor</h3><ul><li>All drawings in one list: current, out of date, issued, locked</li><li>Move views and marks, add dimensions and notes, hide objects in the editor</li><li>Dimension, mark, pen and title block settings are stored as presets</li><li><b>Material list</b>: profile, plate, bolt and weld quantities</li></ul></div><div class="pair"><img class="shot" src="../img/liste.jpg" alt="Drawing list" data-cap="Drawing list" loading="lazy"><img class="shot" src="../img/cizim_yap.jpg" alt="Create drawings window" data-cap="Create drawings window" loading="lazy"></div></div></div></section>
+<section id="aktarim"><div class="wrap"><div class="kicker">Exchange</div><h2>Works with Model Solver and Tekla</h2><p class="sub">Have connections checked in Model Solver and bring in a model from Tekla.</p><div class="feature"><div class="txt"><h3>Model Solver link</h3><p>Connection design results appear in the Model Maker panel.</p><ul><li>Lists the utilisation ratio and status of each connection</li><li>Dimensions suggested by Model Solver can be applied back to the model</li><li><b>Tekla Structures</b>: imports the model open on your computer into a new file (requires an installed Tekla)</li><li><b>DXF</b> import and export</li></ul></div><img class="shot" src="../img/solver.jpg" alt="Model Solver panel" data-cap="Model Solver panel" loading="lazy"></div><p style="text-align:center;margin:0"><a class="btn ghost" href="/modelsolver/en/">Go to the Model Solver page</a></p></div></section>
+<section id="ozellikler" class=alt><div class="wrap"><div class="kicker">All features</div><h2>Feature list</h2><p class="sub">Features in the current beta. The program interface is in Turkish.</p><div class="all"><div class="grp"><h3>Steel</h3><ul><li>Column, beam, orthogonal beam, plate</li><li>Bolt groups and welds</li><li>End plate and fin plate</li><li>Part and assembly selection modes</li><li>Bent profiles</li></ul></div><div class="grp"><h3>Components</h3><ul><li>Haunched eaves and apex</li><li>End plates, stiffened end plate</li><li>Base plate</li><li>Tube gusset, rafter bracing</li><li>Purlin overlap</li><li>Wind column, seat plate, end plate splice</li><li>Shear tab, web stiffeners</li><li>Railings</li></ul></div><div class="grp"><h3>Concrete</h3><ul><li>Column, beam, slab</li><li>Pad and strip footings</li><li>Concrete grade and section size</li></ul></div><div class="grp"><h3>Drawing and editing</h3><ul><li>Line, polyline, circle, rectangle, 3D face</li><li>Cube, pyramid, cylinder</li><li>Move, copy, offset, mirror</li><li>Linear and polar array</li><li>Trim, extend, fillet, split, combine</li><li>Undo and redo</li></ul></div><div class="grp"><h3>Display</h3><ul><li>Fast OpenGL 3D view</li><li>View cube, rotation centre</li><li>Four visual styles</li><li>Multiple view windows</li><li>Selection and view filters</li><li>Command search</li></ul></div><div class="grp"><h3>Drawings and reports</h3><ul><li>Automatic numbering</li><li>Part, assembly and GA drawings</li><li>PDF and DXF output</li><li>Material list</li><li>Update, issue and lock drawings</li></ul></div></div></div></section>
+<section id="indir" class="download"><div class="wrap"><div class="box"><div class="kicker">Beta</div>
+<h2>Try Model Maker</h2>
+<p class="sub" style="margin:0 auto 26px">Free with all features for 30 days from the first launch. This beta runs until 30 June 2027 at the latest.</p>
+<a class="btn primary" href="https://github.com/sbabadag/sebawebstorage/releases/download/modelmaker-v0.1.0-beta/ModelMaker-Setup-win-x64.exe" data-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg><span data-dl-label>Download the installer</span></a>
+<div class="reqs"><span>Windows 10 / 11, 64 bit</span><span>OpenGL capable graphics</span><span>Turkish interface</span></div></div>
+<div class="note"><b>Installation</b><ol style="margin:8px 0 0;padding-left:20px"><li>Download and run the installer.</li><li>If Windows shows a “protected your PC” warning, choose <b>More info</b>, then <b>Run anyway</b>. The beta installer is not digitally signed yet.</li><li>Open the sample steel hall from the <b>Örnek modeller</b> folder in the Start menu.</li></ol></div>
+<div class="note"><b>To extend or purchase</b><br><a href="mailto:info@selahattinbabadag.com">info@selahattinbabadag.com</a> · <a href="tel:+905324078125">+90 532 407 8125</a></div>
+<p class="ver" data-sha style="word-break:break-all"></p></div></section>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Model Maker · Selahattin Babadağ</span><span>Tekla is a trademark of Trimble.</span><span><a href="/modelsolver/en/">Model Solver</a> · <a href="https://selahattinbabadag.com/">selahattinbabadag.com</a></span></div></footer>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+document.querySelectorAll('img.shot').forEach(function(el){el.addEventListener('click',function(){im.src=el.src;im.alt=el.alt;cap.textContent=el.dataset.cap;lb.classList.add('on');});});
+lb.addEventListener('click',function(){lb.classList.remove('on');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+document.querySelector('[data-year]').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ms-lang',a.dataset.lang);}catch(e){}});});
+fetch('../latest.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!j.url)return;
+document.querySelectorAll('[data-download]').forEach(function(a){a.href=j.url;});
+document.querySelector('[data-dl-label]').textContent='Download beta '+j.surum;
+document.querySelector('[data-version]').textContent='Beta '+j.surum+' · '+(j.boyut/1048576).toFixed(0)+' MB · Windows 10 / 11, 64 bit';
+document.querySelector('[data-sha]').textContent='SHA-256: '+j.sha256;}).catch(function(){});})();</script>
+</body>
+</html>
