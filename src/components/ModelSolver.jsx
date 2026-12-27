@@ -4,7 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 /**
  * ModelSolver — 3B çubuk yapı modelleyici ve statik çözücü (beta) bölümü.
  *
- * Kurulum dosyası ~70 MB olduğu için site reposuna değil, sebawebstorage
+ * Kurulum dosyası ~48 MB olduğu için site reposuna değil, sebawebstorage
  * reposunun GitHub Release'ine yüklenir. Yeni sürümde etiketi (tag) güncelleyin.
  */
 const DOWNLOAD_URL =
