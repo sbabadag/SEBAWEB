@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model Solver | Çelik yapılar için 3B analiz ve tasarım</title>
-<meta name="description" content="Model Solver: 3B çubuk yapıların analizi, TBDY 2018 ve ÇYTHYE 2018'e göre çelik kontrolü, otomatik kesit seçimi, birleşim hesapları ve Word rapor. Portal yapı sihirbazı, Tekla / IFC / Robot aktarımı.">
-<meta property="og:title" content="Model Solver: çelik yapılar için 3B analiz ve tasarım">
-<meta property="og:description" content="Modelle, çöz, kontrol et, raporla. TBDY 2018, ÇYTHYE 2018, TS EN 1991, AISI S100. 30 gün ücretsiz beta.">
+<title>Model Solver | Çelik ve betonarme yapılar için 3B analiz ve tasarım</title>
+<meta name="description" content="Model Solver: çelik ve betonarme yapıların 3B analizi ve tasarımı. TBDY 2018, ÇYTHYE 2018 ve TS 500 kontrolü, otomatik kesit seçimi, PEB çerçeve optimizasyonu, birleşimler, temeller, DXF paftalar ve Word rapor.">
+<meta property="og:title" content="Model Solver: çelik ve betonarme yapılar için 3B analiz ve tasarım">
+<meta property="og:description" content="Modelle, çöz, kontrol et, raporla. TBDY 2018, ÇYTHYE 2018, TS 500, TS EN 1991, AISI S100. 30 gün ücretsiz beta.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="alternate" hreflang="tr" href="./">
 <link rel="alternate" hreflang="en" href="en/">
@@ -37,7 +37,7 @@ header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
 .brand:hover{text-decoration:none}
 .logo{width:30px;height:30px}
 nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
-nav.links a{color:var(--muted)}
+nav.links a{color:var(--muted);white-space:nowrap}
 nav.links a:hover{color:var(--text);text-decoration:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
@@ -122,6 +122,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
 
+.pair .shot.cz{object-fit:contain;object-position:center;background:#fff;padding:6px}
+@media (max-width:1140px){nav.links{gap:14px;font-size:14px}header.nav .wrap{gap:18px}}
 @media (max-width:980px){
   .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
   .feature.rev .txt{order:0}
@@ -150,6 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <nav class="links">
       <a href="#analiz">Analiz</a>
       <a href="#celik">Çelik tasarım</a>
+      <a href="#betonarme">Betonarme ve temel</a>
       <a href="#modelleme">Modelleme</a>
       <a href="#rapor">Rapor</a>
       <a href="#aktarim">Aktarım</a>
@@ -165,8 +168,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="grid">
       <div>
         <span class="badge">BETA · 30 gün ücretsiz</span>
-        <h1>Çelik yapıları <em>modelle, çöz, kontrol et</em> ve raporla.</h1>
-        <p class="lead">Model Solver, 3B çubuk yapıların statik ve deprem analizini yapan, çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol edip en hafif kesiti kendisi seçen, birleşimleri hesaplayan ve Word raporunu hazırlayan bir masaüstü programıdır. Sanayi yapıları, hangarlar ve portal çerçeveler için tasarlandı.</p>
+        <h1>Yapınızı <em>modelleyin, çözün, kontrol edin</em> ve raporlayın.</h1>
+        <p class="lead">Model Solver, yapıların 3B statik ve deprem analizini yapan bir masaüstü programıdır. Çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol eder, en hafif kesiti kendisi seçer, değişken kesitli PEB çerçeveleri levha levha optimize eder. Betonarme elemanları ve temelleri donatısıyla tasarlar, paftalarını çizer ve Word hesap raporunu hazırlar.</p>
         <div class="cta">
           <a class="btn primary" href="#indir" data-download>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
@@ -179,7 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <img class="shot" src="img/hero.jpg" alt="Model Solver modelleyicisi: hangar modeli, yük kombinasyonları ve çelik oranları" data-cap="Hangar modeli, kombinasyonlar ve çelik oranları">
     </div>
     <div class="codes">
-      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>AISC 358 · TBDY Ek 9B</span><span>TS EN 1991-1-3 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>TS 498</span>
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500</span><span>AISC 358 · TBDY Ek 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>TS 498</span>
     </div>
   </div>
 </div>
@@ -187,15 +190,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="alt">
   <div class="wrap">
     <div class="kicker">Neden Model Solver</div>
-    <h2>Sanayi yapısını baştan sona tek programda bitirin</h2>
-    <p class="sub">Geometriyi bir sihirbazla kurun, kar, rüzgar, deprem ve kren yüklerini üretin, kombinasyonları otomatik oluşturun. Program analiz eder, her elemanı yönetmeliğe göre kontrol eder, kesitleri küçültür ve hesap raporunu yazar.</p>
+    <h2>Yapıyı temelinden raporuna tek programda bitirin</h2>
+    <p class="sub">Geometriyi bir sihirbazla kurun, kar, rüzgar, deprem ve kren yüklerini üretin, kombinasyonları otomatik oluşturun. Program analiz eder, her elemanı yönetmeliğe göre kontrol eder, kesitleri küçültür, temelleri boyutlandırır ve hesap raporunu yazar.</p>
     <div class="cards">
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>Dakikalar içinde model</h3><p>Portal yapı sihirbazı aksları, guseli çerçeveleri, aşık, kuşak, çapraz, yükleri ve kombinasyonları tek seferde kurar.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>Dakikalar içinde model</h3><p>Portal yapı sihirbazı aksları, guseli ya da PEB çerçeveleri, aşık, kuşak, çapraz, kren, yükleri ve kombinasyonları tek seferde kurar.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Yönetmeliğe uygun analiz</h3><p>Doğrudan Analiz Yöntemi (DAM), P-Delta, TBDY eşdeğer deprem ve mod birleştirme, rijit diyafram.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM10 8v12M14 8v12M5 20h14"/></svg></span>En hafif kesit</h3><p>Otomatik kesit seçimi, grup bazında tasarım, sehim ve öteleme sınırları, önerilen kesitler listesi.</p></div>
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Birleşim hesapları</h3><p>Guseli alın levhalı kolon kiriş ve mahya birleşimleri, optimizasyon ve dört yönlü çizim.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Birleşim hesapları</h3><p>Guseli alın levhalı kolon kiriş ve mahya birleşimleri, optimizasyon, dört yönlü çizim ve sonlu elemanla çözüm.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21L3 9l9-5 9 5-1 12M4 21h2l1-9 5-3 5 3 1 9h2"/></svg></span>PEB çerçeve</h3><p>Levhalardan kaynaklı, değişken yükseklikli kolon ve kirişler. Verdiğiniz sınırlar içinde bütün kontrolleri sağlayan hafif çerçeveyi arar.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 20V8h10v12M4 8h16M10 11v6M14 11v6"/></svg></span>Betonarme ve temel</h3><p>Kolon, kiriş, perde ve döşeme donatısı, tekilden kazıklıya temel türleri, kalıp ve donatı paftaları (DXF).</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg></span>Hazır hesap raporu</h3><p>Görüntülü Word genel raporu, eleman bazında ayrıntılı rapor, metraj ve çelik tonajı.</p></div>
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span>Diğer programlarla çalışır</h3><p>Tekla Structures (IFC, SDNF, Open API) ve Autodesk Robot ile model alışverişi.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span>Diğer programlarla çalışır</h3><p>Tekla Structures, Autodesk Robot, STA4CAD ve Model Maker ile model alışverişi.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>Açık ve denetlenebilir</h3><p>Model okunabilir bir metin dosyasıdır. Her oranın yanında belirleyici madde, raporda hesap adımları yazar.</p></div>
     </div>
   </div>
 </section>
@@ -204,17 +210,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="kicker">Analiz</div>
     <h2>Statik, ikinci mertebe ve deprem analizi</h2>
-    <p class="sub">Direkt rijitlik yöntemiyle çalışan 3B çerçeve ve kafes çözücüsü. Yükler, kombinasyonlar ve analiz ayarları açık, okunabilir bir metin dosyasında tutulur.</p>
+    <p class="sub">Çubuk, kafes, halat ve kabuk elemanlarla çalışan 3B çözücü. Yükler, kombinasyonlar ve analiz ayarları açık, okunabilir bir metin dosyasında tutulur.</p>
 
     <div class="feature">
       <div class="txt">
         <h3>Yükler kendiliğinden üretilir</h3>
         <p>Konumu ve yapının ölçülerini verin, program yük durumlarını hesaplasın.</p>
         <ul>
-          <li><b>Kar ve rüzgar</b> TS EN 1991-1-3 / 1-4 ve TS 498'e göre, ilçe bazında kar bölgesi, panel bazında c<sub>pe</sub>, a-d iç basınç durumları, çatı sürtünmesi</li>
-          <li><b>Deprem</b> TBDY 2018 eşdeğer deprem yükü ve mod birleştirme; S<sub>S</sub> ve S<sub>1</sub> AFAD verisinden koordinat ya da adresle bulunur</li>
+          <li><b>Kar ve rüzgar</b> TS EN 1991-1-3 / 1-4 ve TS 498'e göre, ilçe bazında kar bölgesi, panel bazında c<sub>pe</sub>, a-d iç basınç durumları, çatı sürtünmesi; yanları açık sundurma ve otoparklar için madde 7.3</li>
+          <li><b>Deprem</b> TBDY 2018 eşdeğer deprem yükü, mod birleştirme ve düşey deprem; S<sub>S</sub> ve S<sub>1</sub> AFAD verisinden il / ilçe, koordinat ya da adresle bulunur</li>
+          <li><b>Taşıyıcı sistem tavsiyesi</b> analizden sonra yapının davranışına uyan sistem, R ve D değerleri rapora yazılır</li>
           <li><b>Kren ve hareketli yükler</b> EN 1991-3 katsayıları, tonajdan katalog değerleri, her eleman için kritik konum taraması</li>
-          <li><b>Sıcaklık</b> düzgün ΔT ve kesitte sıcaklık farkı, mesnet çökmesi, trapez ve tekil yükler</li>
+          <li><b>Sıcaklık</b> düzgün ΔT ve kesitte sıcaklık farkı, mesnet çökmesi, trapez ve tekil yükler, toprak basıncı</li>
           <li><b>AUTOCOMBO</b> yük tiplerinden yönetmelik kombinasyonları, zarf sonuçları</li>
         </ul>
       </div>
@@ -234,7 +241,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><b>P-Delta</b> ikinci mertebe etkileri, yinelemeli çözüm</li>
           <li><b>Modal analiz</b> özdeğerler, kütle katılımı, TBDY ölçeklemesi</li>
           <li><b>Rijit diyafram</b> alanlara atanır, kütle merkezi ve kısmi diyafram</li>
-          <li><b>Uç serbestlikleri, yaylar, eğik mesnetler</b>, yük taşımayan mekanizmalar otomatik tutulur</li>
+          <li><b>Kabuk elemanlar</b> perde ve döşemeler otomatik ağla çözülür, betonarmede TBDY etkin kesit rijitlikleri kullanılır</li>
+          <li><b>Halatlar</b> kendi ağırlığıyla sarkan, yalnız çekme alan elemanlar</li>
+          <li><b>Uç serbestlikleri, yaylar, eğik mesnetler, eksen kaçıklığı ve rijit uçlar</b>; yük taşımayan mekanizmalar otomatik tutulur</li>
           <li>Paralel hesap: büyük modellerde kombinasyonlar ve kontroller tüm çekirdeklerde çalışır</li>
         </ul>
       </div>
@@ -257,8 +266,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Kapsamlı çelik kontrolü</h3>
         <ul>
           <li><b>ÇYTHYE 2018 / AISC 360</b> eksenel, eğilme, kesme, birleşik etki, yanal burulmalı burkulma (C<sub>b</sub> otomatik)</li>
-          <li><b>TBDY 2018 Bölüm 9</b> süneklik koşulları, Tablo 9.3 b/t sınırları, güçlü kolon, panel bölgesi, kat ötelemesi</li>
-          <li><b>Kesit tipleri</b> I, H, U, kutu, boru, L, T, kaynaklı yapma ve tek simetrili I; kesit sınıfları raporda</li>
+          <li><b>TBDY 2018 Bölüm 9</b> süneklik koşulları, Tablo 9.3 b/t sınırları, güçlü kolon, panel bölgesi, çapraz ve strut koşulları, kat ötelemesi</li>
+          <li><b>Kesit tipleri</b> I, H, U, kutu, boru, L, T, kaynaklı yapma, tek simetrili ve değişken yükseklikli (PEB) I; kesit sınıfları raporda</li>
           <li><b>Soğuk şekillendirilmiş C / Z aşıklar</b> AISI S100-16, bindirmeli sürekli Z aşık, otomatik bindirme boyu, gergiler</li>
           <li><b>Kompozit kirişler</b> inşaat aşaması ve kompozit aşama, kayma bağlayıcıları, sehim</li>
           <li><b>Guseli elemanlar</b> istasyon bazında kontrol, profile oranlı guse yüksekliği</li>
@@ -273,6 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>En hafif kesiti program seçer</h3>
         <ul>
           <li><b>Otomatik kesit seçimi (AUTOSIZE)</b> profil ailesinde kontrolü ve sehimi sağlayan en hafif kesit, küçültme turu</li>
+          <li><b>PEB elemanlar da dahil</b> değişken kesitli elemanların gövde ve başlık levhaları aynı hesapta optimize edilir</li>
           <li><b>Grup bazında tasarım</b> aynı gruptaki elemanlar tek kesit, grup başına profil ailesi</li>
           <li><b>Önerilen kesitler</b> seçili çubuk için yeterli kesitler hafiften ağıra; tıklayınca atanır</li>
           <li>Avrupa profil kütüphanesi (IPE, HEA, HEB, UNP, kutu, boru, L) ve Almetsan C / Z kataloğu</li>
@@ -286,6 +296,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
     <div class="feature">
       <div class="txt">
+        <h3>PEB çerçeve: değişken yükseklikli kaynaklı elemanlar</h3>
+        <p>Hazır profil yerine levhalardan yapılan çerçeveler için ayrı bir tasarım sayfası vardır.</p>
+        <ul>
+          <li><b>Optimize et</b>: en büyük yükseklik, başlık genişliği ve levha kalınlıklarını verin; program bu sınırlar içinde bütün kontrolleri sağlayan hafif çerçeveyi arar</li>
+          <li><b>Kontrol</b> AISC Design Guide 25 ve ÇYTHYE 2018'e göre; TBDY süneklik sınırları, kolon ötelemesi ve mahya sehimi birlikte aranır</li>
+          <li><b>Strut sayısı</b> çerçeve, strut ve çapraz ağırlığının toplamı küçülecek biçimde seçilir</li>
+          <li><b>Bütün bina kontrolü</b>: bulunan çerçeve aşık, strut ve çaprazlarla birlikte binanın içinde yeniden çözülür</li>
+          <li><b>Okunur profil adı</b>: YI_300x8x12x700x15x25x200 gibi bir ad yazmak elemanı ve levhalarını oluşturur</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/peb.jpg" alt="PEB çerçeve sayfası, ölçekli çerçeve ve levha optimizasyonu" data-cap="PEB çerçeve sayfası: yükseklikler, levhalar ve oranlar">
+        <img class="shot" src="img/peb_optimize.jpg" alt="Otomatik kesit seçiminde PEB levhalarının optimizasyonu" data-cap="Otomatik kesit seçimi PEB levhalarını da optimize eder">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
         <h3>Birleşim hesapları</h3>
         <p>Analiz sonuçlarından birleşim kuvvetleri alınır, birleşim parametrik olarak boyutlandırılır ve kontrol edilir.</p>
         <ul>
@@ -297,10 +325,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <img class="shot" src="img/birlesim.jpg" alt="Birleşim penceresi ve dört yönlü görünüş" data-cap="Birleşim hesabı, optimizasyon ve dört yönlü görünüş">
     </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Model Maker birleşimleri ve sonlu eleman çözümü</h3>
+        <p>Bilgisayarda Model Maker kuruluysa onun birleşimleri Model Solver'da analiz kuvvetleriyle hesaplanır.</p>
+        <ul>
+          <li><b>Birleşim türleri</b>: guseli ve düz alın levhası, mahya, kiriş eki, taban levhası, çapraz bayrak levhası, bindirmeli aşık ve diğerleri</li>
+          <li><b>Tümünü optimize et</b>: modeldeki bütün birleşimlerde levha, bulon ve kaynak tek komutla küçültülür</li>
+          <li><b>Kaldıraç kuvveti</b> alın levhalı birleşimlerde bulon çekmesine eklenir; taban levhası berkitmeleriyle birlikte hesaplanır</li>
+          <li><b>Sonlu elemanla çöz</b>: levhalar elastik-plastik kabuk, bulonlar yay, alın levhası temas olarak çözülür; gerilme ve plastik şekil değiştirme 3B gösterilir</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/birlesim_fem.jpg" alt="Guseli birleşimin sonlu eleman gerilme haritası" data-cap="Birleşimin sonlu elemanla çözümü: von Mises gerilmesi">
+        <img class="shot" src="img/component.jpg" alt="Berkitmeli taban levhası penceresi ve optimizasyon sonucu" data-cap="Berkitmeli taban levhası: kontroller ve optimizasyon">
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="modelleme">
+<section id="betonarme">
+  <div class="wrap">
+    <div class="kicker">Betonarme ve temel</div>
+    <h2>Donatısı hesaplanmış, paftası çizilmiş</h2>
+    <p class="sub">Betonarme elemanlar TS 500 ve TBDY 2018 Bölüm 7'ye göre tasarlanır. Temeller mesnet tepkilerinden boyutlandırılır ve hepsinin DXF paftası çıkar.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Betonarme elemanlar</h3>
+        <ul>
+          <li><b>Kolon ve kiriş</b> boyuna donatı, etriye, sarılma bölgeleri, kapasite tasarımı kesmesi, güçlü kolon ve birleşim kesmesi</li>
+          <li><b>Perde ve döşeme</b> planda çizilir, otomatik ağla çözülür; L, T ve U biçimli döşemeler, bağ kirişleri</li>
+          <li><b>Etkin kesit rijitliği</b> TBDY Tablo 4.2'ye göre yalnız depremli kombinasyonlarda kullanılır</li>
+          <li><b>Paftalar (DXF)</b> kalıp ve döşeme donatı planı, kiriş ve perde açılımları, kolon aplikasyonu ve boy açılımları</li>
+          <li>Betonarme modül yenidir; sonuçları ve paftaları uygulamadan önce bağımsız olarak kontrol edin</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/ba_model.jpg" alt="Kolon, kiriş, döşeme ve perdeden oluşan betonarme model" data-cap="Betonarme model: kolon, kiriş, döşeme ve perde">
+        <img class="shot cz" src="img/ba_kalip.jpg" alt="Kalıp ve döşeme donatı planı" data-cap="Kalıp ve döşeme donatı planı (DXF)">
+        <img class="shot cz" src="img/ba_kiris.jpg" alt="Kiriş açılımı paftası" data-cap="Kiriş açılımı (DXF)">
+        <img class="shot cz" src="img/ba_kolon.jpg" alt="Kolon boy açılımı paftası" data-cap="Kolon boy açılımı (DXF)">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Temeller</h3>
+        <p>Kolonların altına uygun temel seçilir; ölçü ve donatı bütün kombinasyonlar için bulunur.</p>
+        <ul>
+          <li><b>Tekil temel</b> düz, şevli ve basamaklı; yakın kolonlar için birleşik temel, kaide ve bağ kirişi</li>
+          <li><b>Sürekli temel ve radye</b> elastik zemine oturan kiriş ve plak; ters T, düz plak ve kirişli radye</li>
+          <li><b>Kazıklı temel, askılı kenar temeli ve perde altı temeli</b></li>
+          <li><b>Kontroller</b> zemin gerilmesi, zımbalama, kesme, eğilme, kayma ve devrilme; deprem varsa TBDY Bölüm 16 koşulları</li>
+          <li><b>Temel ve zemin esnekliği</b> istenirse kolon altı ankastre yerine zeminle birlikte çözülür</li>
+          <li><b>Kalıp ve donatı planı (DXF)</b> detaylar ve donatı metrajıyla</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="img/temel_model.jpg" alt="Tekil temeller, bağ kirişleri ve temel perdesi olan hangar" data-cap="Temeller modelde ayrı ayrı seçilir ve düzenlenir">
+        <img class="shot" src="img/temel.jpg" alt="Temeller penceresi, kirişli radye sonucu" data-cap="Temeller penceresi: kirişli radye sonucu">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modelleme" class="alt">
   <div class="wrap">
     <div class="kicker">Modelleme</div>
     <h2>CAD gibi çizen, sihirbazla kuran modelleyici</h2>
@@ -311,15 +402,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Portal yapı sihirbazı</h3>
         <p>Açıklık, çerçeve aralıkları, saçak ve mahya yüksekliği, konum ve zemin bilgisini girin. Sihirbaz şunları kurar:</p>
         <ul>
-          <li>Akslar, guseli çerçeveler, rüzgar kolonları</li>
+          <li>Akslar, guseli ya da PEB çerçeveler, rüzgar kolonları</li>
           <li>Çatı aşıkları, cephe kuşakları, çaprazlar ve strutlar (isteğe bağlı)</li>
-          <li>Kar, rüzgar ve deprem yükleri, kombinasyonlar, eleman grupları</li>
+          <li>Köprülü kren: yalnız taşıma kapasitesini girin, kren yolu, konsollar ve teker yükleri kurulur</li>
+          <li>Kar, rüzgar ve deprem yükleri, kombinasyonlar, eleman grupları; deprem verisi il / ilçe ya da adresten</li>
           <li>Tahmini kesitlerle başlar, otomatik kesit seçimi tek tıkla</li>
         </ul>
       </div>
       <div class="pair">
         <img class="shot" src="img/portal.jpg" alt="Portal yapı sihirbazı geometri sayfası" data-cap="Portal yapı sihirbazı">
         <img class="shot" src="img/portal_model.jpg" alt="Sihirbazın kurduğu portal model" data-cap="Sihirbazın kurduğu model">
+        <img class="shot" src="img/portal_kren.jpg" alt="Portal sihirbazında kren sayfası" data-cap="Sihirbazda kren: kapasiteden teker yükü ve kren yolu">
+        <img class="shot" src="img/peb_model.jpg" alt="PEB portal çerçeve modeli" data-cap="PEB çerçevenin gerçek kesitli görünümü">
       </div>
     </div>
 
@@ -328,14 +422,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Hızlı ve akıllı çizim</h3>
         <ul>
           <li>Grid, düğüm, orta nokta, kesişim, aks ve dik <b>snap</b>; UCS, iki nokta taşı / kopyala</li>
-          <li><b>Kırp, sınıra uzat, uzat, birleştir, aynala, böl / nokta koy</b>, tutamaçla uç taşıma</li>
-          <li><b>Makrolar</b>: aşık üret, çapraz yerleştir (X, tek, K, V, Λ), tek tıkla kolon</li>
+          <li><b>Kırp, sınıra uzat, uzat, birleştir, aynala, böl / nokta koy</b>, tutamaçla uç taşıma, planda kenarı kenara hizalama</li>
+          <li><b>Komut satırı</b> aracın adımı, koordinat girişi, düzlem ve kot görünümün altında</li>
+          <li><b>Kafes makas</b>: seçili çubuk ya da iki mertek önizlemeyle makasa dönüşür; Pratt, Howe, Warren, X ve Fink</li>
+          <li><b>Makrolar</b>: aşık üret, çapraz yerleştir (X, tek, K, V, Λ), otomatik strut, tek tıkla kolon</li>
           <li><b>Eleman tipleri</b> burkulma ve yanal burulma ayarları, standart tipler (kolon, makas, aşık, strut, çapraz)</li>
           <li><b>Gruplar, filtreyle seçim, görünüm filtresi</b>, özellik eşleme, model tamiri</li>
           <li>Kalıcı ölçü çizgileri, uç serbestliği sembolleri, renklendirme (tip, kesit, malzeme, grup)</li>
+          <li><b>Otomatik kayıt</b> kaydedilmemiş model yedeklenir, program çökerse açılışta kurtarma sorulur</li>
         </ul>
       </div>
       <div class="pair">
+        <img class="shot" src="img/makas.jpg" alt="Kafes makas penceresi ve modeldeki önizleme" data-cap="Mertekten kafes makasa: canlı önizleme">
         <img class="shot" src="img/capraz.jpg" alt="Çapraz makrosuyla yerleştirilen cephe ve çatı çaprazları" data-cap="Çapraz yerleştir makrosu">
         <img class="shot" src="img/gruplar.jpg" alt="Eleman grupları penceresi" data-cap="Eleman grupları">
         <img class="shot" src="img/olcu.jpg" alt="3B ölçü çizgileri" data-cap="Kalıcı ölçü çizgileri">
@@ -345,7 +443,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="rapor" class="alt">
+<section id="rapor">
   <div class="wrap">
     <div class="kicker">Rapor ve metraj</div>
     <h2>Teslime hazır hesap raporu</h2>
@@ -355,7 +453,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <ul>
           <li><b>Genel rapor (Word)</b> çelik hesap raporu şablonunda, model görüntüleri ve deplasman haritalarıyla</li>
           <li><b>Eleman ayrıntılı raporu</b> kesit tesirleri, burkulma boyları, tutulma şeması ve her madde için hesap</li>
-          <li><b>Metraj</b> kesit bazında adet, boy ve ağırlık, guse ek ağırlığı dahil; CSV dışa aktarma</li>
+          <li><b>Metraj</b> kesit bazında adet, boy ve ağırlık, guse ve değişken kesitli elemanlar dahil; CSV dışa aktarma</li>
+          <li><b>DXF paftalar</b> betonarme ve temel kalıp, donatı ve detay çizimleri</li>
           <li>Tablolar: deplasmanlar, reaksiyonlar, uç kuvvetleri, istasyon sonuçları (CSV, VTK)</li>
         </ul>
         <div style="margin-top:22px"><img class="shot" src="img/metraj.jpg" alt="Metraj penceresi" data-cap="Metraj ve çelik tonajı"></div>
@@ -368,17 +467,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="aktarim">
+<section id="aktarim" class="alt">
   <div class="wrap">
     <div class="kicker">Aktarım</div>
-    <h2>Tekla ve Robot ile birlikte çalışır</h2>
+    <h2>Tekla, Robot, STA4CAD ve Model Maker ile birlikte çalışır</h2>
     <p class="sub">Detaylandırma modelini içeri alın, analiz modelini dışarı gönderin.</p>
     <div class="feature">
       <div class="txt">
         <ul>
-          <li><b>İçe aktar</b>: Tekla Structures IFC ve SDNF dosyaları, profil adları kütüphaneye çevrilir</li>
+          <li><b>Tekla'dan al</b>: IFC ve SDNF dosyaları, profil adları kütüphaneye çevrilir</li>
+          <li><b>STA4CAD'den al</b>: .st4 dosyasındaki katlar, akslar, kolon, kiriş, perde ve döşemeler yükleriyle birlikte</li>
+          <li><b>Model Maker ile eşitle</b>: elemanlar ve birleşimler iki programda karşılıklı güncellenir</li>
           <li><b>Tekla'ya gönder</b>: açık Tekla modeline Open API ile çubuklar</li>
-          <li><b>Robot'a aktar</b>: açık Autodesk Robot oturumuna çubuklar, mesnetler, alanlar ve yükler</li>
+          <li><b>Robot ile iki yönlü</b>: açık Autodesk Robot oturumuna çubuk, mesnet, alan ve yük gönderilir; açık model ya da .str dosyası içeri alınır</li>
           <li><b>Açık metin formatı</b> (<code>.ms</code>): her şey okunabilir, sürüm kontrolüne uygun, komut satırından da çözülür</li>
         </ul>
         <pre class="ms" style="margin-top:22px"><span class="c"># portal.ms (kısaltılmış)</span>
@@ -396,31 +497,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="kicker">İş akışı</div>
     <h2>Beş adımda proje</h2>
     <div class="steps">
-      <div class="step"><h3>Modelle</h3><p>Sihirbazla kurun, çizin ya da Tekla'dan alın.</p></div>
+      <div class="step"><h3>Modelle</h3><p>Sihirbazla kurun, çizin ya da başka programdan alın.</p></div>
       <div class="step"><h3>Yükle</h3><p>Kar, rüzgar, deprem, kren üreteçleri ve otomatik kombinasyonlar.</p></div>
-      <div class="step"><h3>Çöz</h3><p>DAM, P-Delta ve modal analiz, saniyeler içinde.</p></div>
-      <div class="step"><h3>Boyutlandır</h3><p>Çelik kontrolü, otomatik kesit seçimi ve birleşimler.</p></div>
-      <div class="step"><h3>Raporla</h3><p>Word hesap raporu, eleman raporları ve metraj.</p></div>
+      <div class="step"><h3>Çöz</h3><p>DAM, P-Delta ve modal analiz tek tuşla.</p></div>
+      <div class="step"><h3>Boyutlandır</h3><p>Kesit seçimi, donatı, birleşimler ve temeller.</p></div>
+      <div class="step"><h3>Raporla</h3><p>Word hesap raporu, DXF paftalar ve metraj.</p></div>
     </div>
   </div>
 </section>
 
-<section id="ozellikler">
+<section id="ozellikler" class="alt">
   <div class="wrap">
     <div class="kicker">Tüm özellikler</div>
     <h2>Özellik listesi</h2>
     <p class="sub">Programın şu anki beta sürümündeki özellikler.</p>
     <div class="all">
       <div class="grp"><h3>Çözücü</h3><ul>
-        <li>3B çerçeve ve kafes elemanları, uç serbestlikleri, mafsallar</li>
+        <li>3B çerçeve, kafes, halat ve kabuk elemanlar</li>
+        <li>Uç serbestlikleri, mafsallar, eksen kaçıklığı, rijit uçlar</li>
         <li>Mesnetler, yaylar, eğik mesnetler, mesnet çökmesi</li>
         <li>Doğrudan Analiz Yöntemi (DAM), P-Delta</li>
-        <li>Modal analiz, TBDY mod birleştirme</li>
+        <li>Modal analiz, TBDY mod birleştirme, düşey deprem</li>
+        <li>Betonarmede etkin kesit rijitlikleri</li>
         <li>Rijit diyafram (kot başına, kısmi)</li>
         <li>Yük taşımayan mekanizmaların otomatik tutulması</li>
         <li>Bölünmeden bağlanan sürekli çubuklar (split=0)</li>
@@ -431,14 +534,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Alan yükleri, tek / iki doğrultuda aktarım, aşıklara dik yön</li>
         <li>Kar (TS EN 1991-1-3, TS 498 ilçe tablosu)</li>
         <li>Rüzgar (TS EN 1991-1-4), panel bazında c<sub>pe</sub>, sürtünme</li>
+        <li>Açık sundurma rüzgarı (madde 7.3)</li>
         <li>TBDY 2018 eşdeğer deprem, AFAD S<sub>S</sub>/S<sub>1</sub> konumdan</li>
+        <li>Taşıyıcı sistem tavsiyesi (R, D)</li>
         <li>Kren ve hareketli katar yükleri (EN 1991-3)</li>
-        <li>Sıcaklık yükleri</li>
+        <li>Sıcaklık yükleri, toprak basıncı</li>
+        <li>Döşeme ve perdelere yüzey yükü</li>
         <li>Yük tipleri ve AUTOCOMBO kombinasyonları</li>
       </ul></div>
       <div class="grp"><h3>Çelik kontrolü</h3><ul>
         <li>ÇYTHYE 2018 / AISC 360 eleman kontrolü</li>
         <li>TBDY 2018 Bölüm 9 süneklik koşulları</li>
+        <li>PEB (değişken yükseklikli yapma I) elemanlar, AISC DG25</li>
+        <li>Çapraz ve strutlarda narinlik, tutma kuvveti ve rijitliği</li>
         <li>Kesit sınıfları, kaynaklı ve tek simetrili kesitler</li>
         <li>I, H, U, kutu, boru, L, T kesitler</li>
         <li>Soğuk şekillendirilmiş C / Z (AISI S100-16), bindirmeli Z aşık</li>
@@ -448,19 +556,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Burkulma / yanal burulma tutulmaları modelden</li>
       </ul></div>
       <div class="grp"><h3>Tasarım araçları</h3><ul>
-        <li>Otomatik kesit seçimi (AUTOSIZE), küçültme turu</li>
+        <li>Otomatik kesit seçimi (AUTOSIZE), PEB levhaları dahil</li>
+        <li>PEB çerçeve optimizasyonu, strut sayısı araması</li>
         <li>Grup bazında tasarım ve profil aileleri</li>
         <li>Önerilen kesitler listesi</li>
         <li>Guseli alın levhalı ve mahya birleşimleri, optimizasyon</li>
+        <li>Model Maker birleşimleri, tümünü optimize et</li>
+        <li>Birleşimlerin sonlu elemanla çözümü</li>
         <li>Avrupa profil kütüphanesi, Almetsan C / Z kataloğu</li>
+      </ul></div>
+      <div class="grp"><h3>Betonarme</h3><ul>
+        <li>Kolon, kiriş, perde ve döşeme tasarımı (TS 500, TBDY Bölüm 7)</li>
+        <li>Güçlü kolon, birleşim kesmesi, sarılma bölgeleri</li>
+        <li>L, T, U döşemeler, kirişlerle çevrili alana tek tıkla döşeme</li>
+        <li>Kalıp, donatı ve açılım paftaları (DXF)</li>
+      </ul></div>
+      <div class="grp"><h3>Temeller</h3><ul>
+        <li>Tekil (düz, şevli, basamaklı), birleşik, sürekli</li>
+        <li>Radye ve kirişli radye</li>
+        <li>Kazıklı, askılı kenar ve perde altı temel</li>
+        <li>Kaide, bağ kirişi, temeller arası perde</li>
+        <li>Temel ve zemin esnekliği</li>
+        <li>Kalıp ve donatı planı, metraj (DXF)</li>
       </ul></div>
       <div class="grp"><h3>Modelleyici</h3><ul>
         <li>3B, plan ve aks görünüşleri, gerçek kesitli görünüm</li>
         <li>Snap, UCS, akslar, derinlik kutusu</li>
         <li>Kırp <kbd>T</kbd>, sınıra uzat <kbd>E</kbd>, birleştir <kbd>J</kbd>, aynala <kbd>Shift+M</kbd></li>
         <li>Böl / nokta koy, uzat, iki nokta taşı / kopyala</li>
-        <li>Portal sihirbazı <kbd>Ctrl+Shift+N</kbd></li>
-        <li>Aşık, çapraz ve kolon makroları</li>
+        <li>Portal sihirbazı <kbd>Ctrl+Shift+N</kbd>, PEB ve kren sayfaları</li>
+        <li>Kafes makas <kbd>Ctrl+Shift+W</kbd></li>
+        <li>Aşık, çapraz, strut ve kolon makroları</li>
+        <li>Komut satırı ve koordinat girişi, kenara hizalama</li>
+        <li>Otomatik kayıt ve kurtarma</li>
         <li>Eleman tipleri, gruplar, özellik eşle</li>
         <li>Filtreyle seçim, görünüm filtresi, gizle / göster</li>
         <li>Model tamiri, silinen elemanlara referans temizliği</li>
@@ -479,8 +607,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Word genel hesap raporu, görüntülü</li>
         <li>Eleman ayrıntılı raporu, tutulma şeması</li>
         <li>Metraj ve çelik tonajı, CSV</li>
-        <li>Tekla IFC / SDNF içe aktarma</li>
-        <li>Tekla'ya ve Robot'a dışa aktarma</li>
+        <li>Tekla IFC / SDNF ve STA4CAD (.st4) içe aktarma</li>
+        <li>Tekla'ya gönderme, Robot ile iki yönlü aktarım</li>
+        <li>Model Maker ile iki yönlü eşitleme</li>
         <li>CSV ve VTK (ParaView) çıktıları</li>
       </ul></div>
       <div class="grp"><h3>Program</h3><ul>
@@ -493,7 +622,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="indir" class="alt download">
+<section id="indir" class="download">
   <div class="wrap">
     <div class="box">
       <div class="kicker">Beta</div>

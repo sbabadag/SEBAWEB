@@ -198,18 +198,18 @@
   "modelsolver": {
     "eyebrow": "SEBA Software · Beta",
     "title": "ModelSolver — 3D Structural Modeler and Solver",
-    "description": "Beta release of our desktop program that models steel frame and truss structures, solves them statically and performs steel checks and section sizing.",
+    "description": "Beta release of our desktop program that models steel and concrete structures, runs static and seismic analysis, checks members to the code and picks their sections.",
     "name": "ModelSolver",
-    "version": "Beta 0.10",
-    "lead": "Draw a 3D frame / truss structure with grid lines and snapping, assign supports and loads, generate snow and wind loads, build combinations and solve with one click. Internal force diagrams, deformed shape, reactions and steel utilization ratios are shown in the same 3D view.",
-    "f1": "GPU 3D view: dark / light theme, true-section 3D profile view, structural grid lines",
-    "f2": "Fast member and area (slab) drawing with grid, node, midpoint, intersection, grid-line and perpendicular snaps",
-    "f3": "Supports, nodal / member loads, self weight; automatic load transfer from areas to members",
-    "f4": "Snow and wind load generators, TBDY 2018 equivalent seismic load and load combinations",
-    "f5": "Linear elastic static analysis with the direct stiffness method; N / V / M diagrams, deformed shape and reactions",
-    "f6": "Steel checks: member types and intermediate restraints for flexural and lateral-torsional buckling",
-    "f7": "Automatic section sizing: finds the lightest section in a profile family that passes the checks; includes construction stage and deflection for composite beams",
-    "f8": "Material takeoff table and CSV export; models are read and written as plain text files",
+    "version": "Beta 0.11",
+    "lead": "Build the structure in one go with the portal wizard, or draw it with grid lines and snapping. The program generates snow, wind and seismic loads, builds the combinations, solves, and checks every member to TBDY 2018, ÇYTHYE 2018 (AISC 360) and TS 500. Results are shown in the 3D view and the calculation steps in a Word report.",
+    "f1": "Portal frame wizard: haunched or PEB frames, purlins, girts, bracing, crane, loads and combinations",
+    "f2": "Analysis: P-Delta, Direct Analysis Method, modal analysis; frame, truss, cable and shell elements",
+    "f3": "Load generators: TS EN 1991 snow and wind, TBDY 2018 seismic (AFAD data by location), overhead crane",
+    "f4": "Steel checks: TBDY 2018 Chapter 9, ÇYTHYE 2018 / AISC 360, cold-formed C / Z sections",
+    "f5": "Automatic section sizing: the lightest sections that pass the checks; plate-by-plate optimization of PEB frames",
+    "f6": "Connections: haunched end-plate and apex connections; Model Maker connections and finite element analysis",
+    "f7": "Concrete and foundations: reinforcement for columns, beams, walls, slabs and foundations, DXF formwork and rebar sheets",
+    "f8": "Word calculation report, takeoff; model exchange with Tekla, Robot, STA4CAD and Model Maker",
     "howTitle": "Installation (3 steps)",
     "how1": "Download and run the installer. If Windows says it \"protected your PC\", choose \"More info → Run anyway\" (the beta is not digitally signed yet)",
     "how2": "The installer sets up the program and sample models without admin rights and adds a Start menu (and optional desktop) shortcut",
@@ -222,36 +222,32 @@
     "verified": "Solver, internal force and steel check calculations are covered by automated verification tests.",
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
-      "title": "What's new in Beta 0.10",
-      "date": "December 21, 2026",
+      "title": "What's in Beta 0.11",
+      "date": "December 27, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
           "title": "New",
           "items": [
             {
-              "b": "Truss tool",
-              "t": "turns a selected bar or two rafters into a truss with a live preview; Pratt, Howe, Warren, X and Fink"
+              "b": "PEB frames",
+              "t": "tapered welded columns and rafters, with plate optimization within your limits"
             },
             {
-              "b": "New foundation types",
-              "t": "sloped, stepped, piled, strap and wall footings, ribbed raft; foundation tool (G)"
+              "b": "Model Maker connections",
+              "t": "design with analysis forces and optimize all (Model Maker must be installed)"
             },
             {
-              "b": "STA4CAD import",
-              "t": "reinforced concrete models from .st4 files with their loads"
+              "b": "Finite element solution",
+              "t": "stress and plastic strain of connections shown in 3D"
             },
             {
-              "b": "Structural system advice",
-              "t": "suitable system with R and D values after every analysis"
+              "b": "Crane page",
+              "t": "enter only the capacity; runway, brackets and wheel loads are set up"
             },
             {
-              "b": "Open canopy wind",
-              "t": "TS EN 1991-1-4 section 7.3 for car parks and canopies"
-            },
-            {
-              "b": "Autosave",
-              "t": "unsaved models are backed up and can be recovered after a crash"
+              "b": "Seismic data",
+              "t": "by district, address or coordinates"
             }
           ]
         },
@@ -259,16 +255,16 @@
           "title": "Improvements",
           "items": [
             {
-              "b": "Foundation and brace checks",
-              "t": "are stricter; please re-solve and check older models"
+              "b": "Purlins and girts",
+              "t": "no longer take axial force, struts carry the bracing force; solve and check older models again"
             },
             {
-              "b": "Drawing",
-              "t": "command line with coordinate entry, Alt + click edge alignment, L / T / U slabs"
+              "b": "Z purlins",
+              "t": "are lapped and tied automatically by the wizard"
             },
             {
-              "b": "Speed",
-              "t": "faster automatic sizing for models with trusses and lapped purlins"
+              "b": "Fixes",
+              "t": "deflection with released ends, haunch design for unequal flanges"
             }
           ]
         }
