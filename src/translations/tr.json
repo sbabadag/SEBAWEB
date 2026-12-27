@@ -198,60 +198,56 @@
   "modelsolver": {
     "eyebrow": "SEBA Yazılım · Beta",
     "title": "ModelSolver — 3B Yapı Modelleyici ve Çözücü",
-    "description": "Çelik çerçeve ve kafes yapıları modelleyip statik olarak çözen, çelik kontrolünü ve kesit seçimini yapan masaüstü programımızın beta sürümü.",
+    "description": "Çelik ve betonarme yapıları modelleyen, statik ve deprem analizini yapan, elemanları yönetmeliğe göre kontrol edip kesitlerini seçen masaüstü programımızın beta sürümü.",
     "name": "ModelSolver",
-    "version": "Beta 0.10",
-    "lead": "3B çubuk yapıyı (çerçeve + kafes) aks ve snap yardımıyla çizin, mesnet ve yükleri atayın, kar ve rüzgar yüklerini üretin, kombinasyonları kurun ve tek tuşla çözün. Kesit tesiri diyagramları, deforme şekil, reaksiyonlar ve çelik kontrol oranları aynı 3B görünümde gösterilir.",
-    "f1": "GPU ile 3B görünüm: koyu / açık tema, gerçek kesitli 3B profil görünümü, yapı aksları",
-    "f2": "Grid, düğüm, orta nokta, kesişim, aks ve dik snap'i ile hızlı çubuk ve alan (döşeme) çizimi",
-    "f3": "Mesnetler, düğüm / eleman yükleri, öz ağırlık; alanlardan çubuklara otomatik yük aktarımı",
-    "f4": "Kar ve rüzgar yükü üreteçleri, TBDY 2018 eşdeğer deprem yükü ve yük kombinasyonları",
-    "f5": "Direkt rijitlik yöntemiyle doğrusal elastik statik analiz; N / V / M diyagramları, deforme şekil ve reaksiyonlar",
-    "f6": "Çelik kontrolü: burkulma ve yanal burulmalı burkulma için eleman tipi ve ara tutulma tanımları",
-    "f7": "Otomatik kesit seçimi: seçili çubuklar için profil ailesinde kontrolü sağlayan en hafif kesiti bulur; kompozit kirişlerde inşaat aşaması ve sehim de dahil",
-    "f8": "Metraj (takeoff) tablosu ve CSV çıktısı; model düz metin dosyası olarak okunur ve yazılır",
+    "version": "Beta 0.11",
+    "lead": "Yapıyı portal sihirbazıyla tek seferde kurun ya da aks ve snap yardımıyla çizin. Program kar, rüzgar ve deprem yüklerini üretir, kombinasyonları kurar, çözer ve her elemanı TBDY 2018, ÇYTHYE 2018 ve TS 500'e göre kontrol eder. Sonuçlar 3B görünümde, hesap adımları Word raporundadır.",
+    "f1": "Portal yapı sihirbazı: guseli ya da PEB çerçeve, aşık, kuşak, çapraz, kren, yükler ve kombinasyonlar",
+    "f2": "Analiz: P-Delta, Doğrudan Analiz Yöntemi, modal analiz; çubuk, kafes, halat ve kabuk elemanlar",
+    "f3": "Yük üreteçleri: TS EN 1991 kar ve rüzgar, TBDY 2018 deprem (AFAD verisi konumdan), köprülü kren",
+    "f4": "Çelik kontrolü: TBDY 2018 Bölüm 9, ÇYTHYE 2018 / AISC 360, soğuk şekillendirilmiş C / Z profiller",
+    "f5": "Otomatik kesit seçimi: kontrolleri sağlayan en hafif kesitler; PEB çerçevelerde levha levha optimizasyon",
+    "f6": "Birleşimler: guseli alın levhalı ve mahya birleşimleri; Model Maker birleşimleri ve sonlu elemanla çözüm",
+    "f7": "Betonarme ve temel: kolon, kiriş, perde, döşeme ve temel donatısı, DXF kalıp ve donatı paftaları",
+    "f8": "Word hesap raporu, metraj; Tekla, Robot, STA4CAD ve Model Maker ile model alışverişi",
     "howTitle": "Kurulum (3 adım)",
     "how1": "Kurulum dosyasını indirip çalıştırın. Windows \"bilgisayarınızı korudu\" derse \"Ek bilgi → Yine de çalıştır\"ı seçin (beta sürüm henüz dijital imzalı değil)",
     "how2": "Kurulum, programı ve örnek modelleri yönetici izni istemeden kurar; Başlat menüsüne ve isterseniz masaüstüne kısayol ekler",
     "how3": "ModelSolver'ı açıp Örnek modeller klasöründen bir modelle başlayın ya da yeni bir model çizin",
     "downloadLabel": "Beta · 30 gün ücretsiz deneme",
-    "sizeValue": "70 MB",
+    "sizeValue": "48 MB",
     "reqValue": "Windows 10 / 11 (64-bit), OpenGL destekli ekran kartı. Ek kurulum gerekmez.",
     "download": "İndir",
     "manual": "Deneme süresi ilk açılıştan itibaren 30 gündür. Süreyi uzatmak ya da satın almak için info@selahattinbabadag.com · +90 532 407 8125.",
     "verified": "Çözücü, kesit tesiri ve çelik kontrol hesapları otomatik doğrulama testleriyle denetlenmektedir.",
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
-      "title": "Beta 0.10'da neler var",
-      "date": "21 Aralık 2026",
+      "title": "Beta 0.11'de neler var",
+      "date": "27 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
           "title": "Yenilikler",
           "items": [
             {
-              "b": "Kafes makas",
-              "t": "seçili çubuk ya da iki mertek önizlemeyle kafes makasa dönüşür; Pratt, Howe, Warren, X ve Fink"
+              "b": "PEB çerçeve",
+              "t": "değişken yükseklikli kaynaklı kolon ve kirişler; verdiğiniz sınırlar içinde levha optimizasyonu"
             },
             {
-              "b": "Yeni temel türleri",
-              "t": "şevli, basamaklı, kazıklı, askılı ve perde altı temel, kirişli radye; temel aracı (G)"
+              "b": "Model Maker birleşimleri",
+              "t": "analiz kuvvetleriyle hesap ve tümünü optimize et (Model Maker kurulu olmalı)"
             },
             {
-              "b": "STA4CAD'den aktarma",
-              "t": "betonarme model .st4 dosyasından yükleriyle alınır"
+              "b": "Sonlu elemanla çözüm",
+              "t": "birleşimlerde gerilme ve plastik şekil değiştirme 3B gösterilir"
             },
             {
-              "b": "Taşıyıcı sistem tavsiyesi",
-              "t": "her analizde yapıya uyan sistem, R ve D değerleri"
+              "b": "Kren sayfası",
+              "t": "yalnız kapasiteyi girin; kren yolu, konsollar ve teker yükleri kurulur"
             },
             {
-              "b": "Açık sundurma rüzgarı",
-              "t": "otopark ve sundurmalar için TS EN 1991-1-4 madde 7.3"
-            },
-            {
-              "b": "Otomatik kayıt",
-              "t": "kaydedilmemiş model yedeklenir, çökme sonrası kurtarılır"
+              "b": "Deprem verisi",
+              "t": "il / ilçe, adres ya da koordinattan"
             }
           ]
         },
@@ -259,16 +255,16 @@
           "title": "İyileştirmeler",
           "items": [
             {
-              "b": "Temel ve çapraz kontrolleri",
-              "t": "sıkılaştı; eski modelleri yeniden çözüp kontrol edin"
+              "b": "Aşık ve kuşaklar",
+              "t": "artık eksenel kuvvet almaz, çapraz kuvveti strutlara geçer; eski modelleri yeniden çözüp kontrol edin"
             },
             {
-              "b": "Çizim",
-              "t": "altta komut satırı ve koordinat girişi, Alt + tık ile kenara hizalama, L / T / U döşemeler"
+              "b": "Z aşıklar",
+              "t": "sihirbazda kendiliğinden bindirmeli ve gergili kurulur"
             },
             {
-              "b": "Hız",
-              "t": "kafes makaslı ve bindirmeli aşıklı modellerde otomatik kesit seçimi hızlandı"
+              "b": "Düzeltmeler",
+              "t": "mafsallı uçlarda sehim, eşit olmayan başlıklı kesitlerde guse hesabı"
             }
           ]
         }

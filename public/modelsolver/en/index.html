@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model Solver | 3D analysis and design of steel structures</title>
-<meta name="description" content="Model Solver: analysis of 3D frame structures, steel checks to TBDY 2018 and ÇYTHYE 2018 (AISC 360), automatic section sizing, connection design and Word reports. Portal frame wizard, Tekla / IFC / Robot exchange.">
-<meta property="og:title" content="Model Solver: 3D analysis and design of steel structures">
-<meta property="og:description" content="Model, solve, check, report. TBDY 2018, ÇYTHYE 2018, TS EN 1991, AISI S100. 30-day free beta.">
+<title>Model Solver | 3D analysis and design of steel and concrete structures</title>
+<meta name="description" content="Model Solver: 3D analysis and design of steel and concrete structures. Checks to TBDY 2018, ÇYTHYE 2018 (AISC 360) and TS 500, automatic section sizing, PEB frame optimization, connections, foundations, DXF sheets and Word reports.">
+<meta property="og:title" content="Model Solver: 3D analysis and design of steel and concrete structures">
+<meta property="og:description" content="Model, solve, check, report. TBDY 2018, ÇYTHYE 2018, TS 500, TS EN 1991, AISI S100. 30-day free beta.">
 <meta property="og:image" content="../img/hero.jpg">
 <link rel="alternate" hreflang="tr" href="../">
 <link rel="alternate" hreflang="en" href="./">
@@ -35,7 +35,7 @@ header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
 .brand:hover{text-decoration:none}
 .logo{width:30px;height:30px}
 nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
-nav.links a{color:var(--muted)}
+nav.links a{color:var(--muted);white-space:nowrap}
 nav.links a:hover{color:var(--text);text-decoration:none}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
@@ -120,6 +120,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
 
+.pair .shot.cz{object-fit:contain;object-position:center;background:#fff;padding:6px}
+@media (max-width:1140px){nav.links{gap:14px;font-size:14px}header.nav .wrap{gap:18px}}
 @media (max-width:980px){
   .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
   .feature.rev .txt{order:0}
@@ -148,6 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <nav class="links">
       <a href="#analiz">Analysis</a>
       <a href="#celik">Steel design</a>
+      <a href="#betonarme">Concrete and foundations</a>
       <a href="#modelleme">Modeling</a>
       <a href="#rapor">Reports</a>
       <a href="#aktarim">Exchange</a>
@@ -163,8 +166,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="grid">
       <div>
         <span class="badge">BETA · 30 days free</span>
-        <h1><em>Model, analyze, check</em> and report steel structures.</h1>
-        <p class="lead">Model Solver is a desktop program for static and seismic analysis of 3D frame structures. It checks steel members to the Turkish codes TBDY 2018 and ÇYTHYE 2018 (AISC 360 based), picks the lightest section by itself, designs connections and writes the Word calculation report. Built for industrial buildings, hangars and portal frames.</p>
+        <h1><em>Model, analyze, check</em> and report your structure.</h1>
+        <p class="lead">Model Solver is a desktop program for 3D static and seismic analysis of structures. It checks steel members to the Turkish codes TBDY 2018 and ÇYTHYE 2018 (AISC 360 based), picks the lightest section by itself and optimizes tapered PEB frames plate by plate. It designs concrete members and foundations with their reinforcement, draws the sheets and writes the Word calculation report.</p>
         <div class="cta">
           <a class="btn primary" href="#indir" data-download>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
@@ -177,7 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <img class="shot" src="../img/hero.jpg" alt="Model Solver modeler: hangar model, load combinations and steel ratios" data-cap="Hangar model, combinations and steel ratios">
     </div>
     <div class="codes">
-      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>AISC 358 · TBDY Annex 9B</span><span>TS EN 1991-1-3 Snow</span><span>TS EN 1991-1-4 Wind</span><span>EN 1991-3 Cranes</span><span>AISI S100-16</span><span>TS 498</span>
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500 Concrete</span><span>AISC 358 · TBDY Annex 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 Snow</span><span>TS EN 1991-1-4 Wind</span><span>EN 1991-3 Cranes</span><span>AISI S100-16</span><span>TS 498</span>
     </div>
   </div>
 </div>
@@ -185,15 +188,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="alt">
   <div class="wrap">
     <div class="kicker">Why Model Solver</div>
-    <h2>Finish an industrial building in one program, start to end</h2>
-    <p class="sub">Set up the geometry with a wizard, generate snow, wind, seismic and crane loads, and let the combinations build themselves. The program analyzes, checks every member to the code, reduces the sections and writes the calculation report.</p>
+    <h2>From the foundations to the report in one program</h2>
+    <p class="sub">Set up the geometry with a wizard, generate snow, wind, seismic and crane loads, and let the combinations build themselves. The program analyzes, checks every member to the code, reduces the sections, sizes the foundations and writes the calculation report.</p>
     <div class="cards">
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>A model in minutes</h3><p>The portal frame wizard sets up grids, haunched frames, purlins, girts, bracing, loads and combinations in one go.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>A model in minutes</h3><p>The portal frame wizard sets up grids, haunched or PEB frames, purlins, girts, bracing, a crane, loads and combinations in one go.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Code-compliant analysis</h3><p>Direct Analysis Method (DAM), P-Delta, TBDY equivalent lateral force and modal combination, rigid diaphragms.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM10 8v12M14 8v12M5 20h14"/></svg></span>The lightest section</h3><p>Automatic section sizing, design by group, deflection and drift limits, a list of suggested sections.</p></div>
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Connection design</h3><p>Haunched end-plate beam-to-column and apex connections, optimization and four-way drawings.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Connection design</h3><p>Haunched end-plate beam-to-column and apex connections, optimization, four-way drawings and finite element analysis.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21L3 9l9-5 9 5-1 12M4 21h2l1-9 5-3 5 3 1 9h2"/></svg></span>PEB frames</h3><p>Tapered columns and rafters welded from plates. The program searches for a light frame that passes every check within your limits.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 20V8h10v12M4 8h16M10 11v6M14 11v6"/></svg></span>Concrete and foundations</h3><p>Reinforcement for columns, beams, walls and slabs, foundations from pads to piles, formwork and rebar sheets (DXF).</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg></span>Ready-made report</h3><p>Illustrated Word general report, detailed per-member reports, quantity takeoff and steel tonnage.</p></div>
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span>Works with other programs</h3><p>Model exchange with Tekla Structures (IFC, SDNF, Open API) and Autodesk Robot.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span>Works with other programs</h3><p>Model exchange with Tekla Structures, Autodesk Robot, STA4CAD and Model Maker.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>Open and traceable</h3><p>The model is a readable text file. Every ratio names its governing clause, and the report writes out the calculation steps.</p></div>
     </div>
   </div>
 </section>
@@ -202,17 +208,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="kicker">Analysis</div>
     <h2>Static, second-order and seismic analysis</h2>
-    <p class="sub">A 3D frame and truss solver based on the direct stiffness method. Loads, combinations and analysis settings are kept in a plain, readable text file.</p>
+    <p class="sub">A 3D solver with frame, truss, cable and shell elements. Loads, combinations and analysis settings are kept in a plain, readable text file.</p>
 
     <div class="feature">
       <div class="txt">
         <h3>Loads are generated for you</h3>
         <p>Give the location and the building dimensions, and the program works out the load cases.</p>
         <ul>
-          <li><b>Snow and wind</b> to TS EN 1991-1-3 / 1-4 and TS 498, snow zone by district, c<sub>pe</sub> per panel, internal pressure cases a-d, roof friction</li>
-          <li><b>Seismic</b> TBDY 2018 equivalent lateral force and modal combination; S<sub>S</sub> and S<sub>1</sub> from AFAD hazard data by coordinates or address</li>
+          <li><b>Snow and wind</b> to TS EN 1991-1-3 / 1-4 and TS 498, snow zone by district, c<sub>pe</sub> per panel, internal pressure cases a-d, roof friction; section 7.3 for open canopies and car parks</li>
+          <li><b>Seismic</b> TBDY 2018 equivalent lateral force, modal combination and vertical earthquake; S<sub>S</sub> and S<sub>1</sub> from AFAD hazard data by district, coordinates or address</li>
+          <li><b>Structural system advice</b> after the analysis the report names the system that fits the building's behavior, with its R and D values</li>
           <li><b>Cranes and moving loads</b> EN 1991-3 factors, catalog values from capacity, critical position search for every member</li>
-          <li><b>Temperature</b> uniform ΔT and gradient across the section, support settlement, trapezoidal and point loads</li>
+          <li><b>Temperature</b> uniform ΔT and gradient across the section, support settlement, trapezoidal and point loads, earth pressure</li>
           <li><b>AUTOCOMBO</b> code combinations from load types, envelope results</li>
         </ul>
       </div>
@@ -232,7 +239,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><b>P-Delta</b> second-order effects, iterative solution</li>
           <li><b>Modal analysis</b> eigenvalues, mass participation, TBDY scaling</li>
           <li><b>Rigid diaphragms</b> assigned to areas, center of mass and partial diaphragms</li>
-          <li><b>End releases, springs, inclined supports</b>; load-free mechanisms are restrained automatically</li>
+          <li><b>Shell elements</b> walls and slabs are meshed automatically; concrete uses the TBDY effective stiffnesses</li>
+          <li><b>Cables</b> tension-only members that sag under their own weight</li>
+          <li><b>End releases, springs, inclined supports, axis offsets and rigid end zones</b>; load-free mechanisms are restrained automatically</li>
           <li>Parallel computing: on large models combinations and checks run on all cores</li>
         </ul>
       </div>
@@ -255,8 +264,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Thorough steel checks</h3>
         <ul>
           <li><b>ÇYTHYE 2018 / AISC 360</b> axial, flexure, shear, combined forces, lateral-torsional buckling (automatic C<sub>b</sub>)</li>
-          <li><b>TBDY 2018 Chapter 9</b> ductility requirements, Table 9.3 b/t limits, strong column, panel zone, story drift</li>
-          <li><b>Section types</b> I, H, channel, box, pipe, angle, tee, built-up welded and singly symmetric I; section classes in the report</li>
+          <li><b>TBDY 2018 Chapter 9</b> ductility requirements, Table 9.3 b/t limits, strong column, panel zone, brace and strut requirements, story drift</li>
+          <li><b>Section types</b> I, H, channel, box, pipe, angle, tee, built-up welded, singly symmetric and tapered (PEB) I; section classes in the report</li>
           <li><b>Cold-formed C / Z purlins</b> AISI S100-16, lapped continuous Z purlins, automatic lap length, sag rods</li>
           <li><b>Composite beams</b> construction and composite stages, shear connectors, deflection</li>
           <li><b>Haunched members</b> checked station by station, haunch depth as a ratio of the profile</li>
@@ -271,6 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>The program picks the lightest section</h3>
         <ul>
           <li><b>Automatic section sizing (AUTOSIZE)</b> the lightest section in the profile family that passes the checks and deflection limits, with a reduction pass</li>
+          <li><b>PEB members included</b> web and flange plates of tapered members are optimized in the same run</li>
           <li><b>Design by group</b> one section per group, a profile family per group</li>
           <li><b>Suggested sections</b> adequate sections for the selected member from lightest to heaviest; click to assign</li>
           <li>European section library (IPE, HEA, HEB, UPN, box, pipe, angle) and the Almetsan C / Z catalog</li>
@@ -284,6 +294,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
     <div class="feature">
       <div class="txt">
+        <h3>PEB frames: tapered welded members</h3>
+        <p>Frames made from plates instead of rolled sections have their own design page.</p>
+        <ul>
+          <li><b>Optimize</b>: give the largest depth, flange width and plate thicknesses; the program searches within them for a light frame that passes every check</li>
+          <li><b>Checks</b> to AISC Design Guide 25 and ÇYTHYE 2018, together with the TBDY ductility limits, column drift and ridge deflection</li>
+          <li><b>Number of struts</b> is chosen to reduce the total weight of frames, struts and bracing</li>
+          <li><b>Whole building check</b>: the frame found is solved again inside the building with its purlins, struts and bracing</li>
+          <li><b>Readable profile names</b>: typing a name such as YI_300x8x12x700x15x25x200 creates the member and its plates</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/peb.jpg" alt="PEB frame page with the frame to scale and plate optimization" data-cap="PEB frame page: depths, plates and ratios">
+        <img class="shot" src="../img/peb_optimize.jpg" alt="PEB plate optimization in automatic section sizing" data-cap="Automatic sizing optimizes PEB plates as well">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
         <h3>Connection design</h3>
         <p>Connection forces are taken from the analysis results, and the connection is sized parametrically and checked.</p>
         <ul>
@@ -295,10 +323,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <img class="shot" src="../img/birlesim.jpg" alt="Connection window and four-way views" data-cap="Connection design, optimization and four-way views">
     </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Model Maker connections and finite element analysis</h3>
+        <p>If Model Maker is installed on the computer, its connections are designed in Model Solver with the analysis forces.</p>
+        <ul>
+          <li><b>Connection types</b>: haunched and flush end plates, apex, beam splice, base plate, brace gusset, lapped purlin and more</li>
+          <li><b>Optimize all</b>: one command reduces the plates, bolts and welds of every connection in the model</li>
+          <li><b>Prying force</b> is added to bolt tension in end-plate connections; base plates are designed together with their stiffeners</li>
+          <li><b>Solve with finite elements</b>: plates as elastic-plastic shells, bolts as springs, end plates in contact; stress and plastic strain are shown in 3D</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/birlesim_fem.jpg" alt="Finite element stress map of a haunched connection" data-cap="Finite element solution of a connection: von Mises stress">
+        <img class="shot" src="../img/component.jpg" alt="Stiffened base plate window with the optimization result" data-cap="Stiffened base plate: checks and optimization">
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="modelleme">
+<section id="betonarme">
+  <div class="wrap">
+    <div class="kicker">Concrete and foundations</div>
+    <h2>Reinforcement designed, sheets drawn</h2>
+    <p class="sub">Concrete members are designed to TS 500 and TBDY 2018 Chapter 7. Foundations are sized from the support reactions, and all of them come with DXF drawings.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Concrete members</h3>
+        <ul>
+          <li><b>Columns and beams</b> longitudinal bars, stirrups, confinement zones, capacity design shear, strong column and joint shear</li>
+          <li><b>Walls and slabs</b> are drawn in plan and meshed automatically; L, T and U shaped slabs, coupling beams</li>
+          <li><b>Effective stiffness</b> to TBDY Table 4.2, used only in seismic combinations</li>
+          <li><b>Drawings (DXF)</b> formwork and slab reinforcement plans, beam and wall elevations, column layout and column elevations</li>
+          <li>The concrete module is new; check its results and drawings independently before using them</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/ba_model.jpg" alt="Concrete model with columns, beams, slabs and a wall" data-cap="Concrete model: columns, beams, slabs and a wall">
+        <img class="shot cz" src="../img/ba_kalip.jpg" alt="Formwork and slab reinforcement plan" data-cap="Formwork and slab reinforcement plan (DXF)">
+        <img class="shot cz" src="../img/ba_kiris.jpg" alt="Beam reinforcement sheet" data-cap="Beam reinforcement elevation (DXF)">
+        <img class="shot cz" src="../img/ba_kolon.jpg" alt="Column reinforcement sheet" data-cap="Column reinforcement elevation (DXF)">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Foundations</h3>
+        <p>Pick a foundation type for the columns; dimensions and reinforcement are found for all combinations.</p>
+        <ul>
+          <li><b>Pad footings</b> flat, sloped and stepped; combined footings for close columns, pedestals and tie beams</li>
+          <li><b>Strip footings and rafts</b> as beams and plates on elastic soil; inverted T, flat strip and ribbed raft</li>
+          <li><b>Pile caps with piles, strap footings and wall footings</b></li>
+          <li><b>Checks</b> soil pressure, punching, shear, bending, sliding and overturning; TBDY Chapter 16 requirements when there is an earthquake load</li>
+          <li><b>Foundation and soil flexibility</b> optionally replaces the fixed column base in the analysis</li>
+          <li><b>Formwork and reinforcement plan (DXF)</b> with details and a bar schedule</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/temel_model.jpg" alt="Hangar with pad footings, tie beams and a foundation wall" data-cap="Each foundation is selected and edited in the model">
+        <img class="shot" src="../img/temel.jpg" alt="Foundations window with a ribbed raft result" data-cap="Foundations window: ribbed raft result">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modelleme" class="alt">
   <div class="wrap">
     <div class="kicker">Modeling</div>
     <h2>A modeler that draws like CAD and builds with wizards</h2>
@@ -309,15 +400,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Portal frame wizard</h3>
         <p>Enter the span, frame spacings, eave and ridge heights, location and soil data. The wizard builds:</p>
         <ul>
-          <li>Grids, haunched frames, gable wind columns</li>
+          <li>Grids, haunched or PEB frames, gable wind columns</li>
           <li>Roof purlins, wall girts, bracing and struts (optional)</li>
-          <li>Snow, wind and seismic loads, combinations, member groups</li>
+          <li>Overhead crane: enter only the capacity, and the runway, brackets and wheel loads are set up</li>
+          <li>Snow, wind and seismic loads, combinations, member groups; seismic data by district or address</li>
           <li>It starts with estimated sections; automatic sizing is one click away</li>
         </ul>
       </div>
       <div class="pair">
         <img class="shot" src="../img/portal.jpg" alt="Portal frame wizard geometry page" data-cap="Portal frame wizard">
         <img class="shot" src="../img/portal_model.jpg" alt="Portal model built by the wizard" data-cap="The model built by the wizard">
+        <img class="shot" src="../img/portal_kren.jpg" alt="Crane page of the portal wizard" data-cap="Crane in the wizard: wheel loads and runway from the capacity">
+        <img class="shot" src="../img/peb_model.jpg" alt="PEB portal frame model" data-cap="PEB frame shown with its real sections">
       </div>
     </div>
 
@@ -326,14 +420,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Fast, smart drawing</h3>
         <ul>
           <li>Grid, node, midpoint, intersection, grid-line and perpendicular <b>snaps</b>; UCS, two-point move / copy</li>
-          <li><b>Trim, extend to boundary, stretch, join, mirror, divide / place points</b>, grip editing of member ends</li>
-          <li><b>Macros</b>: generate purlins, place bracing (X, single, K, V, Λ), one-click column</li>
+          <li><b>Trim, extend to boundary, stretch, join, mirror, divide / place points</b>, grip editing of member ends, edge-to-edge alignment in plan</li>
+          <li><b>Command line</b> tool prompts, coordinate entry, work plane and level below the view</li>
+          <li><b>Trusses</b>: a selected bar or two rafters turn into a truss with a preview; Pratt, Howe, Warren, X and Fink</li>
+          <li><b>Macros</b>: generate purlins, place bracing (X, single, K, V, Λ), automatic struts, one-click column</li>
           <li><b>Member types</b> with buckling and lateral-torsional buckling settings, standard types (column, rafter, purlin, strut, brace)</li>
           <li><b>Groups, select by filter, view filter</b>, match properties, model repair</li>
           <li>Persistent dimension lines, end release symbols, coloring (type, section, material, group)</li>
+          <li><b>Autosave</b> backs up unsaved models and offers recovery after a crash</li>
         </ul>
       </div>
       <div class="pair">
+        <img class="shot" src="../img/makas.jpg" alt="Truss window and preview in the model" data-cap="From rafters to a truss: live preview">
         <img class="shot" src="../img/capraz.jpg" alt="Wall and roof bracing placed by the bracing macro" data-cap="Place bracing macro">
         <img class="shot" src="../img/gruplar.jpg" alt="Member groups window" data-cap="Member groups">
         <img class="shot" src="../img/olcu.jpg" alt="3D dimension lines" data-cap="Persistent dimension lines">
@@ -343,7 +441,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="rapor" class="alt">
+<section id="rapor">
   <div class="wrap">
     <div class="kicker">Reports and takeoff</div>
     <h2>A calculation report ready to submit</h2>
@@ -353,7 +451,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <ul>
           <li><b>General report (Word)</b> in the steel calculation report template, with model images and displacement maps</li>
           <li><b>Detailed member report</b> internal forces, buckling lengths, bracing diagram and the calculation for every clause</li>
-          <li><b>Quantity takeoff</b> count, length and weight per section, including haunch weight; CSV export</li>
+          <li><b>Quantity takeoff</b> count, length and weight per section, including haunches and tapered members; CSV export</li>
+          <li><b>DXF sheets</b> formwork, reinforcement and detail drawings for concrete and foundations</li>
           <li>Tables: displacements, reactions, end forces, station results (CSV, VTK)</li>
         </ul>
         <div style="margin-top:22px"><img class="shot" src="../img/metraj.jpg" alt="Quantity takeoff window" data-cap="Quantity takeoff and steel tonnage"></div>
@@ -366,17 +465,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="aktarim">
+<section id="aktarim" class="alt">
   <div class="wrap">
     <div class="kicker">Exchange</div>
-    <h2>Works together with Tekla and Robot</h2>
+    <h2>Works together with Tekla, Robot, STA4CAD and Model Maker</h2>
     <p class="sub">Bring in the detailing model, send out the analysis model.</p>
     <div class="feature">
       <div class="txt">
         <ul>
-          <li><b>Import</b>: Tekla Structures IFC and SDNF files, profile names mapped to the library</li>
+          <li><b>From Tekla</b>: IFC and SDNF files, profile names mapped to the library</li>
+          <li><b>From STA4CAD</b>: stories, grids, columns, beams, walls and slabs in a .st4 file, with their loads</li>
+          <li><b>Sync with Model Maker</b>: members and connections are updated both ways between the two programs</li>
           <li><b>Send to Tekla</b>: members into the open Tekla model through the Open API</li>
-          <li><b>Export to Robot</b>: members, supports, areas and loads into a running Autodesk Robot session</li>
+          <li><b>Robot, both ways</b>: send members, supports, areas and loads to a running Autodesk Robot session; import the open model or a .str file</li>
           <li><b>Open text format</b> (<code>.ms</code>): everything is readable, fits version control, and can also be solved from the command line</li>
         </ul>
         <pre class="ms" style="margin-top:22px"><span class="c"># portal.ms (shortened)</span>
@@ -394,31 +495,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="kicker">Workflow</div>
     <h2>A project in five steps</h2>
     <div class="steps">
-      <div class="step"><h3>Model</h3><p>Build it with the wizard, draw it, or bring it in from Tekla.</p></div>
+      <div class="step"><h3>Model</h3><p>Build it with the wizard, draw it, or import it.</p></div>
       <div class="step"><h3>Load</h3><p>Snow, wind, seismic and crane generators, automatic combinations.</p></div>
-      <div class="step"><h3>Solve</h3><p>DAM, P-Delta and modal analysis in seconds.</p></div>
-      <div class="step"><h3>Size</h3><p>Steel checks, automatic section sizing and connections.</p></div>
-      <div class="step"><h3>Report</h3><p>Word calculation report, member reports and takeoff.</p></div>
+      <div class="step"><h3>Solve</h3><p>DAM, P-Delta and modal analysis with one key.</p></div>
+      <div class="step"><h3>Size</h3><p>Sections, reinforcement, connections and foundations.</p></div>
+      <div class="step"><h3>Report</h3><p>Word calculation report, DXF sheets and takeoff.</p></div>
     </div>
   </div>
 </section>
 
-<section id="ozellikler">
+<section id="ozellikler" class="alt">
   <div class="wrap">
     <div class="kicker">All features</div>
     <h2>Feature list</h2>
     <p class="sub">Features in the current beta of the program.</p>
     <div class="all">
       <div class="grp"><h3>Solver</h3><ul>
-        <li>3D frame and truss elements, end releases, hinges</li>
+        <li>3D frame, truss, cable and shell elements</li>
+        <li>End releases, hinges, axis offsets, rigid end zones</li>
         <li>Supports, springs, inclined supports, support settlement</li>
         <li>Direct Analysis Method (DAM), P-Delta</li>
-        <li>Modal analysis, TBDY modal combination</li>
+        <li>Modal analysis, TBDY modal combination, vertical earthquake</li>
+        <li>Effective stiffness of concrete sections</li>
         <li>Rigid diaphragms (per level, partial)</li>
         <li>Automatic restraint of load-free mechanisms</li>
         <li>Continuous members connected without splitting (split=0)</li>
@@ -429,14 +532,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Area loads, one- or two-way distribution, direction perpendicular to purlins</li>
         <li>Snow (TS EN 1991-1-3, TS 498 district table)</li>
         <li>Wind (TS EN 1991-1-4), c<sub>pe</sub> per panel, friction</li>
+        <li>Open canopy wind (section 7.3)</li>
         <li>TBDY 2018 equivalent seismic load, AFAD S<sub>S</sub>/S<sub>1</sub> from location</li>
+        <li>Structural system advice (R, D)</li>
         <li>Crane and moving train loads (EN 1991-3)</li>
-        <li>Temperature loads</li>
+        <li>Temperature loads, earth pressure</li>
+        <li>Surface loads on slabs and walls</li>
         <li>Load types and AUTOCOMBO combinations</li>
       </ul></div>
       <div class="grp"><h3>Steel checks</h3><ul>
         <li>ÇYTHYE 2018 / AISC 360 member checks</li>
         <li>TBDY 2018 Chapter 9 ductility requirements</li>
+        <li>PEB (web-tapered built-up I) members, AISC DG25</li>
+        <li>Slenderness, bracing force and stiffness of braces and struts</li>
         <li>Section classes, welded and singly symmetric sections</li>
         <li>I, H, channel, box, pipe, angle and tee sections</li>
         <li>Cold-formed C / Z (AISI S100-16), lapped Z purlins</li>
@@ -446,19 +554,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Buckling / lateral-torsional bracing taken from the model</li>
       </ul></div>
       <div class="grp"><h3>Design tools</h3><ul>
-        <li>Automatic section sizing (AUTOSIZE), reduction pass</li>
+        <li>Automatic section sizing (AUTOSIZE), PEB plates included</li>
+        <li>PEB frame optimization with strut count search</li>
         <li>Design by group and profile families</li>
         <li>Suggested sections list</li>
         <li>Haunched end-plate and apex connections, optimization</li>
+        <li>Model Maker connections, optimize all</li>
+        <li>Finite element solution of connections</li>
         <li>European section library, Almetsan C / Z catalog</li>
+      </ul></div>
+      <div class="grp"><h3>Concrete</h3><ul>
+        <li>Column, beam, wall and slab design (TS 500, TBDY Chapter 7)</li>
+        <li>Strong column, joint shear, confinement zones</li>
+        <li>L, T, U slabs; one-click slab inside a ring of beams</li>
+        <li>Formwork, reinforcement and elevation sheets (DXF)</li>
+      </ul></div>
+      <div class="grp"><h3>Foundations</h3><ul>
+        <li>Pad (flat, sloped, stepped), combined and strip footings</li>
+        <li>Raft and ribbed raft</li>
+        <li>Pile caps, strap footings and wall footings</li>
+        <li>Pedestals, tie beams, walls between footings</li>
+        <li>Foundation and soil flexibility</li>
+        <li>Formwork and reinforcement plan, bar schedule (DXF)</li>
       </ul></div>
       <div class="grp"><h3>Modeler</h3><ul>
         <li>3D, plan and grid-line views, real section display</li>
         <li>Snaps, UCS, grids, depth box</li>
         <li>Trim <kbd>T</kbd>, extend to boundary <kbd>E</kbd>, join <kbd>J</kbd>, mirror <kbd>Shift+M</kbd></li>
         <li>Divide / place points, stretch, two-point move / copy</li>
-        <li>Portal wizard <kbd>Ctrl+Shift+N</kbd></li>
-        <li>Purlin, bracing and column macros</li>
+        <li>Portal wizard <kbd>Ctrl+Shift+N</kbd> with PEB and crane pages</li>
+        <li>Truss tool <kbd>Ctrl+Shift+W</kbd></li>
+        <li>Purlin, bracing, strut and column macros</li>
+        <li>Command line and coordinate entry, edge alignment</li>
+        <li>Autosave and recovery</li>
         <li>Member types, groups, match properties</li>
         <li>Select by filter, view filter, hide / show</li>
         <li>Model repair, cleanup of references to deleted members</li>
@@ -477,8 +605,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Illustrated Word general calculation report</li>
         <li>Detailed member report, bracing diagram</li>
         <li>Quantity takeoff and steel tonnage, CSV</li>
-        <li>Tekla IFC / SDNF import</li>
-        <li>Export to Tekla and Robot</li>
+        <li>Tekla IFC / SDNF and STA4CAD (.st4) import</li>
+        <li>Send to Tekla, two-way exchange with Robot</li>
+        <li>Two-way sync with Model Maker</li>
         <li>CSV and VTK (ParaView) output</li>
       </ul></div>
       <div class="grp"><h3>Program</h3><ul>
@@ -491,7 +620,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="indir" class="alt download">
+<section id="indir" class="download">
   <div class="wrap">
     <div class="box">
       <div class="kicker">Beta</div>
