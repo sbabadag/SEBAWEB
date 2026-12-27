@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Maker | Çelik yapılar için 3B modelleme ve imalat çizimi</title>
+<meta name="description" content="Çelik yapıları birleşimleriyle 3B modelleyin; parça, montaj ve GA çizimlerini PDF ve DXF olarak alın. 30 gün ücretsiz beta.">
+<meta property="og:title" content="Model Maker | Çelik yapılar için 3B modelleme ve imalat çizimi">
+<meta property="og:description" content="Çelik yapıları birleşimleriyle 3B modelleyin; parça, montaj ve GA çizimlerini PDF ve DXF olarak alın. 30 gün ücretsiz beta.">
+<meta property="og:image" content="https://selahattinbabadag.com/modelmaker/img/hero.jpg">
+<link rel="canonical" href="https://selahattinbabadag.com/modelmaker/">
+<link rel="alternate" hreflang="tr" href="https://selahattinbabadag.com/modelmaker/">
+<link rel="alternate" hreflang="en" href="https://selahattinbabadag.com/modelmaker/en/">
+<script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.html?$/i.test(p))location.replace(p+'/'+location.search+location.hash);})();(function(){try{var s=localStorage.getItem('ms-lang'),l=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();if(s==='en'||(!s&&l&&!/(^|,)tr/.test(l)))location.replace(location.pathname.replace(/[^\/]*\.html?$/i,'').replace(/\/?$/,'/')+'en/'+location.hash);}catch(e){}})();</script>
+<style>
+:root{
+  --bg:#0f141b; --bg2:#151c25; --card:#1a2330; --line:#263243;
+  --text:#e6ebf1; --muted:#9aa8b8; --accent:#2cc5a5; --accent2:#5ab4f0;
+  --radius:14px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* üst menü */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(15,20,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:30px;height:30px}
+nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.primary{background:var(--accent);color:#04211b}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.nav .btn{padding:8px 16px}
+.lang{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.lang:hover{color:var(--text);text-decoration:none}
+
+/* giriş */
+.hero{padding:72px 0 40px;background:radial-gradient(1000px 420px at 75% 0%,rgba(63,182,232,.13),transparent 70%),radial-gradient(700px 360px at 10% 10%,rgba(44,197,165,.09),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(44,197,165,.5);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.3px}
+h1{font-size:46px;line-height:1.12;margin:16px 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ver{margin-top:14px;font-size:14px;color:var(--muted)}
+.shot{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;background:#0b0f14;cursor:zoom-in}
+.codes{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
+.codes span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg2)}
+
+/* bölümler */
+section{padding:72px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+h2{font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.3px}
+h3{font-size:20px;margin:0 0 8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:56px 0}
+.feature.rev .txt{order:2}
+.feature ul{padding-left:0;list-style:none;margin:14px 0 0}
+.feature li{position:relative;padding-left:26px;margin:9px 0;color:#cfd7e1}
+.feature li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.feature li b{color:var(--text)}
+.feature p{color:var(--muted);margin:0}
+.feature>*,.hero .grid>*,.pair>*{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .shot{box-shadow:0 14px 40px rgba(0,0,0,.4);aspect-ratio:4/3;object-fit:cover;object-position:center top;width:100%}
+
+/* kart ızgarası */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.ico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(44,197,165,.12);color:var(--accent)}
+.ico svg{width:19px;height:19px}
+
+/* tüm özellikler */
+.all{columns:3;column-gap:28px}
+.all .grp{break-inside:avoid;margin:0 0 26px}
+.all h3{font-size:16px;color:var(--accent);margin-bottom:8px}
+.all ul{margin:0;padding-left:18px;color:#cfd7e1;font-size:15px}
+.all li{margin:4px 0}
+kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--text)}
+code{font:14px ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* adımlar */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#04211b;font-weight:700;margin-bottom:12px}
+.step h3{font-size:16px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+
+/* metin dosyası */
+pre.ms{background:#0b0f14;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;color:#cfd7e1;margin:0}
+pre.ms .c{color:#6b7c90} pre.ms .k{color:var(--accent2);font-weight:600}
+
+/* indir */
+.download{text-align:center}
+.download .box{max-width:720px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:44px 32px}
+.download .btn.primary{font-size:17px;padding:14px 28px}
+.reqs{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+.notes{text-align:left;margin-top:26px;font-size:14px;color:var(--muted);max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:14px;display:none}
+
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* büyütme */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
+
+@media (max-width:980px){
+  .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
+  .feature.rev .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .all{columns:2}
+  .steps{grid-template-columns:1fr 1fr}
+  nav.links{display:none}
+  h1{font-size:36px}
+}
+@media (max-width:620px){
+  .cards,.steps,.pair{grid-template-columns:1fr}
+  .all{columns:1}
+  section{padding:52px 0}
+  h2{font-size:28px}
+}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trio figure{margin:0}.trio .shot{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.trio figcaption{color:var(--muted);font-size:14px;margin-top:8px}.trio figcaption b{color:var(--text)}
+.wide{margin:0 0 36px}.wide .shot{width:100%}
+.note{max-width:720px;margin:22px auto 0;text-align:left;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg2)}
+.note b{color:var(--text)}
+section[id]{scroll-margin-top:62px}
+@media (max-width:980px){.trio{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.trio{grid-template-columns:1fr}header.nav .wrap{gap:12px}.lang{margin-left:auto}.hero{padding-top:44px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2cc5a5"/><path d="M8 7h16M8 25h16M16 7v18" stroke="#04211b" stroke-width="3.6" stroke-linecap="round"/></svg>Model Maker</a>
+<nav class="links"><a href="#modelleme">Modelleme</a><a href="#birlesimler">Birleşimler</a><a href="#cizimler">İmalat çizimleri</a><a href="#aktarim">Aktarım</a><a href="#ozellikler">Tüm özellikler</a></nav>
+<a class="lang" href="en/" data-lang="en" lang="en">EN</a>
+<a class="btn primary" href="#indir">İndir</a></div></header>
+<div class="hero"><div class="wrap"><div class="grid"><div>
+<span class="badge">BETA · 30 gün ücretsiz</span>
+<h1>Çelik yapıyı <em>3B modelle, birleştir</em> ve imalat çizimini çıkar.</h1>
+<p class="lead">Model Maker, çelik yapıların bulonuna ve kaynağına kadar 3B modelini kuran, birleşimleri hazır bileşenlerle yerleştiren, parça, montaj ve genel yerleşim çizimlerini modelden üreten bir masaüstü programıdır.</p>
+<div class="cta"><a class="btn primary" href="#indir" data-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Windows için indir</a><a class="btn ghost" href="#ozellikler">Tüm özellikler</a></div>
+<div class="ver" data-version>Windows 10 / 11, 64 bit</div></div>
+<img class="shot" src="img/hero.jpg" alt="Model Maker: örnek çelik hal modeli" data-cap="Model Maker: örnek çelik hal modeli" loading="eager"></div></div></div>
+<section id="modelleme" class=alt><div class="wrap"><div class="kicker">Modelleme</div><h2>Gerçek kesitlerle 3B model</h2><p class="sub">Kolon, kiriş, levha ve betonarme elemanlar gerçek geometrileriyle çizilir. Buradaki bütün görüntüler programın kendisinden, örnek modellerden alındı.</p><div class="feature"><div class="txt"><h3>Hızlı ve hassas çizim</h3><ul><li><b>Kolon, kiriş, ortogonal kiriş, levha</b> ile bulon ve kaynak</li><li><b>Yakalama</b>: uç, orta, merkez, kesişim, dik, teğet, paralel; ortho, polar izleme ve klavyeden koordinat</li><li><b>Yapı gridi</b>, çalışma düzlemi ve yardımcı çizgiler</li><li>Taşı, kopyala, aynala, doğrusal ve dairesel dizi, kırp, uzat, böl, birleştir</li></ul></div><img class="shot" src="img/model.jpg" alt="Örnek çelik hal: 5 aks, 18 m açıklık" data-cap="Örnek çelik hal: 5 aks, 18 m açıklık" loading="lazy"></div><div class="feature rev"><div class="txt"><h3>Profil kataloğu ve özellikler paneli</h3><p>Seçtiğiniz elemanın profili, malzemesi, sınıfı, numarası ve konumu tek panelden değişir.</p><ul><li>Avrupa hadde profilleri ile soğuk şekillendirilmiş C ve Z</li><li>Arama, kesit önizlemesi ve kesit ölçüleri</li><li>Profil değişince birleşimler yeni kesite göre yeniden kurulur</li></ul></div><div class="pair"><img class="shot" src="img/profil.jpg" alt="Profil seçme penceresi" data-cap="Profil seçme penceresi" loading="lazy"><img class="shot" src="img/secim.jpg" alt="Seçili makaslar ve özellikler paneli" data-cap="Seçili makaslar ve özellikler paneli" loading="lazy"></div></div><div class="feature"><div class="txt"><h3>Görünüşler</h3><ul><li>İki ya da üç noktadan, plandan, grid çizgilerinden, parça yüzünden görünüş</li><li>Birden çok görünüş penceresi yan yana, hepsinde çizim yapılır</li><li>Katı, yarı saydam, gizli çizgi ve tel kafes stilleri</li><li>Seçim ve görünüm filtreleri, nesne türüne göre gizleme</li></ul></div><div class="pair"><img class="shot" src="img/gorunusler.jpg" alt="Aks kesiti ve üst görünüş yan yana" data-cap="Aks kesiti ve üst görünüş yan yana" loading="lazy"><img class="shot" src="img/saydam.jpg" alt="Yarı saydam görünüş" data-cap="Yarı saydam görünüş" loading="lazy"></div></div><div class="trio"><figure><img class="shot" src="img/olcu.jpg" alt="Ölçü komutları" data-cap="Ölçü komutları" loading="lazy"><figcaption><b>Ölçü komutları</b><br>Mesafe, yatay, düşey, açı, yay ve bulon aralığı.</figcaption></figure><figure><img class="shot" src="img/beton.jpg" alt="Betonarme elemanlar" data-cap="Betonarme elemanlar" loading="lazy"><figcaption><b>Betonarme elemanlar</b><br>Kolon, kiriş, döşeme, tekil ve sürekli temel.</figcaption></figure><figure><img class="shot" src="img/kesim.jpg" alt="Kesimler" data-cap="Kesimler" loading="lazy"><figcaption><b>Kesimler</b><br>Düzlem, çizgi, çokgen ve parça ile kesme, uç uydurma.</figcaption></figure></div></div></section>
+<section id="birlesimler"><div class="wrap"><div class="kicker">Birleşimler</div><h2>Birleşimi seçin, parçaları gösterin</h2><p class="sub">Levhalar, bulonlar, kaynaklar ve kesimler birlikte yerleşir. Ayarı değiştirdiğinizde ya da eleman taşındığında birleşim yeniden kurulur.</p><div class="wide"><img class="shot" src="img/pencere.jpg" alt="Makas arası çapraz: 3B canlı önizlemeli ayar penceresi" data-cap="Makas arası çapraz: 3B canlı önizlemeli ayar penceresi" loading="lazy"></div><div class="trio"><figure><img class="shot" src="img/haunch.jpg" alt="Guseli kolon makas birleşimi" data-cap="Guseli kolon makas birleşimi" loading="lazy"><figcaption><b>Guseli kolon makas birleşimi</b><br>Alın levhası, guse, kolon berkitmeleri.</figcaption></figure><figure><img class="shot" src="img/apex.jpg" alt="Mahya birleşimi" data-cap="Mahya birleşimi" loading="lazy"><figcaption><b>Mahya birleşimi</b><br>Guseli, alın levhalı makas birleşimi.</figcaption></figure><figure><img class="shot" src="img/taban.jpg" alt="Kolon taban levhası" data-cap="Kolon taban levhası" loading="lazy"><figcaption><b>Kolon taban levhası</b><br>Ankraj, berkitme ve kesme kaması seçenekleri.</figcaption></figure><figure><img class="shot" src="img/gusset.jpg" alt="Boru çapraz düğümü" data-cap="Boru çapraz düğümü" loading="lazy"><figcaption><b>Boru çapraz düğümü</b><br>Kutu ve boru çaprazlar için düğüm levhası.</figcaption></figure><figure><img class="shot" src="img/capraz.jpg" alt="Makas arası X çapraz" data-cap="Makas arası X çapraz" loading="lazy"><figcaption><b>Makas arası X çapraz</b><br>İki makası gösterin, çaprazlar uçlarıyla kurulur.</figcaption></figure><figure><img class="shot" src="img/asik.jpg" alt="Aşık bindirmesi" data-cap="Aşık bindirmesi" loading="lazy"><figcaption><b>Aşık bindirmesi</b><br>C ve Z aşıklarda bindirme ve makasa bağlantı.</figcaption></figure><figure><img class="shot" src="img/ruzgar_kolonu.jpg" alt="Rüzgar kolonu bağlantısı" data-cap="Rüzgar kolonu bağlantısı" loading="lazy"><figcaption><b>Rüzgar kolonu bağlantısı</b><br>Kolon başının kirişe bağlanması.</figcaption></figure><figure><img class="shot" src="img/korkuluk.jpg" alt="Korkuluk" data-cap="Korkuluk" loading="lazy"><figcaption><b>Korkuluk</b><br>Dikme, küpeşte, çubuk ya da panel dolgu, uç kapanışları.</figcaption></figure><figure><img class="shot" src="img/berkitme.jpg" alt="Gövde berkitmesi" data-cap="Gövde berkitmesi" loading="lazy"><figcaption><b>Gövde berkitmesi</b><br>İstenen sayı ve aralıkta berkitme levhası.</figcaption></figure></div><div class="feature"><div class="txt"><h3>Kendi bileşeninizi ekleyin</h3><p>Hazır bileşenler dışında kendi birleşiminizi yazabilirsiniz.</p><ul><li>Bileşenler ayrı DLL ya da paket dosyasıdır, program içinden eklenir</li><li>Ayar setleri adıyla kaydedilir ve başka projede kullanılır</li><li>Kenar mesafesi gibi geometri kontrolleri pencerede listelenir</li></ul></div><img class="shot" src="img/pencere2.jpg" alt="Alın levhası bileşeni: önizleme, ölçüler ve kontroller" data-cap="Alın levhası bileşeni: önizleme, ölçüler ve kontroller" loading="lazy"></div></div></section>
+<section id="cizimler" class=alt><div class="wrap"><div class="kicker">İmalat çizimleri</div><h2>Pafta modelden çıkar</h2><p class="sub">Elemanlar numaralanır, aynı parçalar tek numarada toplanır. Model değişince hangi çizimin eskidiği listede görünür, çizim tek tıkla güncellenir.</p><div class="feature"><div class="txt"><h3>Parça, montaj ve genel yerleşim (GA)</h3><ul><li><b>Tek parça</b> çizimi: delikler, ölçüler, malzeme tablosu</li><li><b>Montaj</b> çizimi: kesitler, 3B görünüş, parça işaretleri ve liste</li><li><b>GA</b> çizimi: 3B, plan ve yan görünüşler tek paftada</li><li>A4 ile A1 arası pafta ya da rulo, <b>PDF ve DXF</b> çıktısı</li></ul></div><div class="pair"><img class="shot" src="img/ga.jpg" alt="Örnek halin GA paftası" data-cap="Örnek halin GA paftası" loading="lazy"><img class="shot" src="img/montaj.jpg" alt="Kolon montaj çizimi" data-cap="Kolon montaj çizimi" loading="lazy"><img class="shot" src="img/parca.jpg" alt="Kolon tek parça çizimi" data-cap="Kolon tek parça çizimi" loading="lazy"><img class="shot" src="img/ga_koyu.jpg" alt="Koyu zeminli çizim editörü" data-cap="Koyu zeminli çizim editörü" loading="lazy"></div></div><div class="feature rev"><div class="txt"><h3>Çizim listesi ve editör</h3><ul><li>Bütün çizimler tek listede: güncel, modeli değişen, yayınlanan, kilitli</li><li>Editörde görünüş ve işaretleri taşıma, ölçü ve not ekleme, gizleme</li><li>Ölçü, işaret, kalem ve antet ayarları set olarak saklanır</li><li><b>Malzeme listesi</b>: profil, levha, bulon ve kaynak adetleri</li></ul></div><div class="pair"><img class="shot" src="img/liste.jpg" alt="Çizim listesi" data-cap="Çizim listesi" loading="lazy"><img class="shot" src="img/cizim_yap.jpg" alt="Çizim yapma penceresi" data-cap="Çizim yapma penceresi" loading="lazy"></div></div></div></section>
+<section id="aktarim"><div class="wrap"><div class="kicker">Aktarım</div><h2>Model Solver ve Tekla ile birlikte</h2><p class="sub">Birleşim hesabını Model Solver'da yaptırın, Tekla'daki modeli içeri alın.</p><div class="feature"><div class="txt"><h3>Model Solver bağlantısı</h3><p>Birleşimin hesap sonucu Model Maker panelinde görünür.</p><ul><li>Her birleşimin oranı ve yeterli olup olmadığı listelenir</li><li>Model Solver'da önerilen ölçüler modele geri uygulanır</li><li><b>Tekla Structures</b>: bilgisayarınızda açık olan modeli yeni dosyaya aktarır (kurulu Tekla gerekir)</li><li><b>DXF</b> içe ve dışa aktarma</li></ul></div><img class="shot" src="img/solver.jpg" alt="Model Solver paneli" data-cap="Model Solver paneli" loading="lazy"></div><p style="text-align:center;margin:0"><a class="btn ghost" href="/modelsolver/">Model Solver sayfasına git</a></p></div></section>
+<section id="ozellikler" class=alt><div class="wrap"><div class="kicker">Tüm özellikler</div><h2>Özellik listesi</h2><p class="sub">Şu anki beta sürümünde bulunan özellikler. Program arayüzü Türkçedir.</p><div class="all"><div class="grp"><h3>Çelik</h3><ul><li>Kolon, kiriş, ortogonal kiriş, levha</li><li>Bulon grubu ve kaynak</li><li>Alın levhası ve kayma levhası</li><li>Parça ve montaj seçim modu</li><li>Bükümlü profil</li></ul></div><div class="grp"><h3>Bileşenler</h3><ul><li>Guseli kolon makas ve mahya</li><li>Alın levhaları, berkitmeli alın levhası</li><li>Taban levhası</li><li>Boru çapraz düğümü, makas çaprazı</li><li>Aşık bindirmesi</li><li>Rüzgar kolonu, oturma levhası, alın levhalı ek</li><li>Kulak levhası, gövde berkitmesi</li><li>Korkuluklar</li></ul></div><div class="grp"><h3>Betonarme</h3><ul><li>Kolon, kiriş, döşeme</li><li>Tekil ve sürekli temel</li><li>Beton sınıfı ve kesit ölçüsü</li></ul></div><div class="grp"><h3>Çizim ve düzenleme</h3><ul><li>Çizgi, polyline, daire, dikdörtgen, 3B yüzey</li><li>Küp, piramit, silindir</li><li>Taşı, kopyala, ofset, ayna</li><li>Doğrusal ve dairesel dizi</li><li>Kırp, uzat, yuvarlat, böl, birleştir</li><li>Geri al ve yinele</li></ul></div><div class="grp"><h3>Görünüm</h3><ul><li>OpenGL ile hızlı 3B görünüm</li><li>Görünüm küpü, döndürme merkezi</li><li>Dört görsel stil</li><li>Çoklu görünüş penceresi</li><li>Seçim ve görünüm filtresi</li><li>Komut arama</li></ul></div><div class="grp"><h3>Çizim ve rapor</h3><ul><li>Otomatik numaralandırma</li><li>Tek parça, montaj, GA çizimi</li><li>PDF ve DXF çıktısı</li><li>Malzeme listesi</li><li>Çizim güncelleme, yayınlama, kilitleme</li></ul></div></div></div></section>
+<section id="indir" class="download"><div class="wrap"><div class="box"><div class="kicker">Beta</div>
+<h2>Model Maker'ı deneyin</h2>
+<p class="sub" style="margin:0 auto 26px">İlk açılıştan başlayarak 30 gün boyunca bütün özellikleriyle ücretsizdir. Bu beta en geç 30 Haziran 2027'ye kadar çalışır.</p>
+<a class="btn primary" href="https://github.com/sbabadag/sebawebstorage/releases/download/modelmaker-v0.1.0-beta/ModelMaker-Setup-win-x64.exe" data-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg><span data-dl-label>Kurulum dosyasını indir</span></a>
+<div class="reqs"><span>Windows 10 / 11, 64 bit</span><span>OpenGL destekli ekran kartı</span><span>Türkçe arayüz</span></div></div>
+<div class="note"><b>Kurulum</b><ol style="margin:8px 0 0;padding-left:20px"><li>Kurulum dosyasını indirip çalıştırın.</li><li>Windows “bilgisayarınızı korudu” uyarısı gösterirse <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b> deyin. Beta kurulumu henüz dijital olarak imzalı değildir.</li><li>Başlat menüsündeki <b>Örnek modeller</b> klasöründen örnek çelik hali açın.</li></ol></div>
+<div class="note"><b>Süreyi uzatmak ya da satın almak için</b><br><a href="mailto:info@selahattinbabadag.com">info@selahattinbabadag.com</a> · <a href="tel:+905324078125">+90 532 407 8125</a></div>
+<p class="ver" data-sha style="word-break:break-all"></p></div></section>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Model Maker · Selahattin Babadağ</span><span>Tekla, Trimble'ın tescilli markasıdır.</span><span><a href="/modelsolver/">Model Solver</a> · <a href="https://selahattinbabadag.com/">selahattinbabadag.com</a></span></div></footer>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+document.querySelectorAll('img.shot').forEach(function(el){el.addEventListener('click',function(){im.src=el.src;im.alt=el.alt;cap.textContent=el.dataset.cap;lb.classList.add('on');});});
+lb.addEventListener('click',function(){lb.classList.remove('on');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+document.querySelector('[data-year]').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ms-lang',a.dataset.lang);}catch(e){}});});
+fetch('latest.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!j.url)return;
+document.querySelectorAll('[data-download]').forEach(function(a){a.href=j.url;});
+document.querySelector('[data-dl-label]').textContent='Beta '+j.surum+' indir';
+document.querySelector('[data-version]').textContent='Beta '+j.surum+' · '+(j.boyut/1048576).toFixed(0)+' MB · Windows 10 / 11, 64 bit';
+document.querySelector('[data-sha]').textContent='SHA-256: '+j.sha256;}).catch(function(){});})();</script>
+</body>
+</html>
