@@ -223,7 +223,7 @@
     "note": "This is a beta release; bugs and gaps are possible and your feedback is welcome. Responsibility for engineering calculations lies with the user.",
     "notes": {
       "title": "What's in Beta 0.11",
-      "date": "December 27, 2026",
+      "date": "December 28, 2026",
       "all": "Full release notes (Turkish)",
       "groups": [
         {
@@ -264,7 +264,7 @@
             },
             {
               "b": "Fixes",
-              "t": "deflection with released ends, haunch design for unequal flanges"
+              "t": "deflection with released ends, haunch design for unequal flanges; Send to Tekla uses the files of the installed Tekla"
             }
           ]
         }
