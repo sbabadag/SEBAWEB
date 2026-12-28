@@ -223,7 +223,7 @@
     "note": "Beta sürümdür; hatalar ve eksikler olabilir, geri bildiriminiz bizim için değerlidir. Mühendislik hesaplarının sorumluluğu kullanıcıya aittir.",
     "notes": {
       "title": "Beta 0.11'de neler var",
-      "date": "27 Aralık 2026",
+      "date": "28 Aralık 2026",
       "all": "Tüm sürüm notları",
       "groups": [
         {
@@ -264,7 +264,7 @@
             },
             {
               "b": "Düzeltmeler",
-              "t": "mafsallı uçlarda sehim, eşit olmayan başlıklı kesitlerde guse hesabı"
+              "t": "mafsallı uçlarda sehim, eşit olmayan başlıklı kesitlerde guse hesabı; Tekla'ya gönderme kurulu Tekla'nın dosyalarını kullanır"
             }
           ]
         }
