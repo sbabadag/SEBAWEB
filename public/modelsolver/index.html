@@ -16,129 +16,220 @@
 window.msBase=p;var s=localStorage.getItem('ms-lang');var l=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
 if(s==='en'||(!s&&l&&!/(^|,)tr/.test(l))){location.replace(p+'en/'+location.hash);}}catch(e){}})();
 </script>
+<link rel="preload" href="font/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
 <style>
+/* Tasarım: Figma "Labs.sigma.software Design System" (Pixelenius, Community) renk, yazı ve bileşen dili.
+   Siyah zemin, #9417FF mor, #398B83 yeşil, Outfit, yamuk düğmeler, bölüm cetveli, köşe artıları. */
+@font-face{font-family:Outfit;src:url(font/outfit-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Outfit;src:url(font/outfit-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --bg:#0f141b; --bg2:#151c25; --card:#1a2330; --line:#263243;
-  --text:#e6ebf1; --muted:#9aa8b8; --accent:#f5a524; --accent2:#3fb6e8;
-  --radius:14px; --max:1180px;
+  --bg:#000; --bg2:#08080c; --line:#26262e; --line2:#4a4a55;
+  --text:#efefef; --muted:#a3a3ae; --purple:#9417ff; --lilac:#b98aff; --green:#398b83; --mint:#6cc4bb;
+  --max:1120px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent2);text-decoration:none}
-a:hover{text-decoration:underline}
-img{max-width:100%;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Outfit,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--lilac);text-decoration:none}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:4px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:calc(var(--max) + 48px);margin:0 auto;padding:0 24px;position:relative}
 
-/* üst menü */
-header.nav{position:sticky;top:0;z-index:20;background:rgba(15,20,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text)}
-.brand:hover{text-decoration:none}
-.logo{width:30px;height:30px}
-nav.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
-nav.links a{color:var(--muted);white-space:nowrap}
-nav.links a:hover{color:var(--text);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer}
-.btn:hover{text-decoration:none;filter:brightness(1.08)}
-.btn.primary{background:var(--accent);color:#1b1300}
-.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
-.nav .btn{padding:8px 16px}
-.lang{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
-.lang:hover{color:var(--text);text-decoration:none}
+/* üst menü: ortada yamuk */
+header.nav{position:sticky;top:0;z-index:20;height:58px;margin-bottom:-58px}
+header.nav .wrap{display:flex;align-items:center;gap:18px;height:58px;max-width:1290px;padding:0 58px}
+header.nav .wrap::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,8,12,.94);clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,30px 100%)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.logo{width:26px;height:26px}
+nav.links{display:flex;gap:18px;margin-left:auto}
+nav.links a,.lang{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+nav.links a:hover,nav.links a.on,.lang:hover{color:#fff}
+.lang{padding:8px 2px}
+.navcta{position:relative;display:flex;align-items:center;gap:10px;height:46px;margin-top:-12px;padding:6px 34px 0;color:#fff;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.arr{width:17px;height:17px;color:var(--muted);transition:transform .25s,color .25s}
+a:hover>.arr{transform:translateX(5px);color:#fff}
+.mob{display:none}
 
-/* giriş */
-.hero{padding:72px 0 40px;background:radial-gradient(1000px 420px at 75% 0%,rgba(63,182,232,.13),transparent 70%),radial-gradient(700px 360px at 10% 10%,rgba(245,165,36,.09),transparent 70%)}
-.hero .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(245,165,36,.5);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.3px}
-h1{font-size:46px;line-height:1.12;margin:16px 0 18px;letter-spacing:-.5px}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.ver{margin-top:14px;font-size:14px;color:var(--muted)}
-.shot{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;background:#0b0f14;cursor:zoom-in}
-.codes{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
-.codes span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg2)}
+/* yamuk düğmeler: çerçeve iki kat kırpmayla */
+.btn,.navcta{--c:var(--line2);--k:18px;isolation:isolate}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 44px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.btn::before,.btn::after,.navcta::before,.navcta::after{content:"";position:absolute;z-index:-1;inset:0;transition:background .25s}
+.btn::before,.btn::after{clip-path:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% 100%,0 100%)}
+.navcta::before,.navcta::after{clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,var(--k) 100%)}
+.btn::before,.navcta::before{background:var(--c)}
+.btn::after{background:#050508;inset:1px 1.5px}
+.navcta::after{background:#08080c;inset:0 1.5px 1px}
+.btn:hover,.navcta:hover{--c:var(--purple);color:#fff}
+.btn.primary::before{background:var(--purple)}
+.btn.primary::after{background:#7a0fd8}
+.btn.primary:hover::after,.navcta:hover::after{background:var(--purple)}
+.btn svg{flex:none}
+.wide{display:flex;max-width:540px;margin:64px auto 0}
 
-/* bölümler */
-section{padding:72px 0}
-section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
-h2{font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.3px}
-h3{font-size:20px;margin:0 0 8px}
-.sub{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17px}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:56px 0}
+/* başlıklar: ortası beyaz, uçları söner */
+h1,h2{font-weight:700;text-transform:uppercase;letter-spacing:.045em;line-height:1.12;padding:.16em 0 .2em;text-align:center;margin:0;color:transparent;background:linear-gradient(90deg,#6d6d78 0%,#fff 38%,#fff 62%,#6d6d78 100%);-webkit-background-clip:text;background-clip:text;text-wrap:balance;width:fit-content;margin-inline:auto}
+h1{font-size:clamp(38px,4.9vw,66px)}
+h2{font-size:clamp(31px,3.6vw,48px)}
+h3{font-size:22px;font-weight:600;line-height:1.3;margin:0 0 10px;color:#fff;text-wrap:balance}
+.tag{font-size:clamp(18px,1.7vw,22px);line-height:1.4;text-align:center;color:var(--text);margin:8px auto 0;max-width:720px;text-wrap:balance}
+.sub{color:var(--muted);text-align:center;max-width:720px;margin:14px auto 0;text-wrap:pretty}
+section{padding:120px 0;position:relative}
+
+/* kapak */
+.hero{position:relative;min-height:max(660px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.stars,.steel{position:absolute;inset:0;width:100%;height:100%}
+.steel{object-fit:cover;object-position:42% 0;will-change:transform}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:66%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72) 48%,#000 96%);pointer-events:none}
+.hero .wrap{z-index:2;width:100%;padding-bottom:clamp(48px,9vh,92px);text-align:center}
+.promise{font-size:clamp(17px,1.5vw,20px);color:#d6d6dd;margin:6px auto 30px;max-width:640px;text-wrap:balance}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.ver{margin-top:20px;font-size:14px;color:var(--muted)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:#cfcfd8;text-align:center;max-width:860px;margin:26px auto 60px;text-wrap:pretty}
+
+/* ekran görüntüleri: köşe işaretli çerçeve */
+.shot{border:1px solid var(--line);background:#050508;cursor:zoom-in;transition:border-color .25s}
+.shot:hover{border-color:var(--purple)}
+.frame{position:relative;padding:14px}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;pointer-events:none;--m:var(--line2);background:
+ linear-gradient(var(--m),var(--m)) 0 0/26px 1px,linear-gradient(var(--m),var(--m)) 0 0/1px 26px,
+ linear-gradient(var(--m),var(--m)) 100% 0/26px 1px,linear-gradient(var(--m),var(--m)) 100% 0/1px 26px,
+ linear-gradient(var(--m),var(--m)) 0 100%/26px 1px,linear-gradient(var(--m),var(--m)) 0 100%/1px 26px,
+ linear-gradient(var(--m),var(--m)) 100% 100%/26px 1px,linear-gradient(var(--m),var(--m)) 100% 100%/1px 26px;background-repeat:no-repeat}
+.frame::after{content:none}
+
+/* yönetmelikler: logo ızgarası gibi */
+.norms{background:linear-gradient(180deg,#0b0b10,#000 45%)}
+.codes{display:grid;grid-template-columns:repeat(5,1fr);gap:44px 28px;margin-top:64px;align-items:center}
+.codes span{text-align:center;font-weight:600;font-size:17px;line-height:1.3;color:#e2e2e8;text-wrap:balance}
+
+/* neden */
+.why{padding-top:0}
+.band{height:clamp(300px,42vw,620px);overflow:hidden;margin-bottom:-40px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.band img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{padding:32px 28px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
+.card:hover{background:var(--bg2)}
+.card h3{font-size:19px}
+.card p{color:var(--muted);margin:0}
+.ico{display:block;color:var(--lilac);margin-bottom:22px}
+.ico svg{width:30px;height:30px;stroke-width:1.4}
+
+/* özellik satırları */
+.feature{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center;margin-top:96px}
+.feature.rev{grid-template-columns:7fr 5fr}
 .feature.rev .txt{order:2}
-.feature ul{padding-left:0;list-style:none;margin:14px 0 0}
-.feature li{position:relative;padding-left:26px;margin:9px 0;color:#cfd7e1}
-.feature li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
-.feature li b{color:var(--text)}
+.feature>*,.pair>*{min-width:0}
+.feature ul{padding:0;list-style:none;margin:18px 0 0}
+.feature li{position:relative;padding-left:24px;margin:11px 0;color:var(--muted)}
+.feature li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:8px;background:var(--purple);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.feature li b{color:var(--text);font-weight:600}
 .feature p{color:var(--muted);margin:0}
-.feature>*,.hero .grid>*,.pair>*{min-width:0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pair .shot{box-shadow:0 14px 40px rgba(0,0,0,.4);aspect-ratio:4/3;object-fit:cover;object-position:center top;width:100%}
+.pair .shot{aspect-ratio:4/3;object-fit:cover;object-position:center top;width:100%}
+.pair .shot:nth-child(odd):last-child{grid-column:1/-1;aspect-ratio:16/9}
+.pair:not(:has(:nth-child(3))){grid-template-columns:1fr}
+.pair:not(:has(:nth-child(3))) .shot:nth-child(n){grid-column:auto;aspect-ratio:16/9}
+.pair .shot.cz{object-fit:contain;object-position:center;background:#fff;padding:6px}
 
-/* kart ızgarası */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.card h3{font-size:17px;display:flex;align-items:center;gap:10px}
-.card p{color:var(--muted);margin:0;font-size:15px}
-.ico{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(245,165,36,.12);color:var(--accent)}
-.ico svg{width:19px;height:19px}
+/* iş akışı: yay üzerinde duraklar */
+.flow .steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:76px;counter-reset:s;padding-bottom:56px}
+.flow .steps::before{content:"";position:absolute;left:4%;right:4%;top:6px;height:88px;border-top:1px solid var(--line2);border-radius:50%/100% 100% 0 0}
+.step{counter-increment:s;text-align:center;position:relative}
+.step::before{content:"";display:block;width:13px;height:13px;margin:0 auto 24px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px #000,0 0 0 8px var(--line2)}
+.step:nth-child(1),.step:nth-child(5){transform:translateY(44px)}
+.step:nth-child(2),.step:nth-child(4){transform:translateY(9px)}
+.step:last-child::before{background:var(--purple)}
+.step h3{font-size:18px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px;margin:0;text-wrap:balance}
 
 /* tüm özellikler */
-.all{columns:3;column-gap:28px}
-.all .grp{break-inside:avoid;margin:0 0 26px}
-.all h3{font-size:16px;color:var(--accent);margin-bottom:8px}
-.all ul{margin:0;padding-left:18px;color:#cfd7e1;font-size:15px}
-.all li{margin:4px 0}
-kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--text)}
-code{font:14px ui-monospace,Consolas,monospace;background:#0b0f14;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
-
-/* adımlar */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1300;font-weight:700;margin-bottom:12px}
-.step h3{font-size:16px}
-.step p{color:var(--muted);font-size:14px;margin:0}
-
-/* metin dosyası */
-pre.ms{background:#0b0f14;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;color:#cfd7e1;margin:0}
-pre.ms .c{color:#6b7c90} pre.ms .k{color:var(--accent2);font-weight:600}
+.all{columns:3;column-gap:48px;margin-top:72px}
+.all .grp{break-inside:avoid;margin:0 0 40px;border-top:1px solid var(--line2);padding-top:16px}
+.all h3{font-size:18px}
+.all ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.all li{margin:7px 0;line-height:1.45}
+kbd,code,pre.ms{font-family:ui-monospace,Consolas,monospace}
+kbd,code{font-size:.84em;border:1px solid var(--line2);padding:1px 5px;color:var(--text);white-space:nowrap}
+pre.ms{background:var(--bg2);border:1px solid var(--line);padding:20px;overflow:auto;font-size:13px;line-height:1.6;color:#cfcfd8;margin:0}
+pre.ms .c{color:#8a8a96}
+pre.ms .k{color:var(--mint)}
 
 /* indir */
-.download{text-align:center}
-.download .box{max-width:720px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:44px 32px}
-.download .btn.primary{font-size:17px;padding:14px 28px}
-.reqs{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
-.notes{text-align:left;margin-top:26px;font-size:14px;color:var(--muted);max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:14px;display:none}
+.download{padding:0 0 110px;text-align:center;overflow:hidden}
+.hall{width:100%;height:clamp(300px,46vw,720px);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 60%,transparent)}
+.download .wrap{margin-top:-70px}
+.download .sub{margin:14px auto 34px!important}
+.download .btn{min-width:min(420px,100%)}
+.reqs{display:flex;justify-content:center;gap:10px 32px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
+.notes{text-align:left;max-width:720px;margin:44px auto 0;font-size:15px;color:var(--muted);max-height:260px;overflow:auto;border-top:1px solid var(--line2);padding-top:18px;display:none}
+.notes strong{color:#fff}
 
-footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-/* büyütme */
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
-.lb.on{display:flex}
-.lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd7e1;margin:0;font-size:15px}
+/* kenar süsleri: yalnız içerikten boş kalan geniş ekranda */
+.rail,.side,.plus,.cur{display:none}
+@media (min-width:1340px){
+  .rail{display:block;position:fixed;z-index:10;left:34px;top:50%;height:300px;width:36px;margin-top:-150px;pointer-events:none;background:repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 30px) 12px 0/12px 100% no-repeat}
+  .rail b{position:absolute;left:0;top:0;width:36px;padding-top:7px;border-top:1px solid #fff;font-size:12px;font-weight:600;line-height:1;text-align:center;letter-spacing:.1em;color:#fff;background:linear-gradient(#000,#000) 0 0/100% 22px no-repeat;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .side{display:block;position:fixed;z-index:10;right:40px;top:50%;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e2e2e8;background:#000;padding:10px 3px;pointer-events:none;white-space:nowrap}
+  .plus{display:block;position:fixed;z-index:10;width:25px;height:25px;pointer-events:none;background:linear-gradient(#8a8a96,#8a8a96) 50%/25px 1px no-repeat,linear-gradient(#8a8a96,#8a8a96) 50%/1px 25px no-repeat}
+  .plus.a{left:38px;top:34px}.plus.b{left:38px;bottom:34px}.plus.c{right:36px;bottom:34px}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .cur{display:block;position:fixed;z-index:40;left:-21px;top:-21px;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s,scale .25s,border-color .25s}
+  .cur.on{opacity:1}.cur.big{scale:1.4;border-color:var(--purple)}
+}
 
-.pair .shot.cz{object-fit:contain;object-position:center;background:#fff;padding:6px}
-@media (max-width:1140px){nav.links{gap:14px;font-size:14px}header.nav .wrap{gap:18px}}
+/* büyütme */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:86vh}
+.lb p{position:absolute;bottom:18px;left:16px;right:16px;text-align:center;color:#d6d6dd;margin:0}
+
+@media (max-width:1270px){
+  nav.links,.lang{display:none}
+  header.nav .wrap{padding:0 46px;max-width:760px}
+  header.nav .lang{display:block;margin-left:auto}
+  .mob{display:block}
+  .mob summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:7px}
+  .mob summary::-webkit-details-marker{display:none}
+  .mob i{display:block;width:22px;height:1.5px;background:#fff;transition:transform .2s}
+  .mob[open] i:first-child{transform:translateY(4px) rotate(45deg)}.mob[open] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  .mob div{position:absolute;top:58px;left:30px;right:30px;background:#08080c;border:1px solid var(--line);border-top:0;padding:10px 0}
+  .mob a{display:block;padding:13px 26px;color:var(--text);font-size:16px}
+}
 @media (max-width:980px){
-  .hero .grid,.feature{grid-template-columns:1fr;gap:28px}
+  .feature,.feature.rev{grid-template-columns:1fr;gap:32px;margin-top:72px}
   .feature.rev .txt{order:0}
-  .cards{grid-template-columns:1fr 1fr}
+  .cards,.codes{grid-template-columns:1fr 1fr}
   .all{columns:2}
-  .steps{grid-template-columns:1fr 1fr}
-  nav.links{display:none}
-  h1{font-size:36px}
+  section{padding:92px 0}
+}
+@media (max-width:760px){
+  .flow .steps{grid-template-columns:1fr;gap:30px;margin-top:52px;padding:0;max-width:340px;margin-inline:auto}
+  .flow .steps::before{left:6px;right:auto;top:8px;bottom:40px;height:auto;border:0;border-left:1px solid var(--line2);border-radius:0}
+  .step,.step:nth-child(n){transform:none;text-align:left;padding-left:44px}
+  .step::before{position:absolute;left:0;top:7px;margin:0}
 }
 @media (max-width:620px){
-  .cards,.steps,.pair{grid-template-columns:1fr}
-  .all{columns:1}
-  section{padding:52px 0}
-  h2{font-size:28px}
+  header.nav .wrap{padding:0 16px;gap:12px}
+  header.nav .wrap::before{clip-path:none}
+  .navcta{display:none}
+  .mob div{left:0;right:0}
+  .steel{object-position:46% 0;height:78%}
+  .cards,.all{grid-template-columns:1fr;columns:1}
+  .codes{gap:30px 18px;margin-top:44px}.codes span{font-size:15px}
+  .frame{padding:8px}
+  .band img{object-position:86% 50%}
+  section{padding:76px 0}
+  .why,.download{padding-top:0}
+  .card{padding:26px 22px}
+  .btn{padding:12px 34px}.cta .btn{width:100%;max-width:340px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -146,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f5a524"/><path d="M7 25V12l9-6 9 6v13" fill="none" stroke="#1b1300" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 12l18 13M25 12L7 25" stroke="#1b1300" stroke-width="1.6"/></svg>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V12L16 5l11 7v16M5 12l22 16M27 12L5 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       Model Solver
     </a>
     <nav class="links">
@@ -159,38 +250,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#ozellikler">Tüm özellikler</a>
     </nav>
     <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
-    <a class="btn primary" href="#indir">İndir</a>
+    <a class="navcta" href="#indir">İndir <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+    <details class="mob"><summary aria-label="Menü"><i></i><i></i></summary><div>
+      <a href="#analiz">Analiz</a>
+      <a href="#celik">Çelik tasarım</a>
+      <a href="#betonarme">Betonarme ve temel</a>
+      <a href="#modelleme">Modelleme</a>
+      <a href="#rapor">Rapor</a>
+      <a href="#aktarim">Aktarım</a>
+      <a href="#ozellikler">Tüm özellikler</a>
+    </div></details>
   </div>
 </header>
 
-<div class="hero">
+<div class="hero" data-sec="Giriş">
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <img class="steel" src="img/kapak.webp" width="2400" height="1350" alt="" fetchpriority="high">
   <div class="wrap">
-    <div class="grid">
-      <div>
-        <span class="badge">BETA · 30 gün ücretsiz</span>
-        <h1>Yapınızı <em>modelleyin, çözün, kontrol edin</em> ve raporlayın.</h1>
-        <p class="lead">Model Solver, yapıların 3B statik ve deprem analizini yapan bir masaüstü programıdır. Çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol eder, en hafif kesiti kendisi seçer, değişken kesitli PEB çerçeveleri levha levha optimize eder. Betonarme elemanları ve temelleri donatısıyla tasarlar, paftalarını çizer ve Word hesap raporunu hazırlar.</p>
-        <div class="cta">
+    <h1>Modelle, çöz, raporla</h1>
+    <p class="promise">Yapınızı modelleyin, çözün, kontrol edin ve raporlayın.</p>
+    <div class="cta">
           <a class="btn primary" href="#indir" data-download>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
-            Windows için indir
+            <span><span lang="en">Windows</span> için indir</span>
           </a>
           <a class="btn ghost" href="#ozellikler">Tüm özellikler</a>
         </div>
         <div class="ver" data-version>Windows 10 / 11, 64 bit</div>
-      </div>
-      <img class="shot" src="img/hero.jpg" alt="Model Solver modelleyicisi: hangar modeli, yük kombinasyonları ve çelik oranları" data-cap="Hangar modeli, kombinasyonlar ve çelik oranları">
-    </div>
-    <div class="codes">
-      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500</span><span>AISC 358 · TBDY Ek 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>TS 498</span>
-    </div>
   </div>
 </div>
 
-<section class="alt">
+<section class="intro" data-sec="Model Solver">
   <div class="wrap">
-    <div class="kicker">Neden Model Solver</div>
-    <h2>Yapıyı temelinden raporuna tek programda bitirin</h2>
+    <h2>BETA · 30 gün ücretsiz</h2>
+    <p class="lead">Model Solver, yapıların 3B statik ve deprem analizini yapan bir masaüstü programıdır. Çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol eder, en hafif kesiti kendisi seçer, değişken kesitli PEB çerçeveleri levha levha optimize eder. Betonarme elemanları ve temelleri donatısıyla tasarlar, paftalarını çizer ve Word hesap raporunu hazırlar.</p>
+    <div class="frame"><img width="1400" height="875" class="shot" src="img/hero.jpg" alt="Model Solver modelleyicisi: hangar modeli, yük kombinasyonları ve çelik oranları" data-cap="Hangar modeli, kombinasyonlar ve çelik oranları"></div>
+  </div>
+</section>
+
+<section class="norms" data-sec="Yönetmelikler">
+  <div class="wrap">
+    <h2>Yönetmelikler</h2>
+    <div class="codes">
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500</span><span>AISC 358 · TBDY Ek 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>TS 498</span>
+    </div>
+    <a class="btn ghost wide" href="#ozellikler">Tüm özellikler <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+  </div>
+</section>
+
+<section class="why">
+  <div class="band"><img src="img/ek.webp" width="2400" height="1000" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <h2>Neden Model Solver</h2>
+    <p class="tag">Yapıyı temelinden raporuna tek programda bitirin</p>
     <p class="sub">Geometriyi bir sihirbazla kurun, kar, rüzgar, deprem ve kren yüklerini üretin, kombinasyonları otomatik oluşturun. Program analiz eder, her elemanı yönetmeliğe göre kontrol eder, kesitleri küçültür, temelleri boyutlandırır ve hesap raporunu yazar.</p>
     <div class="cards">
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>Dakikalar içinde model</h3><p>Portal yapı sihirbazı aksları, guseli ya da PEB çerçeveleri, aşık, kuşak, çapraz, kren, yükleri ve kombinasyonları tek seferde kurar.</p></div>
@@ -208,8 +320,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="analiz">
   <div class="wrap">
-    <div class="kicker">Analiz</div>
-    <h2>Statik, ikinci mertebe ve deprem analizi</h2>
+    <h2>Analiz</h2>
+    <p class="tag">Statik, ikinci mertebe ve deprem analizi</p>
     <p class="sub">Çubuk, kafes, halat ve kabuk elemanlarla çalışan 3B çözücü. Yükler, kombinasyonlar ve analiz ayarları açık, okunabilir bir metin dosyasında tutulur.</p>
 
     <div class="feature">
@@ -226,10 +338,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/ruzgar.jpg" alt="Kar ve rüzgar yüklü hangar modeli" data-cap="Kar ve rüzgar üreteçleri, alan yükleri">
-        <img class="shot" src="img/deprem.jpg" alt="Deprem parametreleri penceresi, konumdan SS ve S1" data-cap="Deprem penceresi: konumdan ya da adresten SS / S1">
-        <img class="shot" src="img/kren.jpg" alt="Kren rayları ve tekerlek yükleri" data-cap="Kren yolu, tekerlek yükleri">
-        <img class="shot" src="img/yuk_aktarimi.jpg" alt="Alan yüklerinin çubuklara aktarımı" data-cap="Alan yüklerinin aşık ve makaslara aktarımı">
+        <img loading="lazy" class="shot" src="img/ruzgar.jpg" alt="Kar ve rüzgar yüklü hangar modeli" data-cap="Kar ve rüzgar üreteçleri, alan yükleri">
+        <img loading="lazy" class="shot" src="img/deprem.jpg" alt="Deprem parametreleri penceresi, konumdan SS ve S1" data-cap="Deprem penceresi: konumdan ya da adresten SS / S1">
+        <img loading="lazy" class="shot" src="img/kren.jpg" alt="Kren rayları ve tekerlek yükleri" data-cap="Kren yolu, tekerlek yükleri">
+        <img loading="lazy" class="shot" src="img/yuk_aktarimi.jpg" alt="Alan yüklerinin çubuklara aktarımı" data-cap="Alan yüklerinin aşık ve makaslara aktarımı">
       </div>
     </div>
 
@@ -248,17 +360,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/diyagram.jpg" alt="Tek eleman kesit tesiri diyagramları ve zarf" data-cap="Tek eleman diyagramları: N, V, M, deplasman ve zarf">
-        <img class="shot" src="img/deplasman.jpg" alt="mm cinsinden deplasman haritası" data-cap="Deplasman haritası (mm)">
+        <img loading="lazy" class="shot" src="img/diyagram.jpg" alt="Tek eleman kesit tesiri diyagramları ve zarf" data-cap="Tek eleman diyagramları: N, V, M, deplasman ve zarf">
+        <img loading="lazy" class="shot" src="img/deplasman.jpg" alt="mm cinsinden deplasman haritası" data-cap="Deplasman haritası (mm)">
       </div>
     </div>
   </div>
 </section>
 
-<section id="celik" class="alt">
+<section id="celik">
   <div class="wrap">
-    <div class="kicker">Çelik tasarım</div>
-    <h2>Her eleman, her kombinasyon, yönetmeliğe göre</h2>
+    <h2>Çelik tasarım</h2>
+    <p class="tag">Her eleman, her kombinasyon, yönetmeliğe göre</p>
     <p class="sub">Oranlar yalnız kombinasyonlardan hesaplanır, en büyük oran ve belirleyici madde her çubuğun üzerinde yazar. 1,0'ı aşan eleman kırmızıyla hemen görünür.</p>
 
     <div class="feature">
@@ -274,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><b>Sehim ve öteleme</b> sınırları, burkulma boyları ve tutulma noktaları modelden</li>
         </ul>
       </div>
-      <img class="shot" src="img/oran.jpg" alt="Çerçevede çelik kontrol oranları" data-cap="Çerçevede çelik oranları ve TBDY Bölüm 9 koşulları">
+      <img loading="lazy" class="shot" src="img/oran.jpg" alt="Çerçevede çelik kontrol oranları" data-cap="Çerçevede çelik oranları ve TBDY Bölüm 9 koşulları">
     </div>
 
     <div class="feature rev">
@@ -289,8 +401,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/onerilen.jpg" alt="Kontrol sekmesinde önerilen kesitler" data-cap="Kontrol sekmesi: önerilen kesitler">
-        <img class="shot" src="img/kompozit.jpg" alt="Kompozit kiriş penceresi" data-cap="Kompozit kiriş tanımı">
+        <img loading="lazy" class="shot" src="img/onerilen.jpg" alt="Kontrol sekmesinde önerilen kesitler" data-cap="Kontrol sekmesi: önerilen kesitler">
+        <img loading="lazy" class="shot" src="img/kompozit.jpg" alt="Kompozit kiriş penceresi" data-cap="Kompozit kiriş tanımı">
       </div>
     </div>
 
@@ -307,8 +419,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/peb.jpg" alt="PEB çerçeve sayfası, ölçekli çerçeve ve levha optimizasyonu" data-cap="PEB çerçeve sayfası: yükseklikler, levhalar ve oranlar">
-        <img class="shot" src="img/peb_optimize.jpg" alt="Otomatik kesit seçiminde PEB levhalarının optimizasyonu" data-cap="Otomatik kesit seçimi PEB levhalarını da optimize eder">
+        <img loading="lazy" class="shot" src="img/peb.jpg" alt="PEB çerçeve sayfası, ölçekli çerçeve ve levha optimizasyonu" data-cap="PEB çerçeve sayfası: yükseklikler, levhalar ve oranlar">
+        <img loading="lazy" class="shot" src="img/peb_optimize.jpg" alt="Otomatik kesit seçiminde PEB levhalarının optimizasyonu" data-cap="Otomatik kesit seçimi PEB levhalarını da optimize eder">
       </div>
     </div>
 
@@ -323,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Dört yönlü birleşim çizimi, kapsam dışı geometride uyarı</li>
         </ul>
       </div>
-      <img class="shot" src="img/birlesim.jpg" alt="Birleşim penceresi ve dört yönlü görünüş" data-cap="Birleşim hesabı, optimizasyon ve dört yönlü görünüş">
+      <img loading="lazy" class="shot" src="img/birlesim.jpg" alt="Birleşim penceresi ve dört yönlü görünüş" data-cap="Birleşim hesabı, optimizasyon ve dört yönlü görünüş">
     </div>
 
     <div class="feature">
@@ -338,8 +450,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/birlesim_fem.jpg" alt="Guseli birleşimin sonlu eleman gerilme haritası" data-cap="Birleşimin sonlu elemanla çözümü: von Mises gerilmesi">
-        <img class="shot" src="img/component.jpg" alt="Berkitmeli taban levhası penceresi ve optimizasyon sonucu" data-cap="Berkitmeli taban levhası: kontroller ve optimizasyon">
+        <img loading="lazy" class="shot" src="img/birlesim_fem.jpg" alt="Guseli birleşimin sonlu eleman gerilme haritası" data-cap="Birleşimin sonlu elemanla çözümü: von Mises gerilmesi">
+        <img loading="lazy" class="shot" src="img/component.jpg" alt="Berkitmeli taban levhası penceresi ve optimizasyon sonucu" data-cap="Berkitmeli taban levhası: kontroller ve optimizasyon">
       </div>
     </div>
   </div>
@@ -347,8 +459,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="betonarme">
   <div class="wrap">
-    <div class="kicker">Betonarme ve temel</div>
-    <h2>Donatısı hesaplanmış, paftası çizilmiş</h2>
+    <h2>Betonarme ve temel</h2>
+    <p class="tag">Donatısı hesaplanmış, paftası çizilmiş</p>
     <p class="sub">Betonarme elemanlar TS 500 ve TBDY 2018 Bölüm 7'ye göre tasarlanır. Temeller mesnet tepkilerinden boyutlandırılır ve hepsinin DXF paftası çıkar.</p>
 
     <div class="feature">
@@ -363,10 +475,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/ba_model.jpg" alt="Kolon, kiriş, döşeme ve perdeden oluşan betonarme model" data-cap="Betonarme model: kolon, kiriş, döşeme ve perde">
-        <img class="shot cz" src="img/ba_kalip.jpg" alt="Kalıp ve döşeme donatı planı" data-cap="Kalıp ve döşeme donatı planı (DXF)">
-        <img class="shot cz" src="img/ba_kiris.jpg" alt="Kiriş açılımı paftası" data-cap="Kiriş açılımı (DXF)">
-        <img class="shot cz" src="img/ba_kolon.jpg" alt="Kolon boy açılımı paftası" data-cap="Kolon boy açılımı (DXF)">
+        <img loading="lazy" class="shot" src="img/ba_model.jpg" alt="Kolon, kiriş, döşeme ve perdeden oluşan betonarme model" data-cap="Betonarme model: kolon, kiriş, döşeme ve perde">
+        <img loading="lazy" class="shot cz" src="img/ba_kalip.jpg" alt="Kalıp ve döşeme donatı planı" data-cap="Kalıp ve döşeme donatı planı (DXF)">
+        <img loading="lazy" class="shot cz" src="img/ba_kiris.jpg" alt="Kiriş açılımı paftası" data-cap="Kiriş açılımı (DXF)">
+        <img loading="lazy" class="shot cz" src="img/ba_kolon.jpg" alt="Kolon boy açılımı paftası" data-cap="Kolon boy açılımı (DXF)">
       </div>
     </div>
 
@@ -384,17 +496,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/temel_model.jpg" alt="Tekil temeller, bağ kirişleri ve temel perdesi olan hangar" data-cap="Temeller modelde ayrı ayrı seçilir ve düzenlenir">
-        <img class="shot" src="img/temel.jpg" alt="Temeller penceresi, kirişli radye sonucu" data-cap="Temeller penceresi: kirişli radye sonucu">
+        <img loading="lazy" class="shot" src="img/temel_model.jpg" alt="Tekil temeller, bağ kirişleri ve temel perdesi olan hangar" data-cap="Temeller modelde ayrı ayrı seçilir ve düzenlenir">
+        <img loading="lazy" class="shot" src="img/temel.jpg" alt="Temeller penceresi, kirişli radye sonucu" data-cap="Temeller penceresi: kirişli radye sonucu">
       </div>
     </div>
   </div>
 </section>
 
-<section id="modelleme" class="alt">
+<section id="modelleme">
   <div class="wrap">
-    <div class="kicker">Modelleme</div>
-    <h2>CAD gibi çizen, sihirbazla kuran modelleyici</h2>
+    <h2>Modelleme</h2>
+    <p class="tag">CAD gibi çizen, sihirbazla kuran modelleyici</p>
     <p class="sub">GPU hızlandırmalı 3B görünüm, gerçek kesitli profil gösterimi, akslar, plan ve aks kesitleri. Çizim komutları AutoCAD alışkanlıklarıyla çalışır.</p>
 
     <div class="feature">
@@ -410,10 +522,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/portal.jpg" alt="Portal yapı sihirbazı geometri sayfası" data-cap="Portal yapı sihirbazı">
-        <img class="shot" src="img/portal_model.jpg" alt="Sihirbazın kurduğu portal model" data-cap="Sihirbazın kurduğu model">
-        <img class="shot" src="img/portal_kren.jpg" alt="Portal sihirbazında kren sayfası" data-cap="Sihirbazda kren: kapasiteden teker yükü ve kren yolu">
-        <img class="shot" src="img/peb_model.jpg" alt="PEB portal çerçeve modeli" data-cap="PEB çerçevenin gerçek kesitli görünümü">
+        <img loading="lazy" class="shot" src="img/portal.jpg" alt="Portal yapı sihirbazı geometri sayfası" data-cap="Portal yapı sihirbazı">
+        <img loading="lazy" class="shot" src="img/portal_model.jpg" alt="Sihirbazın kurduğu portal model" data-cap="Sihirbazın kurduğu model">
+        <img loading="lazy" class="shot" src="img/portal_kren.jpg" alt="Portal sihirbazında kren sayfası" data-cap="Sihirbazda kren: kapasiteden teker yükü ve kren yolu">
+        <img loading="lazy" class="shot" src="img/peb_model.jpg" alt="PEB portal çerçeve modeli" data-cap="PEB çerçevenin gerçek kesitli görünümü">
       </div>
     </div>
 
@@ -433,11 +545,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="pair">
-        <img class="shot" src="img/makas.jpg" alt="Kafes makas penceresi ve modeldeki önizleme" data-cap="Mertekten kafes makasa: canlı önizleme">
-        <img class="shot" src="img/capraz.jpg" alt="Çapraz makrosuyla yerleştirilen cephe ve çatı çaprazları" data-cap="Çapraz yerleştir makrosu">
-        <img class="shot" src="img/gruplar.jpg" alt="Eleman grupları penceresi" data-cap="Eleman grupları">
-        <img class="shot" src="img/olcu.jpg" alt="3B ölçü çizgileri" data-cap="Kalıcı ölçü çizgileri">
-        <img class="shot" src="img/animasyon.gif" alt="Deplasman animasyonu" data-cap="Deplasman animasyonu">
+        <img loading="lazy" class="shot" src="img/makas.jpg" alt="Kafes makas penceresi ve modeldeki önizleme" data-cap="Mertekten kafes makasa: canlı önizleme">
+        <img loading="lazy" class="shot" src="img/capraz.jpg" alt="Çapraz makrosuyla yerleştirilen cephe ve çatı çaprazları" data-cap="Çapraz yerleştir makrosu">
+        <img loading="lazy" class="shot" src="img/gruplar.jpg" alt="Eleman grupları penceresi" data-cap="Eleman grupları">
+        <img loading="lazy" class="shot" src="img/olcu.jpg" alt="3B ölçü çizgileri" data-cap="Kalıcı ölçü çizgileri">
+        <img loading="lazy" class="shot" src="img/animasyon.gif" alt="Deplasman animasyonu" data-cap="Deplasman animasyonu">
       </div>
     </div>
   </div>
@@ -445,8 +557,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="rapor">
   <div class="wrap">
-    <div class="kicker">Rapor ve metraj</div>
-    <h2>Teslime hazır hesap raporu</h2>
+    <h2>Rapor ve metraj</h2>
+    <p class="tag">Teslime hazır hesap raporu</p>
     <p class="sub">Model, yükler, analiz ve çelik kontrolü şablona uygun bir Word belgesinde toplanır. Hesap adımları yönetmelik formülleriyle yazılır.</p>
     <div class="feature">
       <div class="txt">
@@ -457,20 +569,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><b>DXF paftalar</b> betonarme ve temel kalıp, donatı ve detay çizimleri</li>
           <li>Tablolar: deplasmanlar, reaksiyonlar, uç kuvvetleri, istasyon sonuçları (CSV, VTK)</li>
         </ul>
-        <div style="margin-top:22px"><img class="shot" src="img/metraj.jpg" alt="Metraj penceresi" data-cap="Metraj ve çelik tonajı"></div>
+        <div style="margin-top:22px"><img loading="lazy" class="shot" src="img/metraj.jpg" alt="Metraj penceresi" data-cap="Metraj ve çelik tonajı"></div>
       </div>
       <div class="pair">
-        <img class="shot" src="img/rapor.jpg" alt="Genel rapor sayfaları" data-cap="Word genel raporu">
-        <img class="shot" src="img/eleman_rapor.jpg" alt="Eleman ayrıntılı raporu" data-cap="Eleman ayrıntılı raporu">
+        <img loading="lazy" class="shot" src="img/rapor.jpg" alt="Genel rapor sayfaları" data-cap="Word genel raporu">
+        <img loading="lazy" class="shot" src="img/eleman_rapor.jpg" alt="Eleman ayrıntılı raporu" data-cap="Eleman ayrıntılı raporu">
       </div>
     </div>
   </div>
 </section>
 
-<section id="aktarim" class="alt">
+<section id="aktarim">
   <div class="wrap">
-    <div class="kicker">Aktarım</div>
-    <h2>Tekla, Robot, STA4CAD ve Model Maker ile birlikte çalışır</h2>
+    <h2>Aktarım</h2>
+    <p class="tag">Tekla, Robot, STA4CAD ve Model Maker ile birlikte çalışır</p>
     <p class="sub">Detaylandırma modelini içeri alın, analiz modelini dışarı gönderin.</p>
     <div class="feature">
       <div class="txt">
@@ -492,15 +604,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <span class="k">AUTOSIZE</span> group=groups
 <span class="k">STEELDESIGN</span> code=CYY2018</pre>
       </div>
-      <img class="shot" src="img/ifc.jpg" alt="Tekla IFC modelinin aktarımı" data-cap="Tekla Structures IFC aktarımı">
+      <img loading="lazy" class="shot" src="img/ifc.jpg" alt="Tekla IFC modelinin aktarımı" data-cap="Tekla Structures IFC aktarımı">
     </div>
   </div>
 </section>
 
-<section>
+<section class="flow">
   <div class="wrap">
-    <div class="kicker">İş akışı</div>
-    <h2>Beş adımda proje</h2>
+    <h2>İş akışı</h2>
+    <p class="tag">Beş adımda proje</p>
     <div class="steps">
       <div class="step"><h3>Modelle</h3><p>Sihirbazla kurun, çizin ya da başka programdan alın.</p></div>
       <div class="step"><h3>Yükle</h3><p>Kar, rüzgar, deprem, kren üreteçleri ve otomatik kombinasyonlar.</p></div>
@@ -511,10 +623,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="ozellikler" class="alt">
+<section id="ozellikler">
   <div class="wrap">
-    <div class="kicker">Tüm özellikler</div>
-    <h2>Özellik listesi</h2>
+    <h2>Tüm özellikler</h2>
+    <p class="tag">Özellik listesi</p>
     <p class="sub">Programın şu anki beta sürümündeki özellikler.</p>
     <div class="all">
       <div class="grp"><h3>Çözücü</h3><ul>
@@ -598,6 +710,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="grp"><h3>Sonuçlar</h3><ul>
         <li>N, V, M diyagramları, deforme şekil, reaksiyonlar</li>
         <li>Deplasman haritası (mm), fare ucunda deplasman</li>
+        <li>Döşeme ve perde gerilmeleri, renk skalasıyla</li>
         <li>Deplasman animasyonu</li>
         <li>Tek eleman diyagram penceresi ve zarf</li>
         <li>Çubuk üstünde oran etiketleri, renk skalası</li>
@@ -623,9 +736,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <section id="indir" class="download">
+  <img class="hall" src="img/hangar.webp" width="2400" height="1100" alt="" loading="lazy">
   <div class="wrap">
     <div class="box">
-      <div class="kicker">Beta</div>
       <h2>Model Solver'ı deneyin</h2>
       <p class="sub" style="margin:0 auto 26px">Beta sürümü 30 gün boyunca tüm özellikleriyle ücretsizdir. Kurulumdan sonra program yeni sürümleri kendisi denetler.</p>
       <a class="btn primary" href="https://selahattinbabadag.com/#modelsolver" data-download>
@@ -648,6 +761,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <span><a href="https://selahattinbabadag.com/">selahattinbabadag.com</a></span>
   </div>
 </footer>
+
+<div class="rail" aria-hidden="true"><b>01</b></div>
+<div class="side" aria-hidden="true"></div>
+<i class="plus a" aria-hidden="true"></i><i class="plus b" aria-hidden="true"></i><i class="plus c" aria-hidden="true"></i>
+<div class="cur" aria-hidden="true"></div>
 
 <div class="lb" id="lb"><img alt=""><p></p></div>
 
@@ -689,6 +807,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       n.appendChild(ul); n.style.display='block';
     }
   }).catch(function(){ /* latest.json yoksa bağlantı ana sitedeki indirme bölümüne gider */ });
+})();
+
+// Bölüm cetveli, yan başlık, yıldızlar, imleç halkası
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var secs=[].slice.call(document.querySelectorAll('.hero,section'));
+  var mark=document.querySelector('.rail b'), side=document.querySelector('.side'), steel=document.querySelector('.steel');
+  var links=[].slice.call(document.querySelectorAll('nav.links a')), now=-1, tick=false;
+  function update(){
+    tick=false;
+    var mid=innerHeight*.45, i=0;
+    secs.forEach(function(s,k){ if(s.getBoundingClientRect().top<=mid) i=k; });
+    if(!calm && scrollY<innerHeight*1.2) steel.style.transform='translateY('+scrollY*.22+'px) scale('+(1+scrollY/innerHeight*.08)+')';
+    if(i===now) return;
+    now=i;
+    mark.textContent=(i<9?'0':'')+(i+1);
+    mark.style.transform='translateY('+(i/(secs.length-1)*270)+'px)';
+    var h=secs[i].querySelector('h2');
+    side.textContent=secs[i].dataset.sec||(h?h.textContent:'');
+    links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+secs[i].id); });
+  }
+  function ask(){ if(!tick){ tick=true; requestAnimationFrame(update); } }
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); update();
+
+  var c=document.querySelector('.stars'), g=c.getContext('2d');
+  function stars(){
+    var d=Math.min(devicePixelRatio||1,2), w=c.clientWidth, h=c.clientHeight, r=7;
+    function rnd(){ r=(r*16807)%2147483647; return r/2147483647; }
+    c.width=w*d; c.height=h*d; g.scale(d,d);
+    for(var i=0;i<w*h/7000;i++){ g.globalAlpha=.15+rnd()*.55; g.fillStyle=rnd()<.2?'#b98aff':'#fff'; g.beginPath(); g.arc(rnd()*w,rnd()*h,.4+rnd()*.8,0,7); g.fill(); }
+  }
+  stars(); addEventListener('resize',stars);
+
+  var mob=document.querySelector('.mob');
+  mob.addEventListener('click',function(e){ if(e.target.closest('a')) mob.open=false; });
+
+  var cur=document.querySelector('.cur');
+  if(!calm && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var x=0,y=0,cx=0,cy=0,run=false;
+    function step(){ cx+=(x-cx)*.22; cy+=(y-cy)*.22; cur.style.transform='translate('+cx+'px,'+cy+'px)'; run=Math.abs(x-cx)+Math.abs(y-cy)>.3; if(run) requestAnimationFrame(step); }
+    addEventListener('mousemove',function(e){
+      x=e.clientX; y=e.clientY;
+      if(!cur.classList.contains('on')){ cx=x; cy=y; cur.classList.add('on'); }
+      cur.classList.toggle('big',!!e.target.closest('a,.shot,summary'));
+      if(!run){ run=true; requestAnimationFrame(step); }
+    });
+    document.documentElement.addEventListener('mouseleave',function(){ cur.classList.remove('on'); });
+  }
 })();
 </script>
 </body>
