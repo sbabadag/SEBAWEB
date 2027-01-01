@@ -241,9 +241,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       Model Solver
     </a>
     <nav class="links">
+      <a href="#yenilikler">Yenilikler</a>
       <a href="#analiz">Analiz</a>
-      <a href="#celik">Çelik tasarım</a>
-      <a href="#betonarme">Betonarme ve temel</a>
+      <a href="#celik">Çelik</a>
+      <a href="#betonarme">Betonarme</a>
+      <a href="#performans">Performans</a>
       <a href="#modelleme">Modelleme</a>
       <a href="#rapor">Rapor</a>
       <a href="#aktarim">Aktarım</a>
@@ -252,9 +254,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
     <a class="navcta" href="#indir">İndir <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
     <details class="mob"><summary aria-label="Menü"><i></i><i></i></summary><div>
+      <a href="#yenilikler">Yenilikler</a>
       <a href="#analiz">Analiz</a>
-      <a href="#celik">Çelik tasarım</a>
-      <a href="#betonarme">Betonarme ve temel</a>
+      <a href="#celik">Çelik</a>
+      <a href="#betonarme">Betonarme</a>
+      <a href="#performans">Performans</a>
       <a href="#modelleme">Modelleme</a>
       <a href="#rapor">Rapor</a>
       <a href="#aktarim">Aktarım</a>
@@ -274,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
             <span><span lang="en">Windows</span> için indir</span>
           </a>
-          <a class="btn ghost" href="#ozellikler">Tüm özellikler</a>
+          <a class="btn ghost" href="#yenilikler">Yenilikler</a>
         </div>
         <div class="ver" data-version>Windows 10 / 11, 64 bit</div>
   </div>
@@ -283,8 +287,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="intro" data-sec="Model Solver">
   <div class="wrap">
     <h2>BETA · 30 gün ücretsiz</h2>
-    <p class="lead">Model Solver, yapıların 3B statik ve deprem analizini yapan bir masaüstü programıdır. Çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol eder, en hafif kesiti kendisi seçer, değişken kesitli PEB çerçeveleri levha levha optimize eder. Betonarme elemanları ve temelleri donatısıyla tasarlar, paftalarını çizer ve Word hesap raporunu hazırlar.</p>
+    <p class="lead">Model Solver, yapıların 3B statik ve deprem analizini yapan bir masaüstü programıdır. Çelik elemanları TBDY 2018 ve ÇYTHYE 2018'e göre kontrol eder, en hafif kesiti kendisi seçer, değişken kesitli PEB çerçeveleri levha levha optimize eder. Betonarme elemanları ve temelleri donatısıyla tasarlar, binanın deprem performansını hesaplar, paftaları çizer ve Word hesap raporunu hazırlar.</p>
     <div class="frame"><img width="1400" height="875" class="shot" src="img/hero.jpg" alt="Model Solver modelleyicisi: hangar modeli, yük kombinasyonları ve çelik oranları" data-cap="Hangar modeli, kombinasyonlar ve çelik oranları"></div>
+  </div>
+</section>
+
+<section id="yenilikler">
+  <div class="wrap">
+    <h2>Yenilikler</h2>
+    <p class="tag">Beta 0.12 ile gelenler</p>
+    <p class="sub">Bu sürümün ağırlığı betonarme binaların deprem performansı. 0.11.1'den sonra eklenenler:</p>
+    <div class="cards">
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M5 20c1-9 5-13 15-14M9 20v-4M14 20v-9"/></svg></span>İtme analizi ve bina performansı</h3><p>Plastik mafsallı itme analizi, eleman hasar bölgeleri ve bina performans düzeyi, TBDY 2018 Bölüm 5 ve 15'e göre.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-6 3 13 3-16 3 14 2-5h4"/></svg></span>Zaman tanım alanında hesap</h3><p>Deprem kayıtlarını okur, tasarım spektrumuna ölçekler, yapıyı adım adım çözer. Betonarmede doğrusal olmayan, çelikte doğrusal.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2zM12 10v5M12 17.5v.5"/></svg></span>Riskli bina tespiti</h3><p>Az katlı betonarme binalarda RYTEİE 2019'a göre kat bazında risk kararı ve raporu.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v18H9zM5 6v12M19 6v12M5 9h4M15 9h4M5 15h4M15 15h4"/></svg></span>Güçlendirme</h3><p>Kolon mantosu, LP sargı ve yeni perde; performans hesabına girer, paftası çizilir.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM8 7h8v10H8zM8 12h8"/></svg></span>Mevcut donatının denetimi</h3><p>Var olan donatıyı girin, program seçmek yerine onu denetlesin. Korozyon ve hasarlı eleman da tanımlanır.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18L9 6l12 4-5 9zM9 6l7 13M3 18l18-8"/></svg></span>Üçgen, eğik ve eğimli döşemeler</h3><p>Eğik kenarlı döşemeler, rampalar ve eğimli çatılar tek parça çözülür; paftaları eksiksiz çıkar.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM3 12h18M9 5v14M15 5v14"/></svg></span>Döşeme ve perde gerilmeleri</h3><p>Gerilme, moment ve kesme kuvvetleri modelin üzerinde renk skalasıyla.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span>Yetersizlikler tek listede</h3><p>Betonarme eleman ve temellerde sağlanmayan her koşul; oranı, sınırı ve maddesiyle.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V4M4 20h16M7 16l4-4 3 2 6-7"/><circle cx="11" cy="12" r="1"/><circle cx="14" cy="14" r="1"/></svg></span>Deneylerle karşılaştırma</h3><p>PEER 2007/12 binası ve 172 kolon deneyi. Olağan dayanımlı betonda akma momenti deneyin ortalama 0,92 katı.</p></div>
+    </div>
+    <a class="btn ghost wide" href="#performans">Performans analizine git <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
   </div>
 </section>
 
@@ -292,7 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <h2>Yönetmelikler</h2>
     <div class="codes">
-      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500</span><span>AISC 358 · TBDY Ek 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>TS 498</span>
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500</span><span>AISC 358 · TBDY Ek 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 / TS 498 Kar</span><span>TS EN 1991-1-4 Rüzgar</span><span>EN 1991-3 Kren</span><span>AISI S100-16</span><span>RYTEİE 2019 Riskli bina</span>
     </div>
     <a class="btn ghost wide" href="#ozellikler">Tüm özellikler <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
   </div>
@@ -306,7 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="sub">Geometriyi bir sihirbazla kurun, kar, rüzgar, deprem ve kren yüklerini üretin, kombinasyonları otomatik oluşturun. Program analiz eder, her elemanı yönetmeliğe göre kontrol eder, kesitleri küçültür, temelleri boyutlandırır ve hesap raporunu yazar.</p>
     <div class="cards">
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>Dakikalar içinde model</h3><p>Portal yapı sihirbazı aksları, guseli ya da PEB çerçeveleri, aşık, kuşak, çapraz, kren, yükleri ve kombinasyonları tek seferde kurar.</p></div>
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Yönetmeliğe uygun analiz</h3><p>Doğrudan Analiz Yöntemi (DAM), P-Delta, TBDY eşdeğer deprem ve mod birleştirme, rijit diyafram.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Yönetmeliğe uygun analiz</h3><p>Doğrudan Analiz Yöntemi (DAM), P-Delta, TBDY eşdeğer deprem, mod birleştirme, itme analizi ve zaman tanım alanı.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM10 8v12M14 8v12M5 20h14"/></svg></span>En hafif kesit</h3><p>Otomatik kesit seçimi, grup bazında tasarım, sehim ve öteleme sınırları, önerilen kesitler listesi.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Birleşim hesapları</h3><p>Guseli alın levhalı kolon kiriş ve mahya birleşimleri, optimizasyon, dört yönlü çizim ve sonlu elemanla çözüm.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21L3 9l9-5 9 5-1 12M4 21h2l1-9 5-3 5 3 1 9h2"/></svg></span>PEB çerçeve</h3><p>Levhalardan kaynaklı, değişken yükseklikli kolon ve kirişler. Verdiğiniz sınırlar içinde bütün kontrolleri sağlayan hafif çerçeveyi arar.</p></div>
@@ -351,6 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <ul>
           <li><b>Doğrudan Analiz Yöntemi (DAM)</b> azaltılmış rijitlik ve geometrik kusurlarla</li>
           <li><b>P-Delta</b> ikinci mertebe etkileri, yinelemeli çözüm</li>
+          <li><b>Performans analizi</b> itme ve zaman tanım alanı, <a href="#performans">ayrı bölümde</a></li>
           <li><b>Modal analiz</b> özdeğerler, kütle katılımı, TBDY ölçeklemesi</li>
           <li><b>Rijit diyafram</b> alanlara atanır, kütle merkezi ve kısmi diyafram</li>
           <li><b>Kabuk elemanlar</b> perde ve döşemeler otomatik ağla çözülür, betonarmede TBDY etkin kesit rijitlikleri kullanılır</li>
@@ -362,6 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="pair">
         <img loading="lazy" class="shot" src="img/diyagram.jpg" alt="Tek eleman kesit tesiri diyagramları ve zarf" data-cap="Tek eleman diyagramları: N, V, M, deplasman ve zarf">
         <img loading="lazy" class="shot" src="img/deplasman.jpg" alt="mm cinsinden deplasman haritası" data-cap="Deplasman haritası (mm)">
+        <img loading="lazy" class="shot" src="img/doseme_gerilme.jpg" alt="Renk skalasıyla döşeme gerilmeleri" data-cap="Döşeme gerilmeleri (MPa)">
       </div>
     </div>
   </div>
@@ -468,8 +494,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Betonarme elemanlar</h3>
         <ul>
           <li><b>Kolon ve kiriş</b> boyuna donatı, etriye, sarılma bölgeleri, kapasite tasarımı kesmesi, güçlü kolon ve birleşim kesmesi</li>
-          <li><b>Perde ve döşeme</b> planda çizilir, otomatik ağla çözülür; L, T ve U biçimli döşemeler, bağ kirişleri</li>
+          <li><b>Perde ve döşeme</b> planda çizilir, otomatik ağla çözülür; L, T, U, üçgen ve eğik kenarlı döşemeler, rampalar, bağ kirişleri</li>
           <li><b>Etkin kesit rijitliği</b> TBDY Tablo 4.2'ye göre yalnız depremli kombinasyonlarda kullanılır</li>
+          <li><b>Mevcut donatı</b> girilirse program donatı seçmez, verileni denetler</li>
+          <li><b>Yetersizlikler</b> sağlanmayan her koşul oranı, sınırı ve maddesiyle Kontrol sekmesinde</li>
           <li><b>Paftalar (DXF)</b> kalıp ve döşeme donatı planı, kiriş ve perde açılımları, kolon aplikasyonu ve boy açılımları</li>
           <li>Betonarme modül yenidir; sonuçları ve paftaları uygulamadan önce bağımsız olarak kontrol edin</li>
         </ul>
@@ -498,6 +526,69 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="pair">
         <img loading="lazy" class="shot" src="img/temel_model.jpg" alt="Tekil temeller, bağ kirişleri ve temel perdesi olan hangar" data-cap="Temeller modelde ayrı ayrı seçilir ve düzenlenir">
         <img loading="lazy" class="shot" src="img/temel.jpg" alt="Temeller penceresi, kirişli radye sonucu" data-cap="Temeller penceresi: kirişli radye sonucu">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="performans">
+  <div class="wrap">
+    <h2>Performans analizi</h2>
+    <p class="tag">Betonarme bina depremde ne kadar hasar alır?</p>
+    <p class="sub">Yeni ve mevcut betonarme binalar için TBDY 2018 Bölüm 5 ve 15 hesapları. Bölüm yenidir; sonuçları uygulamadan önce bağımsız olarak kontrol edin.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>İtme analizi ve bina performansı</h3>
+        <p>Kiriş, kolon ve perdelerde plastik mafsallar kurulur, yapı yatay yükle adım adım itilir.</p>
+        <ul>
+          <li><b>Yöntemler</b> tek modlu, değişken tek modlu ve çok modlu itme; doğrusal hesap (EKO)</li>
+          <li><b>Hasar bölgeleri</b> sınırlı, belirgin, ileri ve göçme; modelde renklerle, tabloda oranlarıyla</li>
+          <li><b>Bina düzeyi</b> DD-1'den DD-4'e seçilen depremler için hedefle karşılaştırılır</li>
+          <li><b>Ayrıntı</b> mafsalların oluşma sırası, moment-eğrilik ve N-M eğrileri</li>
+          <li><b>Perdeler</b> taban mafsalıyla ya da beton ve donatı lifleriyle</li>
+          <li>Birleşim, bindirme boyu ve temel denetimleri; Word raporunda ayrı bölüm</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img loading="lazy" class="shot" src="img/itme.jpg" alt="İtme analizi penceresi, itme eğrisi ve performans düzeyi" data-cap="İtme eğrisi, deprem talebi ve bina performans düzeyi">
+        <img loading="lazy" class="shot" src="img/hasar.jpg" alt="Hasar bölgesine göre renklendirilmiş betonarme model" data-cap="Hasar bölgeleri modelin üzerinde">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Zaman tanım alanında hesap</h3>
+        <p>Yapı, deprem kayıtlarıyla zaman adımları boyunca çözülür.</p>
+        <ul>
+          <li><b>Kayıtlar</b> PEER (.AT2), AFAD / ESM ve sütunlu metin dosyaları; tasarım spektrumuna ölçekleme</li>
+          <li><b>Betonarmede</b> mafsallı doğrusal olmayan hesap ve performans düzeyi (TBDY 5.7)</li>
+          <li><b>Çelik dahil her sistemde</b> doğrusal hesap (TBDY 4.8.3)</li>
+          <li><b>Sonuçlar</b> tepe yer değiştirmesi, taban kesmesi, mafsal çevrimleri, kat ötelemeleri</li>
+          <li>Ön değerlendirme için spektruma uyan yapay kayıt üretir; TBDY önce gerçek kayıtları ister</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img loading="lazy" class="shot" src="img/zaman.jpg" alt="Zaman geçmişi: yer ivmesi, tepe yer değiştirmesi ve taban kesmesi" data-cap="Yer ivmesi, tepe yer değiştirmesi ve taban kesmesi">
+        <img loading="lazy" class="shot" src="img/spektrum.jpg" alt="Ölçeklenmiş deprem kayıtlarının spektrumları ve tasarım spektrumu" data-cap="Kayıtların spektrumları ve tasarım spektrumu">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Mevcut bina, riskli bina ve güçlendirme</h3>
+        <p>Eldeki yapıyı olduğu gibi tanımlayın, sonra güçlendirilmiş halini hesaplayın.</p>
+        <ul>
+          <li><b>Mevcut donatı</b> beton dayanımı, bilgi düzeyi, korozyon, kanca ve bindirme boyu ile girilir</li>
+          <li><b>Riskli bina tespiti</b> RYTEİE 2019 Bölüm 4, az katlı betonarme; kat kararları ve eleman tablosu</li>
+          <li><b>Kolon mantosu</b> dört yüzden ya da kısmi; <b>LP sargı</b> sürekli ya da şerit</li>
+          <li><b>Yeni perde</b> mevcut çerçeveye, çevre ankrajlarıyla; temeli ayrıca hesaplanmalıdır</li>
+          <li>Güçlendirme paftaları (DXF) ve Word raporunda ayrı bölümler</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img loading="lazy" class="shot" src="img/riskli.jpg" alt="Riskli bina tespiti penceresi" data-cap="Riskli bina tespiti: kat kararları ve elemanlar">
+        <img loading="lazy" class="shot" src="img/guclendirme.jpg" alt="Yeni perdelerle güçlendirilmiş üç katlı çerçeve" data-cap="Yeni perdeler ve mantolu kolonlarla güçlendirilmiş çerçeve">
       </div>
     </div>
   </div>
@@ -635,7 +726,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Mesnetler, yaylar, eğik mesnetler, mesnet çökmesi</li>
         <li>Doğrudan Analiz Yöntemi (DAM), P-Delta</li>
         <li>Modal analiz, TBDY mod birleştirme, düşey deprem</li>
+        <li>Zaman tanım alanında doğrusal hesap</li>
         <li>Betonarmede etkin kesit rijitlikleri</li>
+        <li>İnşaat aşamalı ölü yük</li>
         <li>Rijit diyafram (kot başına, kısmi)</li>
         <li>Yük taşımayan mekanizmaların otomatik tutulması</li>
         <li>Bölünmeden bağlanan sürekli çubuklar (split=0)</li>
@@ -680,8 +773,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="grp"><h3>Betonarme</h3><ul>
         <li>Kolon, kiriş, perde ve döşeme tasarımı (TS 500, TBDY Bölüm 7)</li>
         <li>Güçlü kolon, birleşim kesmesi, sarılma bölgeleri</li>
-        <li>L, T, U döşemeler, kirişlerle çevrili alana tek tıkla döşeme</li>
-        <li>Kalıp, donatı ve açılım paftaları (DXF)</li>
+        <li>Mevcut donatının denetimi</li>
+        <li>L, T, U, üçgen ve eğik kenarlı döşemeler, eğimli döşeme ve rampa</li>
+        <li>Kirişlerle çevrili alana tek tıkla döşeme</li>
+        <li>Kalıp, donatı ve açılım paftaları (DXF), eğimli katlar dahil</li>
+      </ul></div>
+      <div class="grp"><h3>Performans analizi</h3><ul>
+        <li>İtme analizi: tek modlu, değişken, çok modlu</li>
+        <li>Doğrusal performans hesabı (EKO)</li>
+        <li>Hasar bölgeleri ve bina performans düzeyi</li>
+        <li>Zaman tanım alanında doğrusal olmayan hesap</li>
+        <li>Deprem kaydı okuma, ölçekleme, yapay kayıt</li>
+        <li>Riskli bina tespiti (RYTEİE 2019)</li>
+        <li>Kolon mantosu, LP sargı, yeni perde</li>
       </ul></div>
       <div class="grp"><h3>Temeller</h3><ul>
         <li>Tekil (düz, şevli, basamaklı), birleşik, sürekli</li>
@@ -719,7 +823,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="grp"><h3>Rapor ve aktarım</h3><ul>
         <li>Word genel hesap raporu, görüntülü</li>
         <li>Eleman ayrıntılı raporu, tutulma şeması</li>
-        <li>Metraj ve çelik tonajı, CSV</li>
+        <li>Metraj ve çelik tonajı (betonarme hariç), CSV</li>
         <li>Tekla IFC / SDNF ve STA4CAD (.st4) içe aktarma</li>
         <li>Tekla'ya gönderme, Robot ile iki yönlü aktarım</li>
         <li>Model Maker ile iki yönlü eşitleme</li>
