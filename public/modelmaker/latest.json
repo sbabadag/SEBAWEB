@@ -1,16 +1,16 @@
 {
   "urun": "ModelMaker",
-  "surum": "0.2.0",
+  "surum": "0.2.1",
   "kanal": "beta",
-  "tarih": "2026-12-28",
-  "url": "https://github.com/sbabadag/sebawebstorage/releases/download/modelmaker-v0.2.0-beta/ModelMaker-Setup-win-x64.exe",
+  "tarih": "2027-01-01",
+  "url": "https://github.com/sbabadag/sebawebstorage/releases/download/modelmaker-v0.2.1-beta/ModelMaker-Setup-win-x64.exe",
   "sayfa": "https://selahattinbabadag.com/modelmaker/",
-  "boyut": 43172413,
-  "sha256": "5fc7b70d30ed396c9a326bbaa4d984981f69fb852b5b5c9f06796807635a83bd",
+  "boyut": 45940759,
+  "sha256": "196b6aece5bdd4dd830297d2fc70f4480ef6b7294da13aaf2f53272010c5b7d5",
   "yenilikler": [
-    "Yeni sürüm bildirimi",
-    "Boru kolon ve boru makas birleşimleri",
-    "Tekla 2026 klasör düzeni için aktarma düzeltmesi",
-    "Uç kesimi düzeltmesi"
+    "Uzatılan uçlarda eksik kalan bulon delikleri artık açılıyor; eski çizimlerinizi kontrol edin",
+    "Büyük modellerde daha hızlı çalışma",
+    "IFC dosyasından aktarma",
+    "Prefabrik hangar, aşık dizisi ve yeni birleşimler"
   ]
 }
