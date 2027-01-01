@@ -239,9 +239,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       Model Solver
     </a>
     <nav class="links">
+      <a href="#yenilikler">What's new</a>
       <a href="#analiz">Analysis</a>
-      <a href="#celik">Steel design</a>
-      <a href="#betonarme">Concrete and foundations</a>
+      <a href="#celik">Steel</a>
+      <a href="#betonarme">Concrete</a>
+      <a href="#performans">Performance</a>
       <a href="#modelleme">Modeling</a>
       <a href="#rapor">Reports</a>
       <a href="#aktarim">Exchange</a>
@@ -250,9 +252,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="lang" href="../" hreflang="tr" lang="tr" data-lang="tr" title="Türkçe">TR</a>
     <a class="navcta" href="#indir">Download <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
     <details class="mob"><summary aria-label="Menu"><i></i><i></i></summary><div>
+      <a href="#yenilikler">What's new</a>
       <a href="#analiz">Analysis</a>
-      <a href="#celik">Steel design</a>
-      <a href="#betonarme">Concrete and foundations</a>
+      <a href="#celik">Steel</a>
+      <a href="#betonarme">Concrete</a>
+      <a href="#performans">Performance</a>
       <a href="#modelleme">Modeling</a>
       <a href="#rapor">Reports</a>
       <a href="#aktarim">Exchange</a>
@@ -272,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
             Download for Windows
           </a>
-          <a class="btn ghost" href="#ozellikler">All features</a>
+          <a class="btn ghost" href="#yenilikler">What's new</a>
         </div>
         <div class="ver" data-version>Windows 10 / 11, 64 bit</div>
   </div>
@@ -281,8 +285,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="intro" data-sec="Model Solver">
   <div class="wrap">
     <h2>BETA · 30 days free</h2>
-    <p class="lead">Model Solver is a desktop program for 3D static and seismic analysis of structures. It checks steel members to the Turkish codes TBDY 2018 and ÇYTHYE 2018 (AISC 360 based), picks the lightest section by itself and optimizes tapered PEB frames plate by plate. It designs concrete members and foundations with their reinforcement, draws the sheets and writes the Word calculation report.</p>
+    <p class="lead">Model Solver is a desktop program for 3D static and seismic analysis of structures. It checks steel members to the Turkish codes TBDY 2018 and ÇYTHYE 2018 (AISC 360 based), picks the lightest section by itself and optimizes tapered PEB frames plate by plate. It designs concrete members and foundations with their reinforcement, calculates the seismic performance of the building, draws the sheets and writes the Word calculation report.</p>
     <div class="frame"><img width="1400" height="875" class="shot" src="../img/hero.jpg" alt="Model Solver modeler: hangar model, load combinations and steel ratios" data-cap="Hangar model, combinations and steel ratios"></div>
+  </div>
+</section>
+
+<section id="yenilikler">
+  <div class="wrap">
+    <h2>What's new</h2>
+    <p class="tag">New in Beta 0.12</p>
+    <p class="sub">This release is about the seismic performance of concrete buildings. Added since 0.11.1:</p>
+    <div class="cards">
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M5 20c1-9 5-13 15-14M9 20v-4M14 20v-9"/></svg></span>Pushover and building performance</h3><p>Pushover analysis with plastic hinges, member damage zones and the building performance level, to TBDY 2018 Chapters 5 and 15.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-6 3 13 3-16 3 14 2-5h4"/></svg></span>Time history analysis</h3><p>Reads ground motions, scales them to the design spectrum and solves the structure step by step. Nonlinear for concrete, linear for steel.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2zM12 10v5M12 17.5v.5"/></svg></span>Risky building assessment</h3><p>A risk decision per story for low-rise concrete buildings, to the Turkish RYTEİE 2019 rules, with a report.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v18H9zM5 6v12M19 6v12M5 9h4M15 9h4M5 15h4M15 15h4"/></svg></span>Strengthening</h3><p>Column jackets, FRP wraps and new walls enter the performance calculation and come with drawings.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM8 7h8v10H8zM8 12h8"/></svg></span>Checks of existing reinforcement</h3><p>Enter the bars that are already there and the program checks them instead of choosing new ones. Corrosion and damaged members can be defined.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18L9 6l12 4-5 9zM9 6l7 13M3 18l18-8"/></svg></span>Triangular, skewed and sloped slabs</h3><p>Skewed slabs, ramps and sloped roofs are solved as one piece, with complete drawings.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3zM3 12h18M9 5v14M15 5v14"/></svg></span>Slab and wall stresses</h3><p>Stresses, moments and shear forces on the model, on a color scale.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span>Every shortfall in one list</h3><p>Each unmet requirement of concrete members and foundations, with its ratio, limit and clause.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V4M4 20h16M7 16l4-4 3 2 6-7"/><circle cx="11" cy="12" r="1"/><circle cx="14" cy="14" r="1"/></svg></span>Compared with tests</h3><p>The PEER 2007/12 building and 172 column tests. For normal-strength concrete the yield moment averages 0.92 of the test value.</p></div>
+    </div>
+    <a class="btn ghost wide" href="#performans">Go to performance analysis <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
   </div>
 </section>
 
@@ -290,7 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <h2>Design codes</h2>
     <div class="codes">
-      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500 Concrete</span><span>AISC 358 · TBDY Annex 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 Snow</span><span>TS EN 1991-1-4 Wind</span><span>EN 1991-3 Cranes</span><span>AISI S100-16</span><span>TS 498</span>
+      <span>TBDY 2018</span><span>ÇYTHYE 2018 / AISC 360</span><span>TS 500 Concrete</span><span>AISC 358 · TBDY Annex 9B</span><span>AISC Design Guide 25 (PEB)</span><span>TS EN 1991-1-3 / TS 498 Snow</span><span>TS EN 1991-1-4 Wind</span><span>EN 1991-3 Cranes</span><span>AISI S100-16</span><span>RYTEİE 2019 Risky buildings</span>
     </div>
     <a class="btn ghost wide" href="#ozellikler">All features <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
   </div>
@@ -304,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="sub">Set up the geometry with a wizard, generate snow, wind, seismic and crane loads, and let the combinations build themselves. The program analyzes, checks every member to the code, reduces the sections, sizes the foundations and writes the calculation report.</p>
     <div class="cards">
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 9l18 12M21 9L3 21"/></svg></span>A model in minutes</h3><p>The portal frame wizard sets up grids, haunched or PEB frames, purlins, girts, bracing, a crane, loads and combinations in one go.</p></div>
-      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Code-compliant analysis</h3><p>Direct Analysis Method (DAM), P-Delta, TBDY equivalent lateral force and modal combination, rigid diaphragms.</p></div>
+      <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l4-6 4 3 4-7"/></svg></span>Code-compliant analysis</h3><p>Direct Analysis Method (DAM), P-Delta, TBDY equivalent lateral force, modal combination, pushover and time history analysis.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM10 8v12M14 8v12M5 20h14"/></svg></span>The lightest section</h3><p>Automatic section sizing, design by group, deflection and drift limits, a list of suggested sections.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>Connection design</h3><p>Haunched end-plate beam-to-column and apex connections, optimization, four-way drawings and finite element analysis.</p></div>
       <div class="card"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21L3 9l9-5 9 5-1 12M4 21h2l1-9 5-3 5 3 1 9h2"/></svg></span>PEB frames</h3><p>Tapered columns and rafters welded from plates. The program searches for a light frame that passes every check within your limits.</p></div>
@@ -349,6 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <ul>
           <li><b>Direct Analysis Method (DAM)</b> with reduced stiffness and geometric imperfections</li>
           <li><b>P-Delta</b> second-order effects, iterative solution</li>
+          <li><b>Performance analysis</b> pushover and time history, <a href="#performans">in its own section</a></li>
           <li><b>Modal analysis</b> eigenvalues, mass participation, TBDY scaling</li>
           <li><b>Rigid diaphragms</b> assigned to areas, center of mass and partial diaphragms</li>
           <li><b>Shell elements</b> walls and slabs are meshed automatically; concrete uses the TBDY effective stiffnesses</li>
@@ -360,6 +385,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="pair">
         <img loading="lazy" class="shot" src="../img/diyagram.jpg" alt="Single member force diagrams and envelope" data-cap="Single member diagrams: N, V, M, displacement and envelope">
         <img loading="lazy" class="shot" src="../img/deplasman.jpg" alt="Displacement map in mm" data-cap="Displacement map (mm)">
+        <img loading="lazy" class="shot" src="../img/doseme_gerilme.jpg" alt="Slab stresses on a color scale" data-cap="Slab stresses (MPa)">
       </div>
     </div>
   </div>
@@ -466,8 +492,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h3>Concrete members</h3>
         <ul>
           <li><b>Columns and beams</b> longitudinal bars, stirrups, confinement zones, capacity design shear, strong column and joint shear</li>
-          <li><b>Walls and slabs</b> are drawn in plan and meshed automatically; L, T and U shaped slabs, coupling beams</li>
+          <li><b>Walls and slabs</b> are drawn in plan and meshed automatically; L, T, U, triangular and skewed slabs, ramps, coupling beams</li>
           <li><b>Effective stiffness</b> to TBDY Table 4.2, used only in seismic combinations</li>
+          <li><b>Existing reinforcement</b> can be entered; the program then checks it instead of choosing bars</li>
+          <li><b>Shortfalls</b> every unmet requirement with its ratio, limit and clause on the Check tab</li>
           <li><b>Drawings (DXF)</b> formwork and slab reinforcement plans, beam and wall elevations, column layout and column elevations</li>
           <li>The concrete module is new; check its results and drawings independently before using them</li>
         </ul>
@@ -496,6 +524,69 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="pair">
         <img loading="lazy" class="shot" src="../img/temel_model.jpg" alt="Hangar with pad footings, tie beams and a foundation wall" data-cap="Each foundation is selected and edited in the model">
         <img loading="lazy" class="shot" src="../img/temel.jpg" alt="Foundations window with a ribbed raft result" data-cap="Foundations window: ribbed raft result">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="performans">
+  <div class="wrap">
+    <h2>Performance analysis</h2>
+    <p class="tag">How much damage will a concrete building take?</p>
+    <p class="sub">TBDY 2018 Chapter 5 and 15 calculations for new and existing concrete buildings. This module is new; check its results independently before using them.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Pushover and building performance</h3>
+        <p>Plastic hinges are set up in beams, columns and walls, and the structure is pushed sideways step by step.</p>
+        <ul>
+          <li><b>Methods</b> single-mode, adaptive single-mode and multi-mode pushover; linear assessment</li>
+          <li><b>Damage zones</b> limited, moderate, advanced and collapse, in color on the model and with ratios in the table</li>
+          <li><b>Building level</b> compared with the target for the chosen earthquakes, DD-1 to DD-4</li>
+          <li><b>Detail</b> the order in which hinges form, moment-curvature and N-M curves</li>
+          <li><b>Walls</b> with a base hinge or with concrete and steel fibers</li>
+          <li>Joint, lap length and foundation checks; a separate chapter in the Word report</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img loading="lazy" class="shot" src="../img/itme.jpg" alt="Pushover window with the curve and the performance level" data-cap="Pushover curve, seismic demand and building performance level">
+        <img loading="lazy" class="shot" src="../img/hasar.jpg" alt="Concrete model colored by damage zone" data-cap="Damage zones on the model">
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Time history analysis</h3>
+        <p>The structure is solved through the ground motion, time step by time step.</p>
+        <ul>
+          <li><b>Records</b> PEER (.AT2), AFAD / ESM and column text files, scaled to the design spectrum</li>
+          <li><b>For concrete</b> nonlinear analysis with hinges and the performance level (TBDY 5.7)</li>
+          <li><b>For every system, steel included</b> linear analysis (TBDY 4.8.3)</li>
+          <li><b>Results</b> roof displacement, base shear, hinge loops, story drifts</li>
+          <li>Generates artificial records that match the spectrum for preliminary work; TBDY asks for real records first</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img loading="lazy" class="shot" src="../img/zaman.jpg" alt="Time histories of ground acceleration, roof displacement and base shear" data-cap="Ground acceleration, roof displacement and base shear">
+        <img loading="lazy" class="shot" src="../img/spektrum.jpg" alt="Spectra of the scaled ground motions and the design spectrum" data-cap="Spectra of the records and the design spectrum">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Existing buildings, risk and strengthening</h3>
+        <p>Describe the building as it stands, then calculate it strengthened.</p>
+        <ul>
+          <li><b>Existing reinforcement</b> is entered with concrete strength, knowledge level, corrosion, hooks and lap lengths</li>
+          <li><b>Risky building assessment</b> RYTEİE 2019 Chapter 4, low-rise concrete; story decisions and a member table</li>
+          <li><b>Column jackets</b> on four faces or partial; <b>FRP wraps</b> continuous or in strips</li>
+          <li><b>New walls</b> in an existing frame with perimeter anchors; their foundation must be designed separately</li>
+          <li>Strengthening drawings (DXF) and separate chapters in the Word report</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <img loading="lazy" class="shot" src="../img/riskli.jpg" alt="Risky building assessment window" data-cap="Risky building assessment: story decisions and members">
+        <img loading="lazy" class="shot" src="../img/guclendirme.jpg" alt="Three-story frame strengthened with new walls" data-cap="Frame strengthened with new walls and jacketed columns">
       </div>
     </div>
   </div>
@@ -633,7 +724,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Supports, springs, inclined supports, support settlement</li>
         <li>Direct Analysis Method (DAM), P-Delta</li>
         <li>Modal analysis, TBDY modal combination, vertical earthquake</li>
+        <li>Linear time history analysis</li>
         <li>Effective stiffness of concrete sections</li>
+        <li>Staged dead load</li>
         <li>Rigid diaphragms (per level, partial)</li>
         <li>Automatic restraint of load-free mechanisms</li>
         <li>Continuous members connected without splitting (split=0)</li>
@@ -678,8 +771,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="grp"><h3>Concrete</h3><ul>
         <li>Column, beam, wall and slab design (TS 500, TBDY Chapter 7)</li>
         <li>Strong column, joint shear, confinement zones</li>
-        <li>L, T, U slabs; one-click slab inside a ring of beams</li>
-        <li>Formwork, reinforcement and elevation sheets (DXF)</li>
+        <li>Checks of existing reinforcement</li>
+        <li>L, T, U, triangular and skewed slabs, sloped slabs and ramps</li>
+        <li>One-click slab inside a ring of beams</li>
+        <li>Formwork, reinforcement and elevation sheets (DXF), sloped floors included</li>
+      </ul></div>
+      <div class="grp"><h3>Performance analysis</h3><ul>
+        <li>Pushover: single-mode, adaptive, multi-mode</li>
+        <li>Linear performance assessment</li>
+        <li>Damage zones and building performance level</li>
+        <li>Nonlinear time history analysis</li>
+        <li>Ground motion import, scaling, artificial records</li>
+        <li>Risky building assessment (RYTEİE 2019)</li>
+        <li>Column jackets, FRP wraps, new walls</li>
       </ul></div>
       <div class="grp"><h3>Foundations</h3><ul>
         <li>Pad (flat, sloped, stepped), combined and strip footings</li>
@@ -717,7 +821,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="grp"><h3>Reports and exchange</h3><ul>
         <li>Illustrated Word general calculation report</li>
         <li>Detailed member report, bracing diagram</li>
-        <li>Quantity takeoff and steel tonnage, CSV</li>
+        <li>Quantity takeoff and steel tonnage (concrete excluded), CSV</li>
         <li>Tekla IFC / SDNF and STA4CAD (.st4) import</li>
         <li>Send to Tekla, two-way exchange with Robot</li>
         <li>Two-way sync with Model Maker</li>
